@@ -1,0 +1,431 @@
+{
+  "checked_utc": "2026-12-15",
+  "folder": "https://drive.google.com/drive/folders/1JSwqagSdLD_F9rjnJarrZLWCsqhvCnCO",
+  "files": {
+    "059uap00011.pdf": {
+      "bytes": 825714,
+      "sha256": "968c266f780e1f69abf1bca70aa0edcb094bc61c38d6743e01de335775af347c",
+      "url": "https://drive.google.com/file/d/1qZ3tSamiQBbNp87u9Hn_8JcY0I3SE8Vq/view?usp=drivesdk"
+    },
+    "059uap00012.pdf": {
+      "bytes": 654734,
+      "sha256": "e1b27f7e274549e540de4cf77f9aae131cedcf3847819edd594a9825c4cad819",
+      "url": "https://drive.google.com/file/d/1RFjolOPLS4QBvtLuYby3xQzp_BzRY4WM/view?usp=drivesdk"
+    },
+    "2024-04-30-composite-sketch.pdf": {
+      "bytes": 112045,
+      "sha256": "b18179d90564ecae48fbca58e945894633ac9c37f49f5781a9406a389b457663",
+      "url": "https://drive.google.com/file/d/1OaWchRq0NGoJiVpG3YWfDC1JPDIcVdFa/view?usp=drivesdk"
+    },
+    "255_t_763_r1b_transcripts.pdf": {
+      "bytes": 277579,
+      "sha256": "1fe6258aa15843c8b5fba5dfc7da7b1939113201ab6710a183209c942790a6e0",
+      "url": "https://drive.google.com/file/d/1hZTfiEOpNj6SXis84P4sT8W1xVxJeeNh/view?usp=drivesdk"
+    },
+    "59_64634_711.5612_7-2852.pdf": {
+      "bytes": 898369,
+      "sha256": "2539850305227baf0b3bb487cbf41f5834eca2b188dc2d65849fdb06b683bd13",
+      "url": "https://drive.google.com/file/d/186OhuPKM5PrwKv3Jkrc9QcGDFfGj20aZ/view?usp=drivesdk"
+    },
+    "65_hs1-101634279_100-de-18221_serial_844.pdf": {
+      "bytes": 265783,
+      "sha256": "36b00fdf99e456dff9a507db7fd90fadb995db235650966f14b77279095fcc6a",
+      "url": "https://drive.google.com/file/d/1B7Lhq1A6kOOUon0qR51KsEw5dSmvxCEa/view?usp=drivesdk"
+    },
+    "65_hs1-834228961_62-hq-83894_serial_403.pdf": {
+      "bytes": 890862,
+      "sha256": "b557b29df1c6f2c5ff8fa51e5cafb9ef9b61672a38ec0522658a1a13efb8bcae",
+      "url": "https://drive.google.com/file/d/1Azoeei9B0VV-XUoMwaarfNa1tNqbYUMP/view?usp=drivesdk"
+    },
+    "CIA-UAP-D001_Intelligence_Information_Report_USSR_1973.pdf": {
+      "bytes": 154038,
+      "sha256": "d3039ed486d8400be3263c0c438b199abfdb8ac030156baff1536f007349d315",
+      "url": "https://drive.google.com/file/d/1NMWiFwJZ6hNqUrcLDo7VA7CToxsv3wim/view?usp=drivesdk"
+    },
+    "DOD_111688970.mp4": {
+      "bytes": 644525,
+      "sha256": "8f8b4857ef6e4f46f54a90f15877c793c6cdb0d94b0c4f5de28868be0004dfd0",
+      "url": "https://drive.google.com/file/d/1X1xvtPQY8abjUJQDy1jMBJ5wMq2U6fSR/view?usp=drivesdk"
+    },
+    "DOD_111689005.mp4": {
+      "bytes": 426911,
+      "sha256": "5bdc888fd25014c5519d625764233f66ee0214bfa48c1670aff5d7c00029a5d9",
+      "url": "https://drive.google.com/file/d/1dS6PCw4e4I_aeM7dokWZJxL--RhnXvZc/view?usp=drivesdk"
+    },
+    "DOE-UAP-D001_PANTEX_Image.pdf": {
+      "bytes": 164108,
+      "sha256": "4c007724fa7325d211123c153e1ed3eb989635302a6d2cd8757319d7f69358de",
+      "url": "https://drive.google.com/file/d/1Fdu5TGZeaU-wPyP9Et2yl7vgZn1aCw7J/view?usp=drivesdk"
+    },
+    "DOE-UAP-D002_JamesTuck_Correspondence.pdf": {
+      "bytes": 554461,
+      "sha256": "324a9795356cc793ede04a2494fa2eb18be10847baa490f605a22572c75f51ec",
+      "url": "https://drive.google.com/file/d/12LeaMjfllSO84kspwRzpmYmiPOu_IsHV/view?usp=drivesdk"
+    },
+    "DOE-UAP-D003_Pajarito_Astronomers.pdf": {
+      "bytes": 360462,
+      "sha256": "89ecb1163e42d3e8a215033b88e87ae3befe82a8dad1db112fae7e760bb756f4",
+      "url": "https://drive.google.com/file/d/1y5fzw2h0vj_oMTCNuwKIABIyDeej4-iB/view?usp=drivesdk"
+    },
+    "dos-uap-d1-cable-1-papua-new-guinea-january-1985.pdf": {
+      "bytes": 306604,
+      "sha256": "566894d9cb31e15818e87d54e848a634ddd711aa7fb9ed72402d4a759e3a3bf8",
+      "url": "https://drive.google.com/file/d/1uMq82eureUC3ambyqq4JnnUrlu68Q6hU/view?usp=drivesdk"
+    },
+    "dos-uap-d2-cable-2-kazakhstan-january-1994.pdf": {
+      "bytes": 382367,
+      "sha256": "e1d583556594e3e98f0ceea5598760c9d122283c4582f7d5f6c6c9ad96ad76e3",
+      "url": "https://drive.google.com/file/d/1jx75pRFd8K3tRQT6-dbV9Isjn6TYFz-O/view?usp=drivesdk"
+    },
+    "dow-uap-d10-mission-report-middle-east-may-2022.pdf": {
+      "bytes": 663290,
+      "sha256": "f9deed9063306b0c45a5a0f6b754db6967f7dc3a0ed66097f154be4b0f033399",
+      "url": "https://drive.google.com/file/d/1mX8JT2udMOmn47Y4VQfN4YqmTRFydRIq/view?usp=drivesdk"
+    },
+    "dow-uap-d12-mission-report-iraq-may-2022.pdf": {
+      "bytes": 670302,
+      "sha256": "00afb60938d05101a62d0af41fdfc6749612fcea806d90d5a1035a9dc874afb5",
+      "url": "https://drive.google.com/file/d/1eYYmqtmpSeImuZbWrna5uQ9DZ0DAvZz0/view?usp=drivesdk"
+    },
+    "dow-uap-d25-mission-report-greece-january-2024.pdf": {
+      "bytes": 680054,
+      "sha256": "bd5478d2e420f6ff46fb06014e39027e1caa415f55efdc9bd70a849ff6990356",
+      "url": "https://drive.google.com/file/d/1HjrhoMDMRkODpgIBYT9lkNQ1pAwCRO9f/view?usp=drivesdk"
+    },
+    "dow-uap-d27-mission-report-united-arab-emirates-october-2023.pdf": {
+      "bytes": 689226,
+      "sha256": "86275421f64583566fcc32b7422c5d991b35dd7d3700e01d3fcf24b279fff243",
+      "url": "https://drive.google.com/file/d/1YF3gnSQ2Eci9QyjR1XvTS1jQ7Z-Nu6cF/view?usp=drivesdk"
+    },
+    "dow-uap-d28-mission-report-east-china-sea-2024.pdf": {
+      "bytes": 633172,
+      "sha256": "e12c00b3e2d64e35eef5623499e6eb23b1bc21d304523c75d28d3f474d91d77e",
+      "url": "https://drive.google.com/file/d/1uf4XcolZdQ2ZrIo9CLi_RK4202pDn9ba/view?usp=drivesdk"
+    },
+    "dow-uap-d3-mission-report-arabian-gulf-2020.pdf": {
+      "bytes": 101111,
+      "sha256": "58219b8000454aa27424ead9530bf80420365a587b95d4c770a5dce916783b45",
+      "url": "https://drive.google.com/file/d/1pya8gMXmgOejaA_hdEcbHskqj6wdt1-B/view?usp=drivesdk"
+    },
+    "dow-uap-d32-mission-report_-syria-october-2024.pdf": {
+      "bytes": 651740,
+      "sha256": "fd4deb1e48fcfa7fd2370b6459877882e6d6fdd0226ecaa881a45fba690172df",
+      "url": "https://drive.google.com/file/d/1VnwYZ4-3hlXHt8c63W0uRzDYa00RsZC6/view?usp=drivesdk"
+    },
+    "dow-uap-d33-mission-report-greece-october-2023.pdf": {
+      "bytes": 897434,
+      "sha256": "7078d96f334dbf396e0e0a141f943009fe2191cd20842e16ee381bcbc2776c43",
+      "url": "https://drive.google.com/file/d/1CU0Zd8BnBKjXaK2DjMO4dJiCZC2vkKrj/view?usp=drivesdk"
+    },
+    "dow-uap-d38-range-fouler-debrief-middle-east-may-2020.pdf": {
+      "bytes": 342668,
+      "sha256": "90b353682ba2181149054d0911b7553e58e959438dd4de531a06fc387a332f85",
+      "url": "https://drive.google.com/file/d/1AO2vddQo-R-rzeuJj6FALof3wpOB8F4T/view?usp=drivesdk"
+    },
+    "dow-uap-d4-mission-report-arabian-gulf-2020.pdf": {
+      "bytes": 29121,
+      "sha256": "857deb5a9363aad6e7604c828574d1f44caa0128b3ee0cb5a69204cbcd95d269",
+      "url": "https://drive.google.com/file/d/11VwHFxdw-O5XP0f4kk4mef7kkPKNXC3e/view?usp=drivesdk"
+    },
+    "dow-uap-d42-range-fouler-debrief-japan-2023.pdf": {
+      "bytes": 295621,
+      "sha256": "d52431b354af55b1e86cb454e61fd61993af3b023a38f2d9e014a9c9d18d16b4",
+      "url": "https://drive.google.com/file/d/19ny6eK01TU0iHU5OB82cgwmSBb82uGcL/view?usp=drivesdk"
+    },
+    "dow-uap-d44-range-fouler-arabian-sea-october-2020.pdf": {
+      "bytes": 297873,
+      "sha256": "c5cfbc8bacca29db64346aaa03846a6e36eab01ac09e1e93d8d50028593cf3f9",
+      "url": "https://drive.google.com/file/d/1GiqovNGz8B2rJYzLGDf7k_UkW_x89-81/view?usp=drivesdk"
+    },
+    "dow-uap-d5-mission-report-arabian-gulf-2020.pdf": {
+      "bytes": 30588,
+      "sha256": "af150a6b5139abc632446c9d5999fd5abc4f3c476c6245f173faabb6e2132d10",
+      "url": "https://drive.google.com/file/d/1PBRw6PUT6G8ZotGhw9Gmayvew2JNCEed/view?usp=drivesdk"
+    },
+    "dow-uap-d50-email-correspondence-indopacom-april-2025.pdf": {
+      "bytes": 312451,
+      "sha256": "10c11e9bf4d6686159da48e3d9388e7d3afe4ae8b1e79725ec6c63ccc491e537",
+      "url": "https://drive.google.com/file/d/1gmXVXOqwHNZBpqrmKtyVwRKQAJhJFQ5n/view?usp=drivesdk"
+    },
+    "dow-uap-d51-email-correspondence-pacific-time-zone-march-2023.pdf": {
+      "bytes": 76470,
+      "sha256": "f21f4ae91e51810bfa8a6fce6c422f2bbf99c6277871846c642f987954c042f6",
+      "url": "https://drive.google.com/file/d/1B8LNLDlxOayxx91l2O629tuMNua_HRP3/view?usp=drivesdk"
+    },
+    "dow-uap-d52-email-correspondance-na-august-2024.pdf": {
+      "bytes": 66874,
+      "sha256": "90570293e61c9b228e557b2e83f6e32821f5cf13879b0c5b83c1b8b58153f510",
+      "url": "https://drive.google.com/file/d/17bhhy0eQqgqJXuW8Tg4oPfIIrixENK3z/view?usp=drivesdk"
+    },
+    "dow-uap-d54-mission-report-mediterranean-sea-na.pdf": {
+      "bytes": 20095,
+      "sha256": "03b730443d7be1c67478fc26da8ed664cb48b97acdb817caca3b04fd9b9b82a8",
+      "url": "https://drive.google.com/file/d/1VTRpaIjc3DNkjwq7p_ft7bg0kLKYGaf7/view?usp=drivesdk"
+    },
+    "dow-uap-d55-mission-report-syria-november-2016.pdf": {
+      "bytes": 207227,
+      "sha256": "f5885b95b57a81c08f0595c02950a07c250db050562520c52fb74f2195787166",
+      "url": "https://drive.google.com/file/d/1k7H2NYWgA0c0-jPMoACg_xW5fgSOr-Th/view?usp=drivesdk"
+    },
+    "dow-uap-d57-mission-report-gulf-of-aden-september-2020.pdf": {
+      "bytes": 295447,
+      "sha256": "2565433b0ac938d6123c611be75b30ec6cf99c192e71dbf4ef53c40a6852ca00",
+      "url": "https://drive.google.com/file/d/1IRke-T-oWsVCqn1PtvYMcotx34Azhev7/view?usp=drivesdk"
+    },
+    "dow-uap-d58-range-fouler-debrief-na-october-2020.pdf": {
+      "bytes": 301419,
+      "sha256": "c2bd370cdadc2f17649830713d55731aa22ceb76940fd64ae7ffc86fc0559261",
+      "url": "https://drive.google.com/file/d/1q1Q-8v_cnLqTW6T--3paNrSDotDfqB19/view?usp=drivesdk"
+    },
+    "dow-uap-d6-mission-report-arabian-gulf-2020.pdf": {
+      "bytes": 26847,
+      "sha256": "0f898352417d0447b3720c6eda131ac0cbe7e4cf90b8d1ceab60a431fa835457",
+      "url": "https://drive.google.com/file/d/1DkxlsQ9lA5UzFkvVBV04zncFAXSU9tin/view?usp=drivesdk"
+    },
+    "dow-uap-d61-mission-report-persian-gulf-august-2020.pdf": {
+      "bytes": 877324,
+      "sha256": "4ce20fc566edf4a3dcb8a8abd7a5dcd91046069f9e35f83912ad757c8c8be1b9",
+      "url": "https://drive.google.com/file/d/1yAc97o1z0_tYm3x2aIMu4SqJlmcQ9CBy/view?usp=drivesdk"
+    },
+    "dow-uap-d62-mission-report-strait-of-hormuz-september-2020.pdf": {
+      "bytes": 1045437,
+      "sha256": "36708d3c6121b00c55394ac4a648fbcbe5411c8b2c00ea8f42f9ca0e502c6b13",
+      "url": "https://drive.google.com/file/d/1VPAlFaHdOfdCueCyfcQ4inaOndKQuPCu/view?usp=drivesdk"
+    },
+    "dow-uap-d64-mission-report-iran-november-2020.pdf": {
+      "bytes": 860506,
+      "sha256": "8422fceb10b2eafcab525690cc9aff6827fc78d5ae5e34b44174d9cc78abbb7c",
+      "url": "https://drive.google.com/file/d/1ZuM2rfwpjstwp9xqVS7IYpRvDSyANldu/view?usp=drivesdk"
+    },
+    "dow-uap-d7-mission-report-arabian-gulf-2020.pdf": {
+      "bytes": 27337,
+      "sha256": "c4cae44b6ac7b4f4916ddff140d47b1e2a6ddc80ed72985877c07401d17fd76a",
+      "url": "https://drive.google.com/file/d/1rFSVbgzscbXqJTZHJAGN750S7vCtHDPC/view?usp=drivesdk"
+    },
+    "dow-uap-d74-mission-report-syria-november-2023.pdf": {
+      "bytes": 719044,
+      "sha256": "30708df4aa8484c668d3c3694560f5b57d5a10b6b3da1cfb826a925d9cc806e1",
+      "url": "https://drive.google.com/file/d/1voCuTvFxhIbY2yV9to6avMFavmGee0s6/view?usp=drivesdk"
+    },
+    "dow-uap-d75-mission-report-gulf-of-aden-july-2024.pdf": {
+      "bytes": 792150,
+      "sha256": "672b79390fe6595828c71e1f3df8cb0a2290f0658c36ed724e17ea167233b771",
+      "url": "https://drive.google.com/file/d/1j2cJC6cQkDJrrR7O3eP-S9eJUJ3hPsfP/view?usp=drivesdk"
+    },
+    "dow-uap-d8-mission-report-djibouti-2025.pdf": {
+      "bytes": 29154,
+      "sha256": "0a8548a845c3b45f90ee512bdfd8eac1af073072228e7e4d24e779d12025886c",
+      "url": "https://drive.google.com/file/d/1G0FX17NqTH_nhbkTHR5w3xpSBkYBKEeq/view?usp=drivesdk"
+    },
+    "fbi-photo-a1.png": {
+      "bytes": 94513,
+      "sha256": "6e05171abaf2e9652035f276b683dab78bf8d0964d66bbed5022be7425bacee3",
+      "url": "https://drive.google.com/file/d/1l7IqSQdqzdd4tvxpHufUMHbDlHY6C9rF/view?usp=drivesdk"
+    },
+    "fbi-photo-a2.png": {
+      "bytes": 98192,
+      "sha256": "7f7133940153eee809eb6389316bbd1b17bcb29059685c3f2d0e2ef67c4e33b8",
+      "url": "https://drive.google.com/file/d/1svJpMUWHibV1vPkTbKCbSkp9NXO4XP1F/view?usp=drivesdk"
+    },
+    "fbi-photo-a3.png": {
+      "bytes": 94807,
+      "sha256": "33fca4826934033f9043827d452bec1b9e3448c04bbcb19ea6d0ce61ee7d1635",
+      "url": "https://drive.google.com/file/d/1YyMYKUcU2jI6mPlO6-AW55AsW2fjLOA-/view?usp=drivesdk"
+    },
+    "fbi-photo-a4.png": {
+      "bytes": 96879,
+      "sha256": "211a0cf5a12935c616541d2536237ca50e23a00e52d035eef4d50343dc997f69",
+      "url": "https://drive.google.com/file/d/1Ovs6qf6fkzHH0l2EfuGRRu9GbAKYPkq0/view?usp=drivesdk"
+    },
+    "fbi-photo-a5.png": {
+      "bytes": 89225,
+      "sha256": "66b9b9de53f1dc02577773bb9ddc5ca3e8519c9429c1158f6a1519e516d5a0e2",
+      "url": "https://drive.google.com/file/d/1d4msDnn1_V7gQ22PuiuiecfF3FsvRgMN/view?usp=drivesdk"
+    },
+    "fbi-photo-a6.png": {
+      "bytes": 80159,
+      "sha256": "0686b305215d5a6ffe009dfbb06a6c7797d28e34880dfc682f4726ba7db30270",
+      "url": "https://drive.google.com/file/d/1rJP6FQ2R9rkhmtjKvHAusxb19fTcgP55/view?usp=drivesdk"
+    },
+    "fbi-photo-a7.png": {
+      "bytes": 88727,
+      "sha256": "25e87f1c743d7c6c972002a860a156a59265250be3c0acad282c269988ee0662",
+      "url": "https://drive.google.com/file/d/1BejDgedM0eHtYShr2UTtmZGzuIiDZ-Qq/view?usp=drivesdk"
+    },
+    "fbi-photo-a8.png": {
+      "bytes": 87292,
+      "sha256": "8554d8c9285918762503bc164a820b9a3731397c3814943e74ae5e1d98bf9c80",
+      "url": "https://drive.google.com/file/d/1g7QH7-7ahCyEo5ZwZIUmW1rlycrrywq9/view?usp=drivesdk"
+    },
+    "fbi-photo-b1.pdf": {
+      "bytes": 126599,
+      "sha256": "6a456b9add3f4f6d87e39fa26698261bd86c654fd9d812d3a6cbd869d2b4de85",
+      "url": "https://drive.google.com/file/d/19RQMzEtrX9mUbkXd3vPK4CTkX0fMAtzZ/view?usp=drivesdk"
+    },
+    "fbi-photo-b10.pdf": {
+      "bytes": 126186,
+      "sha256": "8195bb3076df73633e568307823bd2ff2ab53c50e8a427122e41db0c26e0cf53",
+      "url": "https://drive.google.com/file/d/1KC0BzjGNEGa4TCSK_Iflt4JeiF-5fgtL/view?usp=drivesdk"
+    },
+    "fbi-photo-b11.pdf": {
+      "bytes": 120485,
+      "sha256": "aad2a8d88ab6e1dae78467b1b8d4226424ecf19ec3f67eb9e9fc56a0dd38bda9",
+      "url": "https://drive.google.com/file/d/1EXHNGeX6ZBsGinlhkw63hf0ccwQZzryO/view?usp=drivesdk"
+    },
+    "fbi-photo-b12.pdf": {
+      "bytes": 120747,
+      "sha256": "1c4afdbae5c62023ed0c3cdf1272d864d851b5e178a2565ec8b744927c58c7ac",
+      "url": "https://drive.google.com/file/d/1zhr9Km_lJ42Bl21FuwUsFlFKLTXsVzbs/view?usp=drivesdk"
+    },
+    "fbi-photo-b13.pdf": {
+      "bytes": 66245,
+      "sha256": "259b451d1355deb3c7f63a640641231859fe482ee7929b243727adf78716b64d",
+      "url": "https://drive.google.com/file/d/1gZ_kvYTy29ICtVVBhf3Barii7FySLwqv/view?usp=drivesdk"
+    },
+    "fbi-photo-b14.pdf": {
+      "bytes": 74014,
+      "sha256": "31c9299629c77d05de4acd549edfd548841baacc8460fd1fec9c683082f5239d",
+      "url": "https://drive.google.com/file/d/1KcTrAwuhivo4m344DPLyxyV-LR1SB-0J/view?usp=drivesdk"
+    },
+    "fbi-photo-b15.pdf": {
+      "bytes": 62256,
+      "sha256": "92e6279262cc580978f5fd2bf9a0d1f1eb0e22326e6c2354fec861f174c7d611",
+      "url": "https://drive.google.com/file/d/1ErJL3ezUTQbju5bw5lu5VYW9M7TSI-68/view?usp=drivesdk"
+    },
+    "fbi-photo-b16.pdf": {
+      "bytes": 62669,
+      "sha256": "a9abc1e6d69201bd0954a34170c2e70407b377b1791497666c13b580c7ac7a8f",
+      "url": "https://drive.google.com/file/d/1fYfkd7wiBYebHmGHaj36sH2vlnYN3fSg/view?usp=drivesdk"
+    },
+    "fbi-photo-b17.pdf": {
+      "bytes": 65683,
+      "sha256": "f2d96af041ac6d451eb716109e2fd606d6071e7504f91e429ad6e8d5ae654745",
+      "url": "https://drive.google.com/file/d/1rmZEaqvwhxXaUb1aAsY7DnJ0kz2sbQmc/view?usp=drivesdk"
+    },
+    "fbi-photo-b18.pdf": {
+      "bytes": 61286,
+      "sha256": "64c4b8d8df93af933cc16efc183c27a4262284d0dffe2ca5f6479a32fa536eb0",
+      "url": "https://drive.google.com/file/d/1Pm0ubeEp2wIZt97UMlodqy7VLM-HE5hX/view?usp=drivesdk"
+    },
+    "fbi-photo-b19.pdf": {
+      "bytes": 125697,
+      "sha256": "43fc008a99501f57a114be1246ba3cae6004b734d2609c2f7eb6611b9209e509",
+      "url": "https://drive.google.com/file/d/1Rn3g0Wzrj7Yz3Ht9hDOO48uEXqFdXes1/view?usp=drivesdk"
+    },
+    "fbi-photo-b2.pdf": {
+      "bytes": 122637,
+      "sha256": "861e37148d76359fb10e52eb7c2f17760f60ca0977ef0ad1079c5cda11b19530",
+      "url": "https://drive.google.com/file/d/1Lh0eoS45NSYPKLgkEdL_H5VKTkZWpssp/view?usp=drivesdk"
+    },
+    "fbi-photo-b20.pdf": {
+      "bytes": 122810,
+      "sha256": "97112a6fe175f0458412961285976b9384b31eceb540fe00abbe1bd28e51ceaa",
+      "url": "https://drive.google.com/file/d/1nJq6nrWHU5271szL2ROurwaGA0AlzPfZ/view?usp=drivesdk"
+    },
+    "fbi-photo-b21.pdf": {
+      "bytes": 592551,
+      "sha256": "52b81ee21a3bfc5ecce1777d6e91d85aabe8bb905dab1963a793dd4787005214",
+      "url": "https://drive.google.com/file/d/1EGBH0DGDExP-JWtB-cTQn_gvO1BGmPOD/view?usp=drivesdk"
+    },
+    "fbi-photo-b22.pdf": {
+      "bytes": 66951,
+      "sha256": "8dd6f06197acb06f90d60387ecb21367c23b4f67c1011641a5be6e43f842a922",
+      "url": "https://drive.google.com/file/d/1VyIKd7YQ3DfdFanr0ZzCb9QtXE5ZDmd9/view?usp=drivesdk"
+    },
+    "fbi-photo-b23.pdf": {
+      "bytes": 63037,
+      "sha256": "921e5ea0a0b4264d6aabfecee036fc924bf11dd9c6212873122c0fa457de194a",
+      "url": "https://drive.google.com/file/d/13WjcBp2yiaG5AXIeoGvzIC0QG_0PcUhm/view?usp=drivesdk"
+    },
+    "fbi-photo-b24.pdf": {
+      "bytes": 67392,
+      "sha256": "8af86cd09af935b39d650d4db78adac5802600abc427f1683cc58cc44cf4bb42",
+      "url": "https://drive.google.com/file/d/1qbsHDVLGR2MNufnxwMHX8co8YwFdNjob/view?usp=drivesdk"
+    },
+    "fbi-photo-b3.pdf": {
+      "bytes": 169593,
+      "sha256": "8a58dbdbe84dc4f29f131c9c471354ac9a4cac9276bc2503eb09a6b9eb215f09",
+      "url": "https://drive.google.com/file/d/125y1sHZ5pgBwm_UO2l78G3p3FCakYAoF/view?usp=drivesdk"
+    },
+    "fbi-photo-b4.pdf": {
+      "bytes": 132213,
+      "sha256": "b9b413c19731ce7d48c503c45cc8d00fd1be08154e0321cbf18b9a3613e31c7d",
+      "url": "https://drive.google.com/file/d/1FuDDk_glkQudIxrmTfgs0lCkAtMrm7iY/view?usp=drivesdk"
+    },
+    "fbi-photo-b5.pdf": {
+      "bytes": 119604,
+      "sha256": "9048f6d63441caa23ca385c07340399b34a3c70cd9d21da4f79fd73da57aafac",
+      "url": "https://drive.google.com/file/d/1ffUEBlCAPjECuj81S2Ev_DokCq0ADXly/view?usp=drivesdk"
+    },
+    "fbi-photo-b6.pdf": {
+      "bytes": 124905,
+      "sha256": "c70c7334e7b8f38701fc9951e356cc702c194caaeae12f6e5a41c1bf0c2463e9",
+      "url": "https://drive.google.com/file/d/1BpMay3hH0lA8AP5pRDkHifVlq1hz4R9L/view?usp=drivesdk"
+    },
+    "fbi-photo-b7.pdf": {
+      "bytes": 135280,
+      "sha256": "829f0a7381883c14261023832fedb51259a06d50eae7ba13ca21b9b9c5b45713",
+      "url": "https://drive.google.com/file/d/1sq7DmZNbK7LefaWOJQ-gI9oYKd4fgveg/view?usp=drivesdk"
+    },
+    "fbi-photo-b8.pdf": {
+      "bytes": 124509,
+      "sha256": "bb60e830904c747b7a2a7f43b655d2c02534894529b74f36447d1a4b8f537701",
+      "url": "https://drive.google.com/file/d/1jX-nTK2f3wzo-O6cAvaXR0edyEbbfZo3/view?usp=drivesdk"
+    },
+    "fbi-photo-b9.pdf": {
+      "bytes": 125010,
+      "sha256": "86017c6972e7e6e110d86be0667a324d28b8d6c3e37d9fdb8acedddf3fd9dd02",
+      "url": "https://drive.google.com/file/d/1u02f4Uf5jnvnhei3Fd2H-kEPvXDt9Sig/view?usp=drivesdk"
+    },
+    "nasa-uap-d2-apollo-17-transcript-1972.pdf": {
+      "bytes": 643401,
+      "sha256": "18ee158476f1203b0ce45bc1eb9b209c225e30b4181ec0fb98b338b2cc0b7591",
+      "url": "https://drive.google.com/file/d/1c6d-3yWJ928riLgEYvRCbzSj_KGNLiGZ/view?usp=drivesdk"
+    },
+    "nasa-uap-d5-apollo-17-crew-debriefing-for-science-1973.pdf": {
+      "bytes": 122499,
+      "sha256": "23c76f92be6a04417373771a12229c0a6857b9769086989c1b5e459afb5c3e52",
+      "url": "https://drive.google.com/file/d/1PRwFYj0zlyFWgE5dlkDi02WZ0hvPa3KB/view?usp=drivesdk"
+    },
+    "nasa-uap-d6-apollo-17-technical-crew-debriefing-1973.pdf": {
+      "bytes": 513402,
+      "sha256": "2c874c40c55505f2348177ddde77c9fd015bf971e6e059c43508a92bc9ee6b30",
+      "url": "https://drive.google.com/file/d/1UyCKkNt8v3MlH0sYxShKSRlSkhLc_peb/view?usp=drivesdk"
+    },
+    "nasa-uap-d7-skylab-technical-crew-debriefing-1973.pdf": {
+      "bytes": 301657,
+      "sha256": "61f7e6594e7ab6959503214c73a2a591dc231a14ba92df8e36d0bb0a0fbd6691",
+      "url": "https://drive.google.com/file/d/15u99CpJSdCUeH132fC1d9BKMPFESUzBq/view?usp=drivesdk"
+    },
+    "ODNI-UAP-D001_USPER_Narrative_Senior_USIC.pdf": {
+      "bytes": 58516,
+      "sha256": "bef126d8702b94e760041d065bf4d6611443815a0e1ea671809bfd64319dbffb",
+      "url": "https://drive.google.com/file/d/15dxUkk4JjVWHpGWkOgmTWOEGQRkgpRx7/view?usp=drivesdk"
+    },
+    "serial_5_redacted_redacted.pdf": {
+      "bytes": 227126,
+      "sha256": "c38d267441b19350df557d9f3bfbd689fb5ba0619366373a7b9e6f8dce84bb8c",
+      "url": "https://drive.google.com/file/d/1J7f4sEP4PYREJqV0EVupF0UqCgLu0nsR/view?usp=drivesdk"
+    },
+    "serial-3_redacted.pdf": {
+      "bytes": 468817,
+      "sha256": "abe02815d6331854374cee46db6b1f948f83d9115d2121ac86f5836fef1b65a0",
+      "url": "https://drive.google.com/file/d/1GOyDyWV87tGjaZYGYsuEUvX-PdU5oiDZ/view?usp=drivesdk"
+    },
+    "serial-4-redacted_redacted.pdf": {
+      "bytes": 237155,
+      "sha256": "29ed0fb7cbe0be3c23965212bb83c58d3890a0de9253938ee4e9c9bb2349d5fe",
+      "url": "https://drive.google.com/file/d/18Bdn5pHo0C3AKw8gRUfkef5wWX3jGzmd/view?usp=drivesdk"
+    },
+    "usper-statement-redacted.pdf": {
+      "bytes": 786861,
+      "sha256": "60c1239f7a6bad9655cb66e7b3a82c7e582762f8b4248bc1b614cca9a82d6e37",
+      "url": "https://drive.google.com/file/d/1eBKXz0mi9KXJ-Lx1pqd4ZAjwvuhq4bmC/view?usp=drivesdk"
+    },
+    "western_us_event_slides_5.08.2026.pdf": {
+      "bytes": 63768,
+      "sha256": "8565c159b82f50a6e9038987f0b71541aa38f07737a91b08af1a5cf224b6a2f3",
+      "url": "https://drive.google.com/file/d/1QKSWePJWWgR0D2VkUrAeB04nIjS2cYfy/view?usp=drivesdk"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Data dictionary
+
+[Overview](../README.md) · [JSON Schema](schema.json) · [Inventory](snapshots.json) · [Integrity](../docs/integrity.md)
+
+Each dated JSON file is a portable Oriol schema 2 export. The [current snapshot](2026-06-05.json) contains one object. Extra fields are preserved. The schema specifies the required public subset.
+
+| Field | Meaning |
+|---|---|
+| `metadata.snapshot_date` | Capture date in UTC. The date in the filename uses ISO order. |
+| `metadata.archive_url`, `archive_csv_url` | Upstream endpoints recorded at collection time. They may return newer material. |
+| `archive_page_links` | Catalogue links, including fragments used by the source site. |
+| `catalog_pages` | Page number, URL, record count and text captured from each results page. |
+| `documents` | One item per catalogue entry. The array can contain multiple references to one file. |
+
+## Inside documents
+
+| Field | Use |
+|---|---|
+| `id` | Source-derived identifier. Match within a capture and compare across captures. A renamed identifier may appear as removal plus addition. |
+| `title`, `agency`, `catalog_page_number` | Title, publishing agency and original position by page. |
+| `description`, `raw_record` | Prefer a populated description, then the original “Description Blurb”. Raw rows preserve original labels, capitalization and blank cells. |
+| `incident_date`, `incident_location` | Verbatim strings. May be a year, range, approximate period, region, blank or N/A. Preserve uncertainty. |
+| `release_date` | US month/day/year string for publication. Two dates occur in this snapshot, May 8 and May 22, 2026. |
+| `document_kind`, `document_type` | Normalized category and source code. Audio files may use MP4 containers. |
+| `detail_url`, `download_url` | Catalogue entry and resolved external media. Access and content can change. |
+| `media_page_url`, `dvids_video_id` | Optional media context and upstream video identifier. |
+| `download_path` | Relative path to the collected file. Use the basename here for mirror lookups. Seven source filenames in `download_file_name` differ from the saved names. |
+| `download_bytes`, `downloaded_at` | Size and acquisition time when recorded. A second reference can omit both fields and include `download_duplicate_of_url`. |
+| `downloaded`, `download_status` | Collector status at capture time. Check the dated mirror inventory for current published coverage. |
+
+## Counting units
+
+The 222 unique IDs point to 221 unique paths. Both PR057 records refer to one file. Use record counts for catalogue coverage and distinct paths for storage. An individual incident may have several records. Missing descriptions, unknown dates and redactions do not imply a negative finding.
+
+The [mirror inventory](mirror/2026-06-05.json) maps saved filenames to public Drive URLs, byte counts and provider SHA-256 values. An absent entry means availability was unverified at the check date.

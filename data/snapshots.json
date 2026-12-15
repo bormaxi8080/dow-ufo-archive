@@ -1,0 +1,31 @@
+[
+  {
+    "date": "2026-06-05",
+    "schema": 2,
+    "json": "2026-06-05.json",
+    "sha256": "cf512bd36844a20b3e11825145702b70250c77ad07ba3a9324674daeb26ef9f8",
+    "records": 222,
+    "files": 221,
+    "known_bytes": 8326445344,
+    "unknown_sizes": 0,
+    "by_kind": {
+      "pdf": 122,
+      "video": 78,
+      "image": 14,
+      "audio": 8
+    },
+    "by_agency": {
+      "Department of War": 131,
+      "FBI": 57,
+      "NASA": 22,
+      "Department of State": 7,
+      "Department of Energy": 3,
+      "Central Intelligence Agency": 1,
+      "Office of the Director of National Intelligence": 1
+    },
+    "mirror": "mirror/2026-06-05.json",
+    "mirror_sha256": "efe604d6f3bf2662ef2607f165464aa4c7fa3a65d885beb83db21e6d623de924",
+    "mirror_files": 85,
+    "mirror_checked": "2026-12-15"
+  }
+]

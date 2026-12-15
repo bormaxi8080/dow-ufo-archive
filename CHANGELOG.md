@@ -4,6 +4,12 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 0.2.0 — 2026-12-15
+
+- Added a field guide, a JSON Schema and a reproducible inventory for every capture.
+- Indexed Drive URLs and provider checksums for 85 public attachments.
+- Added offline checks for catalogue counts, file identity and downloaded bytes.
+
 ## 0.1.0 — 2026-12-15
 
 - Published the portable June 5 catalogue and linked the partial Drive mirror.
