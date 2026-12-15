@@ -16,6 +16,8 @@ The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz
 
 [Data dictionary and schema](data/README.md) · [Snapshot manifest](data/snapshots.json) · [Integrity checks and methodology](docs/integrity.md)
 
+[Compare two captures](docs/comparison.md) by ID, original fields, file links and attachment hashes. One verified capture is currently available.
+
 ## Start with a question
 
 [Open the executed notebook](notebooks/archive_analysis.ipynb) for five offline examples. To search the original summaries and titles with Python 3.10+, try a keyword across the catalogue or limit results to one agency.

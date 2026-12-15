@@ -4,6 +4,12 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 0.4.0 — 2026-12-15
+
+- Added JSON reports of changed fields, catalogue IDs, download links and file paths.
+- Separated changes in mirror coverage from verified differences in SHA-256 hashes.
+- Included self-comparison and simulated change tests.
+
 ## 0.3.0 — 2026-12-15
 
 - Published a UTF-8 CSV with the original summaries and a searchable Python export.

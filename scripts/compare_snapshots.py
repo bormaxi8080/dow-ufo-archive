@@ -1,0 +1,63 @@
+"""Compare two public captures by record ID, with optional mirror evidence."""
+import argparse
+import json
+from pathlib import Path
+
+from validate_snapshot import read, validate
+
+# Ignore crawl timing, pagination and run-state differences.
+FIELDS = ("title", "agency", "document_kind", "release_date", "incident_date",
+          "incident_location", "description", "raw_record", "detail_url",
+          "download_url", "download_path", "media_page_url", "dvids_video_id",
+          "related_document_url", "download_bytes")
+
+
+def compare(before, after, old_files=None, new_files=None):
+    left_assets, right_assets = validate(before), validate(after)
+    left, right = ({r["id"]: r for r in snap["documents"]} for snap in (before, after))
+    changes = []
+    for key in sorted(left.keys() & right.keys()):
+        a, b = left[key], right[key]
+        fields = [k for k in FIELDS if a.get(k) != b.get(k)]
+        if "raw_record" in fields:
+            fields.remove("raw_record")
+            x, y = a["raw_record"], b["raw_record"]
+            fields.extend(f"raw_record.{k}" for k in sorted(x.keys() | y.keys())
+                          if k not in x or k not in y or x[k] != y[k])
+        if fields:
+            changes.append({"id": key, "fields": fields})
+
+    report = {
+        "from": before["metadata"]["snapshot_date"],
+        "to": after["metadata"]["snapshot_date"],
+        "added_ids": sorted(right.keys() - left.keys()),
+        "removed_ids": sorted(left.keys() - right.keys()),
+        "changed_records": changes,
+        "added_paths": sorted(right_assets.keys() - left_assets.keys()),
+        "removed_paths": sorted(left_assets.keys() - right_assets.keys()),
+        "file_comparison": None,
+    }
+    if old_files is not None and new_files is not None:
+        for files, assets in ((old_files, left_assets), (new_files, right_assets)):
+            if not files.keys() <= assets.keys():
+                raise ValueError("Mirror file absent from the supplied catalogue")
+        common = sorted(old_files.keys() & new_files.keys())
+        report["file_comparison"] = {
+            "matched_paths": len(common),
+            "different_hashes": [k for k in common
+                                 if old_files[k]["sha256"] != new_files[k]["sha256"]],
+            "newly_indexed": sorted(new_files.keys() - old_files.keys()),
+            "no_longer_indexed": sorted(old_files.keys() - new_files.keys()),
+        }
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("before", type=Path)
+    parser.add_argument("after", type=Path)
+    parser.add_argument("--mirrors", type=Path, nargs=2, metavar=("OLD", "NEW"))
+    args = parser.parse_args()
+    mirrors = [read(p)["files"] for p in args.mirrors] if args.mirrors else []
+    report = compare(read(args.before), read(args.after), *mirrors)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
