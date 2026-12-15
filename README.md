@@ -1,6 +1,6 @@
 # UFO / UAP Archive
 
-**[Download JSON](data/2026-06-05.json) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
+**[JSON](data/2026-06-05.json) · [CSV](data/2026-06-05.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
 
 Explore 222 records from seven US agencies in the [Department of War UFO archive](https://www.war.gov/UFO/). This independent snapshot preserves catalogue text, release dates and links to the original records as they appeared on **5 June 2026**. Later releases may differ.
 
@@ -17,6 +17,15 @@ The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz
 [Data dictionary and schema](data/README.md) · [Snapshot manifest](data/snapshots.json) · [Integrity checks and methodology](docs/integrity.md)
 
 ## Start with a question
+
+[Open the executed notebook](notebooks/archive_analysis.ipynb) for five offline examples. To search the original summaries and titles with Python 3.10+, try a keyword across the catalogue or limit results to one agency.
+
+```sh
+python3 scripts/export_csv.py --query Kazakhstan > mentions.csv
+python3 scripts/export_csv.py --agency NASA --kind image > photographs.csv
+```
+
+[Download all 222 rows](data/2026-06-05.csv) as UTF-8 CSV. The flat export keeps source dates as text and condenses whitespace. It prefixes cells beginning with spreadsheet formula characters with an apostrophe. Use the JSON for exact source text.
 
 Which agencies released these records? From the repository root, run the following with [jq](https://jqlang.org/).
 

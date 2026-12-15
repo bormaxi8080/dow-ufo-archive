@@ -4,6 +4,11 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 0.3.0 — 2026-12-15
+
+- Published a UTF-8 CSV with the original summaries and a searchable Python export.
+- Added an executed offline notebook covering integrity, agency totals, shared media, date coverage and keyword matches.
+
 ## 0.2.0 — 2026-12-15
 
 - Added a field guide, a JSON Schema and a reproducible inventory for every capture.
