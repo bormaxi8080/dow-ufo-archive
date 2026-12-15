@@ -1,49 +1,59 @@
-# UFO Archive — Data Collection Case Study
+# UFO / UAP Archive
 
-A case study in converting the [U.S. Department of War UFO archive](https://www.war.gov/UFO/) into structured research data with **Oriol Web Crawler**.
+**[Download JSON](data/2026-06-05.json) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
 
-**Status:** this public repository documents the workflow. It currently contains no downloadable JSON snapshot or source-document bundle. Technical walkthrough available on request via [LinkedIn](https://www.linkedin.com/in/osintech/).
+Explore 222 records from seven US agencies in the [Department of War UFO archive](https://www.war.gov/UFO/). This independent snapshot preserves catalogue text, release dates and links to the original records as they appeared on **5 June 2026**. Later releases may differ.
 
-## Task and approach
+| PDF | Video | Image | Audio | Distinct files |
+|---:|---:|---:|---:|---:|
+| 122 | 78 | 14 | 8 | 221 |
 
-The project collects heterogeneous public archive material and organizes it into a machine-readable snapshot for querying, archival research, enrichment, and downstream processing.
+## Get the data
 
-**Pipeline:** public web archive → automated collection → extraction → normalization → structured JSON research data.
+The complete **metadata snapshot** is [available as raw JSON](https://raw.githubusercontent.com/bormaxi8080/dow-ufo-archive/main/data/2026-06-05.json). No account or crawler is required. It uses Oriol schema 2. Keep the JSON beside the `war_gov_ufo_asset_archive/` directory to resolve local paths.
 
-Oriol separates collection scenarios from individual sources and supports browser automation and HTTP-based collection. This case demonstrates the path from source acquisition to reusable data rather than only a collection of saved links.
+The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) contains `assets/05.06.2026/` with [the same JSON](https://drive.google.com/file/d/1UwlIDOd4Fvhr18ABVrDQ3gd2mSjJxo9m/view?usp=drivesdk) and [a partial mirror of the files](https://drive.google.com/drive/folders/1JSwqagSdLD_F9rjnJarrZLWCsqhvCnCO). On 15 December 2026, **85 of 221** expected files matched by name and size. The full set would occupy 8,326,445,344 bytes. Use each record’s `download_url` to check the original host. Links may change.
 
-## Research outputs
+## Start with a question
 
-- Structured records derived from public archive pages.
-- Source references retained for verification and follow-up.
-- JSON-based output for subsequent queries and analysis.
+Which agencies released these records? From the repository root, run the following with [jq](https://jqlang.org/).
 
-Project overview and screenshots are preserved in the [OSINTech project history](https://github.com/bormaxi8080/bormaxi8080/blob/main/CHANGELOG.md#jun-2026--us-department-of-war-ufo-archive-snapshot).
-
-![Archive collection example](https://raw.githubusercontent.com/bormaxi8080/bormaxi8080/main/img/uap_1.png)
-
-## Example of a normalized record
-
-The following is an **illustrative schema**, not a record exported from the dataset or a claim about the current export field names:
-
-```json
-{
-  "source_url": "<original archive page URL>",
-  "title": "<source document title>",
-  "collected_at": "<UTC collection timestamp>",
-  "document_urls": ["<linked public document URL>"],
-  "text": "<extracted source text>"
-}
+```sh
+jq -r '.documents | group_by(.agency)[] | [.[0].agency, length] | @tsv' data/2026-06-05.json
 ```
 
-For a JSON array using this illustrative schema, a simple query could list titles and source URLs:
+| Agency | Records |
+|---|---:|
+| Department of War | 131 |
+| FBI | 57 |
+| NASA | 22 |
+| Department of State | 7 |
+| Department of Energy | 3 |
+| Central Intelligence Agency | 1 |
+| Office of the Director of National Intelligence | 1 |
 
-```bash
-jq -r '.[] | [.title, .source_url] | @tsv' snapshot.json
+Find the NASA photographs and open the corresponding source entries.
+
+```sh
+jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | [.title, .detail_url] | @tsv' data/2026-06-05.json
 ```
 
-Adapt queries to the field names of the actual export. No snapshot date, completeness guarantee, or live synchronization is implied by this documentation; these must be established from a specific export and its collection log.
+## How to read the archive
 
-## Related work
+[OSINTech](https://github.com/bormaxi8080) collected 23 catalogue pages with Oriol Web Crawler v.1. The export retains the original row in `raw_record`, normalizes metadata and resolves media links. The public copy replaces workstation paths with portable paths. The crawler itself is separate.
 
-[OSINTech profile and selected projects](https://github.com/bormaxi8080) · [OSINT tools and datasets](https://osintech.substack.com/)
+- Search `raw_record["Description Blurb"]` for the original summaries. The normalized `description` fields in this export are empty.
+- PR057a and PR057b refer to one video. Keep both catalogue entries when studying publication history. Count the file once when measuring storage.
+- A record describes material released by an agency. Its inclusion does not establish what happened, how many incidents occurred or what caused them. Some dates are approximate and some locations are broad regions.
+
+## Related projects
+
+| [![ʻOumuamua among star trails](img/eso1737b.jpg)](https://github.com/bormaxi8080/ouamuamua) | [![Stylized observation map](img/sightings.svg)](https://github.com/wlouie1/UFO-Sightings) |
+|---|---|
+| **[1I/ʻOumuamua Investigations](https://github.com/bormaxi8080/ouamuamua)** · Follow the astrometry and competing explanations for an interstellar object. [Interactive guide](https://bormaxi8080.github.io/ouamuamua/) | **[UFO Sightings](https://github.com/wlouie1/UFO-Sightings)** · Explore over 80,000 civilian reports from 1906–2014. [Interactive map](https://wlouie1.github.io/UFO-Sightings/) · [Author’s demo](https://github.com/wlouie1/UFO-Sightings/blob/master/resources/images/a4ufo_small.gif) |
+
+Photograph © [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Illustration credits](img/CREDITS.md)
+
+These projects use separate evidence. Neither catalogue was merged into the government snapshot. [Browse related archives, studies and reporting systems](docs/sources.md).
+
+[Project history](https://github.com/bormaxi8080/bormaxi8080/blob/main/CHANGELOG.md#jun-2026--ufo-archive-structured-research-dataset) · [OSINT tools and datasets](https://osintech.substack.com/) · [Technical walkthrough](https://www.linkedin.com/in/osintech/)

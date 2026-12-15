@@ -1,0 +1,9 @@
+.local/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+war_gov_ufo_asset_archive/
+war_gov_ufo_snapshot.json
+node_modules/
