@@ -4,6 +4,13 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.0.0 — 2026-12-15
+
+- Declared the documented schema 2 subset, CSV columns and command-line interface stable.
+- Added citation metadata, attribution guidance and a publication checklist.
+- Added automated checks for manifests, web assets, exports, release metadata and local links, plus optional WebKit interface tests.
+- Expanded the public Drive inventory to 105 of 221 expected files at 19:14 UTC on December 15. Attachment coverage is partial. The June 5 snapshot still contains 222 records.
+
 ## 0.5.0 — 2026-12-15
 
 - Built an offline English catalogue with a format chart, incident timeline, source summaries and an 18-link research guide.

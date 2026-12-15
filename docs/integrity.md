@@ -21,6 +21,6 @@ python3 scripts/validate_snapshot.py --date 2026-06-05 --verify-dir /path/to/war
 
 The first command recomputes catalogue and mirror hashes, checks the relationships between pages, IDs and file references, then compares the results to the committed manifest. The second also reads the local files indexed in the mirror and fails on missing files, size changes or SHA-256 mismatches. Extra files are ignored.
 
-On 15 December 2026, 85 files (25,689,899 bytes) matched the exported names and sizes. Google Drive provided hashes for these public files. No independent comparison to every upstream byte stream was made. A match confirms consistency with the indexed copy. It cannot authenticate the original event.
+On 15 December 2026 at 19:14 UTC, 105 files (681,885,854 bytes) matched the exported names and sizes. Google Drive provided hashes for these public files. No independent comparison to every upstream byte stream was made. A match confirms consistency with the indexed copy. It cannot authenticate the original event.
 
 Use a tagged release when citing a result. The mirror may grow independently of the Git history. Keep local originals outside the public repository and compare the portable output before release.

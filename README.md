@@ -22,7 +22,7 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 
 The complete **metadata snapshot** is [available as raw JSON](https://raw.githubusercontent.com/bormaxi8080/dow-ufo-archive/main/data/2026-06-05.json). No account or crawler is required. It uses Oriol schema 2. Keep the JSON beside the `war_gov_ufo_asset_archive/` directory to resolve local paths.
 
-The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) contains `assets/05.06.2026/` with [the same JSON](https://drive.google.com/file/d/1UwlIDOd4Fvhr18ABVrDQ3gd2mSjJxo9m/view?usp=drivesdk) and [a partial mirror of the files](https://drive.google.com/drive/folders/1JSwqagSdLD_F9rjnJarrZLWCsqhvCnCO). On 15 December 2026, **85 of 221** expected files matched by name and size. The full set would occupy 8,326,445,344 bytes. Use each record’s `download_url` to check the original host. Links may change.
+The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) contains `assets/05.06.2026/` with [the same JSON](https://drive.google.com/file/d/1UwlIDOd4Fvhr18ABVrDQ3gd2mSjJxo9m/view?usp=drivesdk) and [a partial mirror of the files](https://drive.google.com/drive/folders/1JSwqagSdLD_F9rjnJarrZLWCsqhvCnCO). At the 15 December 2026, 19:14 UTC inventory check, **105 of 221** expected files matched by name and size. The full set would occupy 8,326,445,344 bytes. Use each record’s `download_url` to check the original host. Links may change.
 
 [Data dictionary and schema](data/README.md) · [Snapshot manifest](data/snapshots.json) · [Integrity checks and methodology](docs/integrity.md)
 
@@ -68,6 +68,14 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 - Search `raw_record["Description Blurb"]` for the original summaries. The normalized `description` fields in this export are empty.
 - PR057a and PR057b refer to one video. Keep both catalogue entries when studying publication history. Count the file once when measuring storage.
 - A record describes material released by an agency. Its inclusion does not establish what happened, how many incidents occurred or what caused them. Some dates are approximate and some locations are broad regions.
+
+## Cite and verify
+
+> OSINTech (2026). *UFO / UAP Archive*, v1.0.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.0.0/data/2026-06-05.json).
+
+For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
+
+[Machine-readable citation](CITATION.cff) · [Rights and attribution](LICENSE.md) · [Contribute a correction or snapshot](CONTRIBUTING.md) · [Releases](https://github.com/bormaxi8080/dow-ufo-archive/releases)
 
 ## Related projects
 

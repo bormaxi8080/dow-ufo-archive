@@ -18,6 +18,11 @@ const basename = row => row.download_path.split("/").pop();
 const known = v => v && v !== "N/A" ? v : "Unknown";
 let capture, page = 1, results, searchIndex;
 
+function checkedAt(info) {
+  const time = info.mirror_timestamp?.slice(11,16);
+  return dateLabel(info.mirror_checked) + (time ? " at " + time + " UTC" : "");
+}
+
 function node(tag, text, cls) {
   const el = document.createElement(tag);
   if (text !== undefined) el.textContent = text;
@@ -94,7 +99,7 @@ function selectSnapshot() {
   searchIndex = rows.map(row => Object.values(row).join(" ").toLowerCase());
   $("summary").textContent = "Search " + info.records + " records from " +
     Object.keys(info.by_agency).length + " agencies. Read the original summaries and trace each entry to its source.";
-  $("coverage").textContent = info.mirror_files + " of " + info.files + " files indexed on " + dateLabel(info.mirror_checked) + ".";
+  $("coverage").textContent = info.mirror_files + " of " + info.files + " files indexed on " + checkedAt(info) + ".";
   drawChart();
   $("types").replaceChildren();
   for (const [key, [label, color]] of Object.entries(kinds)) {
@@ -281,7 +286,7 @@ function about() {
     node("p","Press / to search. All words must match somewhere in the row. Select formats above the search box. Choices within one filter are combined with OR. Different filters are combined with AND."),
     node("p","Export buttons include all matching rows across pages and preserve the current sort. For the full metadata, including original columns and collection details, use the snapshot below."),
     node("h3","Snapshot · " + dateLabel(info.date)),
-    node("p",info.mirror_files + " of " + info.files + " distinct files were indexed on Drive on " + dateLabel(info.mirror_checked) + ". External links may change."),
+    node("p",info.mirror_files + " of " + info.files + " distinct files were indexed on Drive on " + checkedAt(info) + ". External links may change."),
     node("p","Snapshot SHA-256 · " + info.sha256,"hash"));
   const files = node("div",undefined,"actions");
   for (const ext of ["json","csv"]) {

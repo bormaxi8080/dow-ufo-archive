@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -57,6 +57,7 @@ def validate(data):
     for row in docs:
         for key in ("id", "title", "agency", "release_date"):
             require(isinstance(row[key], str) and row[key].strip(), f"Empty {key}")
+        require(re.fullmatch(r"\d{1,2}/\d{1,2}/(?:\d{2}|\d{4})", row["release_date"]), "Unexpected release date")
         require(row["document_kind"] in {"pdf", "video", "image", "audio"}, "Unknown type")
         require(isinstance(row["raw_record"], dict), "Expected original row")
         require(all(isinstance(row[k], str) for k in ("incident_date", "incident_location")),
@@ -86,6 +87,10 @@ def inventory(path):
     mirror = read(mirror_path)
     check_private_paths(mirror)
     date.fromisoformat(mirror["checked_utc"])
+    if mirror.get("checked_at"):
+        when = datetime.fromisoformat(mirror["checked_at"].replace("Z", "+00:00"))
+        require(when.date().isoformat() == mirror["checked_utc"] and when.utcoffset() is not None
+                and when.utcoffset().total_seconds() == 0, "Expected UTC mirror timestamp")
     for name, item in mirror["files"].items():
         require(name in assets and item["bytes"] == assets[name]["bytes"],
                 f"Unexpected mirror file or size for {name}")
@@ -102,6 +107,8 @@ def inventory(path):
         "by_agency": dict(Counter(r["agency"] for r in docs).most_common()),
         "mirror": f"mirror/{path.name}", "mirror_sha256": sha256(mirror_path),
         "mirror_files": len(mirror["files"]), "mirror_checked": mirror["checked_utc"],
+        "mirror_timestamp": mirror.get("checked_at"),
+        "mirror_bytes": sum(f["bytes"] for f in mirror["files"].values()),
     }
 
 

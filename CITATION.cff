@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite this release, the capture date, record ID and the original issuing agency."
+type: dataset
+title: "UFO / UAP Archive"
+authors:
+  - name: "OSINTech"
+    website: "https://github.com/bormaxi8080"
+version: "1.0.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/bormaxi8080/dow-ufo-archive"
+url: "https://bormaxi8080.github.io/dow-ufo-archive/"
+keywords:
+  - public records
+  - UFO
+  - UAP
+  - archival research
+  - OSINT

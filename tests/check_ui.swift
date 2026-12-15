@@ -1,0 +1,58 @@
+import AppKit
+import WebKit
+
+let app = NSApplication.shared
+app.setActivationPolicy(.prohibited)
+let width = Int(CommandLine.arguments.dropFirst().first ?? "1220") ?? 1220
+let dir = URL(fileURLWithPath:FileManager.default.currentDirectoryPath, isDirectory:true)
+let web = WKWebView(frame:NSRect(x:0,y:0,width:width,height:width < 700 ? 860 : 980))
+let entry = dir.appendingPathComponent("index.html")
+var finished = false
+let checks = """
+(()=>{
+ const check=(ok, name)=>{ if(!ok)throw Error(name); };
+ const id=x=>document.getElementById(x);
+ id('snapshot').value=String(snapshots.findIndex(s=>s.info.date==='2026-06-05'));
+ selectSnapshot();
+ const report=[innerWidth, document.body.scrollWidth,id('count').innerText];
+ check(innerWidth>=document.body.scrollWidth,'overflow');
+ check(results.length===222 && document.querySelectorAll('.record').length===12,'initial results');
+ check(JSON.parse(serialize(results,'json')).length===222,'JSON count');
+ check(serialize(results,'csv').split('\\n').length===224,'CSV count');
+ id('pages').lastChild.click();check(page===2,'paging');
+ id('search').value='kazakhstan';id('search').dispatchEvent(new Event('input'));
+ check(results.length===2 && page===1,'keyword');
+ id('rows').firstChild.click();check(id('detail').open && id('content').querySelectorAll('a').length>=2,'record');
+ id('close').click();reset();
+ id('types').querySelector('[data-kind=image]').click();
+ check(results.length===14,'image filter');
+ id('agencies').querySelector('input[value=NASA]').click();check(results.length===6,'agency');
+ id('search').value='no-such-record-zzzzz';id('search').dispatchEvent(new Event('input'));check(!results.length,'empty state');
+ id('rows').querySelector('button').click();check(results.length===222,'clear');
+ id('mirrored').click();check(new Set(results.map(basename)).size===capture.info.mirror_files,'drive');reset();
+ if (innerWidth<=780) id('toggle').click();
+ for (const label of document.querySelectorAll('#filters label')) check(label.getBoundingClientRect().right<=id('filters').getBoundingClientRect().right+1, 'overlapping filters');
+ id('decades').querySelector('input[value=Undated]').click();check(results.length===65,'timeline');reset();
+ check(decade('1948-1950')==='1940s' && decade('3/18/45')==='1940s' && decade('Late 2025')==='2020s','dates');
+ id('sort').value='earliest';id('sort').dispatchEvent(new Event('change'));check(results[0].release_date==='5/8/26','sort');
+ id('dates').querySelector('input').click();check(results.length===158,'release filter');reset();
+ id('sources').click();check(id('detail').open && id('content').querySelectorAll('a').length>=20,'guide');id('close').click();
+ id('about').click();check(id('content').querySelectorAll('[download]').length===2,'about');id('close').click();
+ return report.concat('all UI checks passed');
+})()
+"""
+web.loadFileURL(entry, allowingReadAccessTo:dir)
+Timer.scheduledTimer(withTimeInterval:0.3,repeats:true){timer in
+    if web.isLoading || finished { return }
+    finished = true
+    web.evaluateJavaScript(checks) { result, error in
+        if let error = error as NSError? {
+            print(error.userInfo)
+            exit(1)
+        }
+        print(result as Any)
+        exit(0)
+    }
+}
+Timer.scheduledTimer(withTimeInterval:20,repeats:false){_ in print("timeout");exit(2)}
+app.run()
