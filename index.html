@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10171a">
+  <meta name="description" content="Search an independent snapshot of US government UFO and UAP records. Read source summaries, compare releases and export research data.">
+  <title>UFO / UAP Archive · OSINTech</title>
+  <link rel="icon" href="img/mark.svg">
+  <link rel="stylesheet" href="web/archive.css">
+  <script defer src="web/data.js"></script>
+  <script defer src="web/archive.js"></script>
+</head>
+<body>
+  <a class="skip" href="#search">Search records</a>
+  <header><div class="wrap top">
+    <a class="brand" href="./index.html"><img src="img/mark.svg" alt="" width="33" height="33"> OSINTech <span> / </span> <small>Archives</small></a>
+    <nav aria-label="Main">
+      <a aria-current="page" href="#catalogue">Catalogue</a>
+      <button id="sources">Research guide</button>
+      <button id="about">About</button>
+      <a href="https://github.com/bormaxi8080/dow-ufo-archive" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <div class="overline"><i></i> US government records</div>
+        <h1 id="title">UFO <span>/</span> UAP Archive</h1>
+        <p id="summary"></p>
+        <div class="actions">
+          <label class="capture">Snapshot <select id="snapshot" aria-label="Snapshot date"></select></label>
+          <a class="drive" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing">Google Drive ↗</a>
+        </div>
+      </div>
+      <div class="breakdown">
+        <svg id="chart" viewBox="0 0 200 200" role="img" aria-label="Records by format"></svg>
+        <div class="legend"><h2 class="overline">By format</h2><div id="types"></div></div>
+      </div>
+    </section>
+    <section id="catalogue" aria-label="Catalogue">
+      <div class="tools">
+        <label class="search"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" id="search" aria-label="Search catalogue" placeholder="Search titles, summaries, places or IDs" autocomplete="off"><kbd>/</kbd>
+        </label>
+        <button id="toggle" aria-controls="filters" aria-expanded="false">Filters</button>
+        <label class="sort">Sort <select id="sort" aria-label="Sort records"><option value="source">Source order</option><option value="latest">Latest release</option><option value="earliest">Earliest release</option><option value="title">Title A–Z</option><option value="agency">Agency A–Z</option></select></label>
+      </div>
+      <div class="layout">
+        <aside id="filters" aria-label="Filters">
+          <div class="row"><h2>Filters</h2><button class="reset">Reset</button></div>
+          <fieldset><legend>Agency</legend><div id="agencies"></div></fieldset>
+          <fieldset><legend>Release date</legend><div id="dates"></div></fieldset>
+          <fieldset><legend>Availability</legend><label><input id="mirrored" type="checkbox">On Google Drive</label><small id="coverage"></small></fieldset>
+          <fieldset><legend>Incident timeline</legend><div id="decades"></div><small>Records by decade of the first reported date.</small></fieldset>
+        </aside>
+        <section class="results" aria-labelledby="count">
+          <div class="row">
+            <h2 id="count" aria-live="polite"></h2>
+            <div class="exports"><span>Export</span><button id="csv" title="Download filtered rows as CSV">↓ CSV</button><button id="json" title="Download filtered rows as JSON">↓ JSON</button></div>
+          </div>
+          <div id="active"></div>
+          <div class="columns heading" aria-hidden="true"><span>Record</span><span>Agency</span><span>Released</span></div>
+          <div id="rows"></div>
+          <div id="pages" class="row"></div>
+        </section>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to search, or <a href="data/2026-06-05.csv">open the CSV</a>.</noscript>
+  </main>
+  <footer><div class="wrap row"><span>Independent archive · OSINTech</span><a href="https://github.com/bormaxi8080/dow-ufo-archive/blob/main/CHANGELOG.md">Release history ↗</a></div></footer>
+  <dialog id="detail" aria-labelledby="dialog-title">
+    <div class="row dialog-top"><span id="category" class="overline"></span><button id="close" aria-label="Close dialog">✕</button></div>
+    <article id="content"></article>
+  </dialog>
+</body>
+</html>

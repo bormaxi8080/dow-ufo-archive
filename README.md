@@ -1,12 +1,22 @@
 # UFO / UAP Archive
 
-**[JSON](data/2026-06-05.json) · [CSV](data/2026-06-05.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
+**[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [JSON](data/2026-06-05.json) · [CSV](data/2026-06-05.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
 
 Explore 222 records from seven US agencies in the [Department of War UFO archive](https://www.war.gov/UFO/). This independent snapshot preserves catalogue text, release dates and links to the original records as they appeared on **5 June 2026**. Later releases may differ.
 
 | PDF | Video | Image | Audio | Distinct files |
 |---:|---:|---:|---:|---:|
 | 122 | 78 | 14 | 8 | 221 |
+
+[![Catalogue with format counts, search, filters and export controls](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/)
+
+## Search the catalogue
+
+[Open the interactive archive](https://bormaxi8080.github.io/dow-ufo-archive/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. External documents and image previews require a connection.
+
+- Press `/` to search. Try `Kazakhstan` or `Apollo 17`. Select one or more formats in the chart legend.
+- Filter by agency, release date, incident decade or availability on Drive. Ranges use the first year. Two-digit years use the 100 years ending in the capture year. Sixty-five entries have no usable incident date.
+- Open a row to see its original summary and file references. Export the filtered rows across all pages as CSV or flat JSON. The full snapshot below includes the original columns and collection metadata.
 
 ## Get the data
 

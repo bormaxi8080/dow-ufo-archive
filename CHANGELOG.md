@@ -4,6 +4,12 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 0.5.0 — 2026-12-15
+
+- Built an offline English catalogue with a format chart, incident timeline, source summaries and an 18-link research guide.
+- Added full-text search, multi-select filters, sorting, image previews and CSV or JSON exports across all results.
+- Linked verified Drive entries and kept original URLs available for the rest.
+
 ## 0.4.0 — 2026-12-15
 
 - Added JSON reports of changed fields, catalogue IDs, download links and file paths.
