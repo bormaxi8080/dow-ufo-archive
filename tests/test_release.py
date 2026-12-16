@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build_site import build, sources
-from validate_snapshot import DATA, ROOT, inventory, read, snapshots
+from validate_snapshot import DATA, ROOT, inventory, read, sha256, snapshots
 
 
 class ReleaseTests(unittest.TestCase):
@@ -21,6 +21,22 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('lang="en"', html)
         for link in re.findall(r'(?:src|href)="([^"]+)"', html):
             self.check_path(ROOT, link)
+
+    def test_archive_cover(self):
+        name = "nasa-uap-vm5-apollo-12-1969.jpg"
+        mirror = read(DATA / "mirror/2026-06-05.json")["files"][name]
+        cover = ROOT / "img" / name
+        self.assertEqual(cover.stat().st_size, mirror["bytes"])
+        self.assertEqual(sha256(cover), mirror["sha256"])
+        snapshot = read(DATA / "2026-06-05.json")
+        record = next(row for row in snapshot["documents"]
+                      if Path(row["download_path"]).name == name)
+        for path in ("README.md", "index.html"):
+            content = (ROOT / path).read_text(encoding="utf-8")
+            self.assertIn(f'src="img/{name}"', content)
+            self.assertIn(record["detail_url"], content)
+        credits = (ROOT / "img/CREDITS.md").read_text(encoding="utf-8")
+        self.assertIn(record["download_url"], credits)
 
     def check_path(self, folder, link):
         if link.startswith(("https://", "#")):

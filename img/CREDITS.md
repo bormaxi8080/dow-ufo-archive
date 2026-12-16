@@ -6,3 +6,5 @@
 - [sightings.svg](sightings.svg) · Original schematic for this guide. Dots are decorative. The [interactive map and its demo](https://github.com/wlouie1/UFO-Sightings) belong to their respective creators and are linked externally.
 - [catalogue.png](catalogue.png) · WebKit capture of the English interface displaying the June 5 snapshot.
 - [mark.svg](mark.svg) · Original archive symbol.
+
+- [nasa-uap-vm5-apollo-12-1969.jpg](nasa-uap-vm5-apollo-12-1969.jpg) · NASA, Apollo 12, 1969; [Department of War UAP archive, NASA-UAP-VM005](https://www.war.gov/UFO/#NASA-UAP-VM005-Apollo-12-1969), VIRIN 260508-O-D0360-1071, released May 8, 2026. The repository preserves the released annotated JPEG without changing its bytes. Its SHA-256 matches the Drive copy indexed in the June 5 snapshot mirror. The publisher’s five callouts are contextual annotations, not analytical findings or determinations about the objects. [Original download](https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm5-apollo-12-1969.jpg).

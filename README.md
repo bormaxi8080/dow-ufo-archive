@@ -4,6 +4,10 @@
 
 Explore 222 records from seven US agencies in the [Department of War UFO archive](https://www.war.gov/UFO/). This independent snapshot preserves catalogue text, release dates and links to the original records as they appeared on **5 June 2026**. Later releases may differ.
 
+<a href="img/nasa-uap-vm5-apollo-12-1969.jpg"><img src="img/nasa-uap-vm5-apollo-12-1969.jpg" width="600" alt="Apollo 12 lunar surface and five annotated areas of interest above the horizon"></a>
+
+*Apollo 12, 1969 · [NASA-UAP-VM005](https://www.war.gov/UFO/#NASA-UAP-VM005-Apollo-12-1969). Highlights are from the published archive and are not conclusions about the nature of the phenomena.*
+
 | PDF | Video | Image | Audio | Distinct files |
 |---:|---:|---:|---:|---:|
 | 122 | 78 | 14 | 8 | 221 |
