@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify metadata and checksums
-        run: python3 scripts/validate_snapshot.py
+        run: python3 scripts/validate_snapshot.py --require-complete --date 2026-06-05
       - name: Check offline index and JavaScript
         run: |
           python3 scripts/build_site.py --check

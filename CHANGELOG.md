@@ -4,12 +4,18 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## Unreleased
+
+- Reconciled the 5 June capture with a complete paginated Drive folder inventory on 16 December: 221 of 221 unique files, 8,326,445,344 bytes; 116 previously unindexed attachments were already on Drive.
+- Published a matching mirror JSON and a 223-entry SHA256SUMS file in the Drive capture folder; rebuilt the offline web index and updated coverage messaging.
+- Added a strict complete-folder reconciliation tool, tests for pagination and identity/hash/size discrepancies, and a completeness check in CI. No source snapshot bytes or existing Drive attachment IDs were changed.
+
 ## 1.0.0 — 2026-12-15
 
 - Declared the documented schema 2 subset, CSV columns and command-line interface stable.
 - Added citation metadata, attribution guidance and a publication checklist.
 - Added automated checks for manifests, web assets, exports, release metadata and local links, plus optional WebKit interface tests.
-- Expanded the public Drive inventory to 105 of 221 expected files at 19:14 UTC on December 15. Attachment coverage is partial. The June 5 snapshot still contains 222 records.
+- Expanded the public Drive inventory to 105 of 221 expected files at 19:14 UTC on December 15. The index was partial at this check. The June 5 snapshot still contains 222 records.
 
 ## 0.5.0 — 2026-12-15
 

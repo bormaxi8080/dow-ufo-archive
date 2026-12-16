@@ -33,3 +33,5 @@ Each dated JSON file is a portable Oriol schema 2 export. The [current snapshot]
 The 222 unique IDs point to 221 unique paths. Both PR057 records refer to one file. Use record counts for catalogue coverage and distinct paths for storage. An individual incident may have several records. Missing descriptions, unknown dates and redactions do not imply a negative finding.
 
 The [mirror inventory](mirror/2026-06-05.json) maps saved filenames to public Drive URLs, byte counts and provider SHA-256 values. An absent entry means availability was unverified at the check date.
+
+The [verified Drive checksum list](mirror/2026-06-05.sha256) is relative to the downloaded capture folder (not the Git checkout) and covers 223 files: the 221 attachments, the portable snapshot and the complete mirror JSON. See [verification instructions](../docs/integrity.md).

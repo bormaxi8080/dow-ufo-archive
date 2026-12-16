@@ -23,6 +23,12 @@ function checkedAt(info) {
   return dateLabel(info.mirror_checked) + (time ? " at " + time + " UTC" : "");
 }
 
+function mirrorCoverage(info) {
+  const complete = info.mirror_files === info.files && info.unknown_sizes === 0 && info.mirror_bytes === info.known_bytes;
+  return (complete ? "Complete mirror: " : "Partial mirror: ") + info.mirror_files + " of " + info.files +
+    " distinct files indexed on " + checkedAt(info) + ".";
+}
+
 function node(tag, text, cls) {
   const el = document.createElement(tag);
   if (text !== undefined) el.textContent = text;
@@ -99,7 +105,7 @@ function selectSnapshot() {
   searchIndex = rows.map(row => Object.values(row).join(" ").toLowerCase());
   $("summary").textContent = "Search " + info.records + " records from " +
     Object.keys(info.by_agency).length + " agencies. Read the original summaries and trace each entry to its source.";
-  $("coverage").textContent = info.mirror_files + " of " + info.files + " files indexed on " + checkedAt(info) + ".";
+  $("coverage").textContent = mirrorCoverage(info);
   drawChart();
   $("types").replaceChildren();
   for (const [key, [label, color]] of Object.entries(kinds)) {
@@ -225,11 +231,12 @@ function openDialog(category,title) {
 function showRecord(r) {
   const content = openDialog(kinds[r.document_kind][0] + " / " + r.agency,r.title);
   const copy = capture.files[basename(r)];
+  const size = copy?.bytes ?? r.download_bytes;
   const attrs = node("dl");
   for (const [k,v] of [
     ["Incident date",known(r.incident_date)],["Location",known(r.incident_location)],
-    ["Released",dateLabel(released(r.release_date))],["File size",r.download_bytes ?
-       (r.download_bytes / 1e6).toFixed(2) + " MB" : "See shared file"]]) {
+    ["Released",dateLabel(released(r.release_date))],["File size",size !== "" && size != null ?
+       (size / 1e6).toFixed(2) + " MB" : "See shared file"]]) {
     const pair = node("div");
     pair.append(node("dt",k),node("dd",v));
     attrs.append(pair);
@@ -286,7 +293,7 @@ function about() {
     node("p","Press / to search. All words must match somewhere in the row. Select formats above the search box. Choices within one filter are combined with OR. Different filters are combined with AND."),
     node("p","Export buttons include all matching rows across pages and preserve the current sort. For the full metadata, including original columns and collection details, use the snapshot below."),
     node("h3","Snapshot · " + dateLabel(info.date)),
-    node("p",info.mirror_files + " of " + info.files + " distinct files were indexed on Drive on " + checkedAt(info) + ". External links may change."),
+    node("p",mirrorCoverage(info) + " Drive hashes describe the indexed copies. External links may change."),
     node("p","Snapshot SHA-256 · " + info.sha256,"hash"));
   const files = node("div",undefined,"actions");
   for (const ext of ["json","csv"]) {

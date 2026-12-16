@@ -24,10 +24,10 @@
       "Office of the Director of National Intelligence": 1
     },
     "mirror": "mirror/2026-06-05.json",
-    "mirror_sha256": "acf374f48ef4a03c028abd2eeb54e6e640027fc946be399ae872c661f4c8b84a",
-    "mirror_files": 105,
-    "mirror_checked": "2026-12-15",
-    "mirror_timestamp": "2026-12-15T19:14:00Z",
-    "mirror_bytes": 681885854
+    "mirror_sha256": "c477d39593a76bccbea45fd37c1305e78ac5701bac3ffd260b957990b5b570f6",
+    "mirror_files": 221,
+    "mirror_checked": "2026-12-16",
+    "mirror_timestamp": "2026-12-16T05:08:46Z",
+    "mirror_bytes": 8326445344
   }
 ]

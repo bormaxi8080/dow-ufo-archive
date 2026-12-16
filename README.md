@@ -10,6 +10,8 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 
 [![Catalogue with format counts, search, filters and export controls](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/)
 
+*Preview from the initial catalogue release; the live Drive indicators now reflect the complete mirror.*
+
 ## Search the catalogue
 
 [Open the interactive archive](https://bormaxi8080.github.io/dow-ufo-archive/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. External documents and image previews require a connection.
@@ -22,7 +24,7 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 
 The complete **metadata snapshot** is [available as raw JSON](https://raw.githubusercontent.com/bormaxi8080/dow-ufo-archive/main/data/2026-06-05.json). No account or crawler is required. It uses Oriol schema 2. Keep the JSON beside the `war_gov_ufo_asset_archive/` directory to resolve local paths.
 
-The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) contains `assets/05.06.2026/` with [the same JSON](https://drive.google.com/file/d/1UwlIDOd4Fvhr18ABVrDQ3gd2mSjJxo9m/view?usp=drivesdk) and [a partial mirror of the files](https://drive.google.com/drive/folders/1JSwqagSdLD_F9rjnJarrZLWCsqhvCnCO). At the 15 December 2026, 19:14 UTC inventory check, **105 of 221** expected files matched by name and size. The full set would occupy 8,326,445,344 bytes. Use each record’s `download_url` to check the original host. Links may change.
+The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) contains `assets/05.06.2026/` with [the same JSON](https://drive.google.com/file/d/1UwlIDOd4Fvhr18ABVrDQ3gd2mSjJxo9m/view?usp=drivesdk) and [the complete attachment mirror](https://drive.google.com/drive/folders/1JSwqagSdLD_F9rjnJarrZLWCsqhvCnCO). At the 16 December 2026, 05:08 UTC inventory check, **221 of 221 unique files** matched the catalogue by filename and byte size (8,326,445,344 bytes; zero missing, extra or duplicate files). All 221 Drive SHA-256 values are indexed. The 222 catalogue records include two references to one video. Download the [Drive inventory](https://drive.google.com/file/d/1A495ws8aCNARhkZM6stdw_5Ia-dOEPdk/view?usp=drivesdk) and [SHA256SUMS](https://drive.google.com/file/d/1XxE0smZ_xK7mt8PPxecbTFfHdriu9hiq/view?usp=drivesdk) alongside the snapshot to verify a local copy. Provider hashes identify the Drive copies, not independently authenticated upstream originals. Use each record’s `download_url` to check the original host. Links may change.
 
 [Data dictionary and schema](data/README.md) · [Snapshot manifest](data/snapshots.json) · [Integrity checks and methodology](docs/integrity.md)
 

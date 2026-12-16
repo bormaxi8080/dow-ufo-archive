@@ -91,12 +91,16 @@ def inventory(path):
         when = datetime.fromisoformat(mirror["checked_at"].replace("Z", "+00:00"))
         require(when.date().isoformat() == mirror["checked_utc"] and when.utcoffset() is not None
                 and when.utcoffset().total_seconds() == 0, "Expected UTC mirror timestamp")
+    drive_ids = set()
     for name, item in mirror["files"].items():
         require(name in assets and item["bytes"] == assets[name]["bytes"],
                 f"Unexpected mirror file or size for {name}")
         require(re.fullmatch("[0-9a-f]{64}", item["sha256"]), f"Invalid SHA-256 for {name}")
         require(valid_url(item["url"]) and urlsplit(item["url"]).hostname == "drive.google.com",
                 "Invalid Drive URL")
+        match = re.fullmatch(r"/file/d/([A-Za-z0-9_-]+)(?:/view)?/?", urlsplit(item["url"]).path)
+        require(match and match[1] not in drive_ids, f"Invalid or duplicate Drive file ID for {name}")
+        drive_ids.add(match[1])
     docs = data["documents"]
     return {
         "date": stamp, "schema": data["schema_version"], "json": path.name,
@@ -127,10 +131,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Refresh the manifest after review")
     parser.add_argument("--verify-dir", type=Path, help="Check files in a downloaded mirror directory")
-    parser.add_argument("--date", help="Snapshot for --verify-dir, defaults to the newest")
+    parser.add_argument("--date", help="Snapshot for --verify-dir/--require-complete, defaults to the newest")
+    parser.add_argument("--require-complete", action="store_true", help="Fail unless every unique asset of the selected snapshot is indexed")
     args = parser.parse_args()
     manifest = [inventory(path) for path in snapshots()]
     require(manifest, "No snapshots")
+    stamp = args.date or manifest[0]["date"]
+    require(stamp in {i["date"] for i in manifest}, "Unknown snapshot")
+    if args.require_complete:
+        selected = next(i for i in manifest if i["date"] == stamp)
+        require(selected["mirror_files"] == selected["files"] and selected["unknown_sizes"] == 0
+                and selected["mirror_bytes"] == selected["known_bytes"], f"Incomplete mirror for {stamp}")
     index = DATA / "snapshots.json"
     if args.write:
         index.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -140,8 +151,6 @@ def main():
         print(f"{info['date']} | {info['records']} records | {info['files']} files | "
               f"{info['mirror_files']} indexed on Drive")
     if args.verify_dir:
-        stamp = args.date or manifest[0]["date"]
-        require(stamp in {i["date"] for i in manifest}, "Unknown snapshot")
         files = read(DATA / "mirror" / f"{stamp}.json")["files"]
         verify_downloads(args.verify_dir, files)
         print(f"Verified {len(files)} downloaded files by SHA-256.")

@@ -17,7 +17,7 @@ Use Python 3.10+ from the repository root. Keep raw inputs and unpublished attac
    ```
 
 2. Inspect the result for private data and check its provenance. Review all fields beyond the automated path scan. Check IDs, dates, page counts, filenames and the source URLs. Compare against the preceding capture with [compare_snapshots.py](docs/comparison.md).
-3. Create `data/mirror/YYYY-MM-DD.json` with a `checked_utc` date, an optional `checked_at` UTC timestamp, a `folder` URL and a `files` object. Index only confirmed public files using the basename from `download_path`. Each entry contains integer `bytes`, lowercase `sha256` and the Drive `url`. An empty object records zero verified mirror files. Check for changed bytes before updating an existing entry.
+3. Create `data/mirror/YYYY-MM-DD.json` with a `checked_utc` date, an optional `checked_at` UTC timestamp, a `folder` URL and a `files` object. Index only confirmed public files using the basename from `download_path`. Each entry contains integer `bytes`, lowercase `sha256` and the Drive `url`. An empty object records zero verified mirror files. Check for changed bytes before updating an existing entry. For complete folders use `scripts/reconcile_mirror.py` ([instructions](docs/integrity.md#reconcile-future-inventories)); follow every page token rather than relying on a search result preview. Preserve existing Drive IDs and reject duplicates and unexpected entries.
 4. Regenerate after reviewing the inputs.
 
    ```sh

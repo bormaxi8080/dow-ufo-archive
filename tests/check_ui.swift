@@ -17,6 +17,8 @@ let checks = """
  const report=[innerWidth, document.body.scrollWidth,id('count').innerText];
  check(innerWidth>=document.body.scrollWidth,'overflow');
  check(results.length===222 && document.querySelectorAll('.record').length===12,'initial results');
+ check(id('coverage').innerText.includes('Complete mirror: 221 of 221'),'complete mirror label');
+ check(capture.rows.every(r=>Object.hasOwn(capture.files,basename(r))),'all record links');
  check(JSON.parse(serialize(results,'json')).length===222,'JSON count');
  check(serialize(results,'csv').split('\\n').length===224,'CSV count');
  id('pages').lastChild.click();check(page===2,'paging');
@@ -29,7 +31,7 @@ let checks = """
  id('agencies').querySelector('input[value=NASA]').click();check(results.length===6,'agency');
  id('search').value='no-such-record-zzzzz';id('search').dispatchEvent(new Event('input'));check(!results.length,'empty state');
  id('rows').querySelector('button').click();check(results.length===222,'clear');
- id('mirrored').click();check(new Set(results.map(basename)).size===capture.info.mirror_files,'drive');reset();
+ id('mirrored').click();check(new Set(results.map(basename)).size===221 && results.length===222,'drive');reset();
  if (innerWidth<=780) id('toggle').click();
  for (const label of document.querySelectorAll('#filters label')) check(label.getBoundingClientRect().right<=id('filters').getBoundingClientRect().right+1, 'overlapping filters');
  id('decades').querySelector('input[value=Undated]').click();check(results.length===65,'timeline');reset();
