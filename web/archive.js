@@ -318,7 +318,10 @@ function about() {
     a.download = info.date + "." + ext;
     files.append(a);
   }
-  content.append(files,link("Collection and integrity","https://github.com/bormaxi8080/dow-ufo-archive/blob/main/docs/integrity.md"));
+  content.append(files,
+    link("Collection and integrity","https://github.com/bormaxi8080/dow-ufo-archive/blob/main/docs/integrity.md"),
+    node("h3","Support the archive"),
+    link("Support OSINTech on Buy Me a Coffee", $("coffee").href));
 }
 function csvCell(value) {
   let s = String(value ?? "").trim().replace(/\s+/g," ");

@@ -22,6 +22,19 @@ class ReleaseTests(unittest.TestCase):
         for link in re.findall(r'(?:src|href)="([^"]+)"', html):
             self.check_path(ROOT, link)
 
+    def test_support_destination(self):
+        account = "osintech"
+        url = f"https://buymeacoffee.com/{account}"
+        funding = (ROOT / ".github/FUNDING.yml").read_text(encoding="utf-8")
+        self.assertEqual(funding.strip(), f"buy_me_a_coffee: {account}")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"[![Buy me a coffee](img/buy-me-a-coffee.svg)]({url})", readme)
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for tag in ("header", "footer"):
+            block = html.split(f"<{tag}>", 1)[1].split(f"</{tag}>", 1)[0]
+            self.assertIn(f'href="{url}"', block)
+            self.assertIn('src="img/buy-me-a-coffee.svg"', block)
+
     def test_archive_cover(self):
         name = "nasa-uap-vm5-apollo-12-1969.jpg"
         mirror = read(DATA / "mirror/2026-06-05.json")["files"][name]

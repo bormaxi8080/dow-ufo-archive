@@ -4,8 +4,10 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
-## Unreleased
+## 1.1.0 — 2026-12-16
 
+- Added OSINTech’s Buy Me a Coffee link to GitHub funding, the README, the catalogue header and footer, and the About dialog. The button artwork loads locally.
+- Updated the catalogue screenshot to show the featured gallery and support button.
 - Added a seven-image local archive slideshow with pause/play, keyboard navigation, touch gestures, reduced-motion support, and permanent snapshot-specific links to every catalogue record. Added validated preview provenance and browser regression checks.
 
 - Added the original archive release of Apollo 12 image NASA-UAP-VM005 to the README and catalogue homepage, with source attribution and a link to the full image.

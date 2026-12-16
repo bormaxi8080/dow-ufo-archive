@@ -38,6 +38,23 @@ async function check() {
       assert.equal(await page.locator(".record").count(),12);
       assert.match(await page.locator("#coverage").textContent(),/221 of 221/);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"horizontal overflow at "+width);
+      // Verify external destinations without contacting the payment service.
+      const supportURL = "https://buymeacoffee.com/osintech";
+      const checkSupport = async selector => {
+        const link = page.locator(selector);
+        assert.ok(await link.isVisible(), selector);
+        assert.equal(await link.getAttribute("href"), supportURL);
+        assert.equal(await link.getAttribute("target"), "_blank");
+        assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+      };
+      for (const selector of ["header .coffee", "footer .coffee"]) {
+        await checkSupport(selector);
+        assert.ok(await page.locator(selector + " img").evaluate(img => img.naturalWidth > 0));
+      }
+      await page.locator("#about").click();
+      await checkSupport("#content a[href*='buymeacoffee.com']");
+      await page.locator("#close").click();
+      await page.locator("#detail").waitFor({state:"hidden"});
       const bounds=await gallery.boundingBox();
       assert.ok(bounds.x>=0 && bounds.x+bounds.width<=width+1,"gallery overflow");
       await page.locator("#featured-prev").click();

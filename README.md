@@ -16,8 +16,6 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 
 [![Catalogue with format counts, search, filters and export controls](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/)
 
-*Preview from the initial catalogue release; the live Drive indicators now reflect the complete mirror.*
-
 ## Search the catalogue
 
 [Open the interactive archive](https://bormaxi8080.github.io/dow-ufo-archive/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. External documents and image previews require a connection.
@@ -79,11 +77,17 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.0.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.0.0/data/2026-06-05.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.1.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.1.0/data/2026-06-05.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 
 [Machine-readable citation](CITATION.cff) · [Rights and attribution](LICENSE.md) · [Contribute a correction or snapshot](CONTRIBUTING.md) · [Releases](https://github.com/bormaxi8080/dow-ufo-archive/releases)
+
+## Support the project
+
+You can search and download the archive for free. If it helps your research, a contribution helps OSINTech preserve source files, check new releases and maintain the catalogue.
+
+[![Buy me a coffee](img/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
 
 ## Related projects
 
