@@ -38,6 +38,16 @@ async function check() {
       assert.equal(await page.locator(".record").count(),12);
       assert.match(await page.locator("#coverage").textContent(),/221 of 221/);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"horizontal overflow at "+width);
+      const trace = 'a[href="https://uaptrace.org/"]';
+      const related = page.locator("#related p");
+      assert.ok(await related.locator(trace).isVisible());
+      assert.match(await related.textContent(), /UAP Trace.*researchers/);
+      await page.locator("#sources").click();
+      const guideEntry = page.locator("#content p").filter({has: page.locator(trace)});
+      assert.ok(await guideEntry.isVisible());
+      assert.equal(await guideEntry.textContent(), await related.textContent());
+      await page.locator("#close").click();
+      await page.locator("#detail").waitFor({state:"hidden"});
       // Verify external destinations without contacting the payment service.
       const supportURL = "https://buymeacoffee.com/osintech";
       const checkSupport = async selector => {

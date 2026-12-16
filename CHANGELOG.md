@@ -4,6 +4,10 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## Unreleased
+
+- Added [UAP Trace](https://uaptrace.org/) as a related project in the README, below the catalogue and in the research guide.
+
 ## 1.1.0 — 2026-12-16
 
 - Added OSINTech’s Buy Me a Coffee link to GitHub funding, the README, the catalogue header and footer, and the About dialog. The button artwork loads locally.

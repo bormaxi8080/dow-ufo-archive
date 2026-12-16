@@ -91,12 +91,14 @@ You can search and download the archive for free. If it helps your research, a c
 
 ## Related projects
 
+**[UAP Trace](https://uaptrace.org/)** profiles researchers in UAP, antigravity and related fields. Its searchable registry includes source citations and a timeline of documented deaths and disappearances.
+
 | [![ʻOumuamua among star trails](img/eso1737b.jpg)](https://github.com/bormaxi8080/ouamuamua) | [![Stylized observation map](img/sightings.svg)](https://github.com/wlouie1/UFO-Sightings) |
 |---|---|
 | **[1I/ʻOumuamua Investigations](https://github.com/bormaxi8080/ouamuamua)** · Follow the astrometry and competing explanations for an interstellar object. [Interactive guide](https://bormaxi8080.github.io/ouamuamua/) | **[UFO Sightings](https://github.com/wlouie1/UFO-Sightings)** · Explore over 80,000 civilian reports from 1906–2014. [Interactive map](https://wlouie1.github.io/UFO-Sightings/) · [Author’s demo](https://github.com/wlouie1/UFO-Sightings/blob/master/resources/images/a4ufo_small.gif) |
 
 Photograph © [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Illustration credits](img/CREDITS.md)
 
-These projects use separate evidence. Neither catalogue was merged into the government snapshot. [Browse related archives, studies and reporting systems](docs/sources.md).
+These projects maintain separate collections. The government snapshot uses only the Department of War catalogue. [Browse related archives, studies and reporting systems](docs/sources.md).
 
 [Project history](https://github.com/bormaxi8080/bormaxi8080/blob/main/CHANGELOG.md#jun-2026--ufo-archive-structured-research-dataset) · [OSINT tools and datasets](https://osintech.substack.com/) · [Technical walkthrough](https://www.linkedin.com/in/osintech/)

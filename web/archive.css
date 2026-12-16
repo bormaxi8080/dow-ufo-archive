@@ -111,6 +111,9 @@ button:disabled{opacity:.45;cursor:default}
 #pages{margin-top:18px;font-size:13px;color:var(--mute)}
 .empty{padding:44px 8px;text-align:center;color:var(--mute)}
 .empty button{display:block;margin:14px auto}
+#related{border-top:1px solid var(--line);padding:24px 0}
+#related p{max-width:80ch;margin-top:8px;color:var(--mute);line-height:1.6}
+#related a{font-weight:600;white-space:nowrap}
 footer{border-top:1px solid var(--line);padding-bottom:22px;font-size:13px;color:var(--mute)}
 .support{padding:30px 0;border-bottom:1px solid var(--line);margin-bottom:20px}
 .support h2{color:var(--text);margin-bottom:5px}
