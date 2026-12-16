@@ -31,7 +31,7 @@ class ReleaseTests(unittest.TestCase):
         snapshot = read(DATA / "2026-06-05.json")
         record = next(row for row in snapshot["documents"]
                       if Path(row["download_path"]).name == name)
-        for path in ("README.md", "index.html"):
+        for path in ("README.md",):
             content = (ROOT / path).read_text(encoding="utf-8")
             self.assertIn(f'src="img/{name}"', content)
             self.assertIn(record["detail_url"], content)

@@ -6,6 +6,8 @@ Dates use UTC. Each release has a matching Git tag. Major versions change the pu
 
 ## Unreleased
 
+- Added a seven-image local archive slideshow with pause/play, keyboard navigation, touch gestures, reduced-motion support, and permanent snapshot-specific links to every catalogue record. Added validated preview provenance and browser regression checks.
+
 - Added the original archive release of Apollo 12 image NASA-UAP-VM005 to the README and catalogue homepage, with source attribution and a link to the full image.
 
 - Reconciled the 5 June capture with a complete paginated Drive folder inventory on 16 December: 221 of 221 unique files, 8,326,445,344 bytes; 116 previously unindexed attachments were already on Drive.

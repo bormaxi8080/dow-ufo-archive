@@ -1,5 +1,6 @@
 "use strict";
-const { snapshots, sources, fields } = window.ARCHIVE;
+const { snapshots, sources, fields, featured } = window.ARCHIVE;
+const { recordURL, clearRecordURL, resolveRoute } = window.ArchiveNavigation;
 const $ = id => document.getElementById(id);
 const kinds = {
   pdf: ["PDF", "#c1f583"], video: ["Video", "#80c6fe"],
@@ -16,7 +17,7 @@ const released = s => {
 };
 const basename = row => row.download_path.split("/").pop();
 const known = v => v && v !== "N/A" ? v : "Unknown";
-let capture, page = 1, results, searchIndex;
+let capture, page = 1, results, searchIndex, dialogRecord = false;
 
 function checkedAt(info) {
   const time = info.mirror_timestamp?.slice(11,16);
@@ -194,7 +195,9 @@ function render(next = 1) {
     return;
   }
   for (const r of results.slice((page-1)*pageSize, page*pageSize)) {
-    const el = button("", () => showRecord(r), "columns record");
+    const el = node("a", undefined, "columns record");
+    el.href = recordURL(location.href, capture.info.date, r.id);
+    el.dataset.recordLink = "";
     const [format,color] = kinds[r.document_kind];
     const pill = node("span",format,"pill");
     pill.style.setProperty("--accent",color);
@@ -224,11 +227,12 @@ function openDialog(category,title) {
   const h = node("h2",title);
   h.id = "dialog-title";
   $("content").replaceChildren(h);
-  $("detail").showModal();
+  if (!$("detail").open) $("detail").showModal();
   $("detail").scrollTop = 0;
   return $("content");
 }
 function showRecord(r) {
+  dialogRecord = true;
   const content = openDialog(kinds[r.document_kind][0] + " / " + r.agency,r.title);
   const copy = capture.files[basename(r)];
   const size = copy?.bytes ?? r.download_bytes;
@@ -246,6 +250,16 @@ function showRecord(r) {
   if (copy) actions.append(link("Drive copy",copy.url,"open"));
   content.append(attrs,actions);
   if (r.document_kind === "image") {
+    const slide = featured?.slides.find(s => s.snapshot === capture.info.date && s.record_id === r.id);
+    if (slide) {
+      const img = node("img");
+      img.alt = slide.alt;
+      img.width = slide.width;
+      img.height = slide.height;
+      img.src = slide.preview;
+      img.onerror = () => img.replaceWith(node("p", "Preview unavailable. Use Original file or Drive copy."));
+      content.append(img);
+    }
     const preview = button("Load image from the source",() => {
       const img = node("img");
       img.alt = r.title;
@@ -262,6 +276,7 @@ function showRecord(r) {
   if (r.dvids_video_id) content.append(node("p","DVIDS video ID · " + r.dvids_video_id,"hash"));
 }
 function guide() {
+  dialogRecord = false;
   const content = openDialog("Research guide", "Archives and further reading");
   content.append(node("p","Start with the source ID and publication date. Compare accounts across institutions before linking records to an event."));
   let lastGroup;
@@ -285,6 +300,7 @@ function guide() {
     link("Image sources and terms","https://github.com/bormaxi8080/dow-ufo-archive/blob/main/img/CREDITS.md"));
 }
 function about() {
+  dialogRecord = false;
   const {info} = capture;
   const content = openDialog("About","Reading the archive");
   content.append(node("p","OSINTech collected this independent snapshot from the US Department of War with Oriol Web Crawler v.1. Inclusion here does not verify the event or its cause."),
@@ -335,8 +351,49 @@ $("toggle").onclick = () => {
 };
 $("sources").onclick = guide;
 $("about").onclick = about;
-$("close").onclick = () => $("detail").close();
-$("detail").onclick = e => { if (e.target === $("detail")) $("detail").close(); };
+function syncRoute() {
+  const route = resolveRoute(snapshots, location.href);
+  const index = route.index < 0 ? 0 : route.index;
+  if (capture !== snapshots[index]) {
+    $("snapshot").value = String(index);
+    selectSnapshot();
+  }
+  $("route-status").textContent = route.error;
+  $("route-status").hidden = !route.error;
+  if (route.record) showRecord(route.record);
+  else if (dialogRecord && $("detail").open) {
+    dialogRecord = false;
+    $("detail").close();
+  }
+}
+function dismissDialog() {
+  const wasRecord = dialogRecord;
+  dialogRecord = false;
+  $("detail").close();
+  if (wasRecord && new URL(location.href).searchParams.has("record")) {
+    if (history.state?.archiveRecord === true) history.back();
+    else {
+      const url = clearRecordURL(location.href);
+      try { history.replaceState(null, "", url); }
+      catch { location.href = url; }
+    }
+  }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest?.("a[data-record-link]");
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  if (!new URL(a.href).searchParams.has("record")) return;
+  e.preventDefault();
+  if (a.href !== location.href) {
+    try { history.pushState({ archiveRecord: true }, "", a.href); }
+    catch { location.href = a.href; return; }
+  }
+  syncRoute();
+});
+window.addEventListener("popstate", syncRoute);
+$("close").onclick = dismissDialog;
+$("detail").addEventListener("cancel", e => { e.preventDefault(); dismissDialog(); });
+$("detail").onclick = e => { if (e.target === $("detail")) dismissDialog(); };
 $("csv").onclick = () => download("csv");
 $("json").onclick = () => download("json");
 document.addEventListener("keydown",e => {
@@ -347,5 +404,12 @@ document.addEventListener("keydown",e => {
 });
 snapshots.forEach((s,i) => $("snapshot").add(new Option(dateLabel(s.info.date), String(i))));
 $("snapshot").disabled = snapshots.length === 1;
-$("snapshot").onchange = selectSnapshot;
-selectSnapshot();
+$("snapshot").onchange = () => {
+  const url = new URL(clearRecordURL(location.href));
+  url.searchParams.set("snapshot", snapshots[Number($("snapshot").value)].info.date);
+  history.replaceState(null, "", url.href);
+  selectSnapshot();
+  syncRoute();
+};
+syncRoute();
+window.ArchiveCarousel.initCarousel(featured, recordURL);

@@ -25,7 +25,7 @@ let checks = """
  id('search').value='kazakhstan';id('search').dispatchEvent(new Event('input'));
  check(results.length===2 && page===1,'keyword');
  id('rows').firstChild.click();check(id('detail').open && id('content').querySelectorAll('a').length>=2,'record');
- id('close').click();reset();
+ history.replaceState(null,'',clearRecordURL(location.href)); id('close').click();reset();
  id('types').querySelector('[data-kind=image]').click();
  check(results.length===14,'image filter');
  id('agencies').querySelector('input[value=NASA]').click();check(results.length===6,'agency');

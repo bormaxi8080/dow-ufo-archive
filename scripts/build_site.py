@@ -4,7 +4,7 @@ import json
 import re
 
 from export_csv import FIELDS, project
-from validate_snapshot import DATA, ROOT, inventory, read, require, snapshots, valid_url
+from validate_snapshot import DATA, ROOT, inventory, read, require, sha256, snapshots, valid_url
 
 
 def sources():
@@ -26,6 +26,48 @@ def sources():
     return items
 
 
+def featured(entries, config=None, root=ROOT):
+    """Validate curated previews against the versioned mirror and resolve catalogue metadata."""
+    cfg = read(DATA / "featured.json") if config is None else config
+    require(isinstance(cfg, dict), "Invalid featured configuration")
+    interval, transition = cfg.get("interval_ms"), cfg.get("transition_ms")
+    require(type(interval) is int and 5000 <= interval <= 30000, "Invalid featured interval")
+    require(type(transition) is int and 0 <= transition <= 1000, "Invalid featured transition")
+    slides = cfg.get("slides")
+    require(isinstance(slides, list) and 5 <= len(slides) <= 10, "Expected 5–10 featured slides")
+    captures = {entry["info"]["date"]: entry for entry in entries}
+    seen_records, seen_paths, enriched = set(), set(), []
+    for slide in slides:
+        require(isinstance(slide, dict), "Invalid featured slide")
+        date, record_id, preview = (slide.get(k) for k in ("snapshot", "record_id", "preview"))
+        require(all(isinstance(v, str) and v for v in (date, record_id, preview)), "Missing featured fields")
+        key = (date, record_id)
+        require(key not in seen_records and preview not in seen_paths, "Duplicate featured slide or preview")
+        seen_records.add(key)
+        seen_paths.add(preview)
+        require(date in captures, "Featured snapshot not found: " + date)
+        capture = captures[date]
+        row = next((r for r in capture["rows"] if r["id"] == record_id), None)
+        require(row is not None and row["document_kind"] == "image", "Featured record is not an image: " + record_id)
+        original = row["download_path"].split("/")[-1]
+        copy = capture["files"].get(original)
+        require(copy is not None and copy["sha256"] == slide.get("source_sha256"),
+                "Featured source SHA-256 mismatch: " + record_id)
+        require(re.fullmatch(r"img/featured/[a-z0-9-]+\.webp", preview) is not None,
+                "Unsafe featured preview path")
+        path = root / preview
+        require(path.is_file() and path.resolve().is_relative_to(root.resolve()), "Missing featured preview: " + preview)
+        with path.open("rb") as file:
+            header = file.read(12)
+        require(header[:4] == b"RIFF" and header[8:] == b"WEBP", "Invalid WebP preview: " + preview)
+        require(sha256(path) == slide.get("preview_sha256"), "Featured preview SHA-256 mismatch: " + preview)
+        require(all(type(slide.get(k)) is int and 0 < slide[k] <= 1200 for k in ("width", "height")),
+                "Invalid featured preview dimensions")
+        enriched.append({**slide, "title": row["title"], "agency": row["agency"],
+                         "alt": row["title"] + " — archive image"})
+    return {"interval_ms": interval, "transition_ms": transition, "slides": enriched}
+
+
 def build():
     entries = []
     manifest = [inventory(path) for path in snapshots()]
@@ -33,7 +75,7 @@ def build():
     for info in manifest:
         rows = [project(row) for row in read(DATA / info["json"])["documents"]]
         entries.append({"info": info, "rows": rows, "files": read(DATA / info["mirror"])["files"]})
-    payload = {"snapshots": entries, "sources": sources(), "fields": FIELDS}
+    payload = {"snapshots": entries, "sources": sources(), "fields": FIELDS, "featured": featured(entries)}
     return "window.ARCHIVE = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
 

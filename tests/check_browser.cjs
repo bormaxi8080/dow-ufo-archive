@@ -1,0 +1,143 @@
+/* Run with: node tests/check_browser.cjs (Playwright is a test-only dependency). */
+const assert = require("node:assert/strict");
+const http = require("node:http");
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { chromium } = require("playwright");
+const { pathToFileURL } = require("node:url");
+const root = path.resolve(__dirname, "..");
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript",
+  ".css": "text/css", ".webp": "image/webp", ".jpg": "image/jpeg", ".svg": "image/svg+xml" };
+const server = http.createServer(async (req, res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    const file = path.resolve(root, "." + (pathname === "/" ? "/index.html" : pathname));
+    if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
+    const bytes = await fs.readFile(file);
+    res.writeHead(200, {"Content-Type":types[path.extname(file)] || "application/octet-stream",
+      "Cache-Control":"no-store"}).end(bytes);
+  } catch { res.writeHead(404).end(); }
+});
+async function check() {
+  await new Promise(resolve => server.listen(0,"127.0.0.1",resolve));
+  const base = "http://127.0.0.1:" + server.address().port + "/";
+  const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {});
+  try {
+    for (const width of [1440, 390, 320]) {
+      const page = await browser.newPage({ viewport:{width,height:900}, reducedMotion:"reduce",
+        hasTouch:width<500 });
+      const errors=[];
+      page.on("pageerror", e=>errors.push(e.message));
+      await page.goto(base);
+      const slides=await page.evaluate(()=>window.ARCHIVE.featured.slides);
+      const gallery=page.locator("#featured");
+      const active=()=>page.locator("#featured-dots [aria-current=true]").getAttribute("aria-label");
+      const status=()=>page.locator("#featured-status").textContent();
+      assert.equal(await status(),"1 / 7");
+      assert.equal(await page.locator("#featured-play").getAttribute("aria-label"),"Play slideshow");
+      assert.equal(await page.locator(".record").count(),12);
+      assert.match(await page.locator("#coverage").textContent(),/221 of 221/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"horizontal overflow at "+width);
+      const bounds=await gallery.boundingBox();
+      assert.ok(bounds.x>=0 && bounds.x+bounds.width<=width+1,"gallery overflow");
+      await page.locator("#featured-prev").click();
+      assert.equal(await status(),"7 / 7");
+      await page.locator("#featured-next").press("ArrowRight");
+      assert.equal(await status(),"1 / 7");
+      for (let i=0;i<slides.length;i++) {
+        await page.locator(".featured-dot").nth(i).click();
+        assert.match(await active(),new RegExp("Show slide "+(i+1)+":"));
+        const slide=slides[i];
+        await page.waitForFunction(({w,h})=>{
+          const img=document.querySelector("#featured-stage img");
+          return img?.complete && img.naturalWidth===w && img.naturalHeight===h;
+        },{w:slide.width,h:slide.height});
+        const url=new URL(await page.locator("#featured-image-link").getAttribute("href"));
+        assert.equal(url.searchParams.get("record"),slide.record_id);
+        assert.equal(url.searchParams.get("snapshot"),slide.snapshot);
+        assert.equal(await page.locator("#featured-title").getAttribute("href"),url.href);
+        // Exercise both the image link and caption link, and browser history.
+        await page.locator(i%2 ? "#featured-title" : "#featured-image-link").click();
+        await page.waitForURL(url.href);
+        await page.locator("#detail").waitFor({state:"visible"});
+        assert.equal(await page.locator("#dialog-title").textContent(),slide.title);
+        assert.match(await page.locator("#content").textContent(),new RegExp(slide.record_id));
+        assert.equal(await page.getByRole("link",{name:"Drive copy ↗",exact:true}).count(),1);
+        if (i===0) {
+          await page.goBack(); await page.locator("#detail").waitFor({state:"hidden"});
+          await page.goForward(); await page.locator("#detail").waitFor({state:"visible"});
+        }
+        await page.locator("#close").click();
+        await page.waitForURL(base);
+        await page.locator("#detail").waitFor({state:"hidden"});
+      }
+      if(width===390) {
+        await page.locator(".featured-dot").nth(0).click();
+        await page.evaluate(()=>{
+          const stage=document.getElementById("featured-stage");
+          for (const [type,x] of [["pointerdown",200],["pointerup",90]]) {
+            stage.dispatchEvent(new PointerEvent(type,{pointerId:5,pointerType:"touch",clientX:x,clientY:90,bubbles:true}));
+          }
+          const click=new MouseEvent("click",{bubbles:true,cancelable:true});
+          document.getElementById("featured-image-link").dispatchEvent(click);
+          if(!click.defaultPrevented) throw new Error("Swipe followed its link");
+        });
+        assert.equal(await status(),"2 / 7");
+        assert.equal(await page.locator("#detail").isVisible(),false);
+      }
+      // A copied permalink opens directly, and dismissing it stays on this page.
+      const first=slides[0];
+      const direct=base+"?snapshot="+first.snapshot+"&record="+encodeURIComponent(first.record_id);
+      await page.goto(direct);
+      assert.equal(await page.locator("#dialog-title").textContent(),first.title);
+      await page.keyboard.press("Escape");
+      await page.waitForURL(base+"?snapshot="+first.snapshot);
+      await page.locator("#detail").waitFor({state:"hidden"});
+      // Existing filtering, links, and the catalogue remain available.
+      await page.locator("#search").fill("Apollo 12");
+      assert.ok(await page.locator(".record").count()>0);
+      const entry=page.locator(".record").first();
+      const target=await entry.getAttribute("href");
+      await entry.click(); await page.waitForURL(target);
+      assert.equal(await page.locator("#detail").isVisible(),true);
+      await page.locator("#close").click();
+      await page.waitForURL(base+"?snapshot="+first.snapshot);
+      await page.goto(base+"?snapshot=missing&record=unknown");
+      assert.match(await page.locator("#route-status").textContent(),/Snapshot not found/);
+      assert.equal(await page.locator("#detail").isVisible(),false);
+      assert.deepEqual(errors,[]);
+      console.log("PASS browser UI",width,"px: 7 slide links, previews, history, direct links, filters");
+      await page.close();
+    }
+
+    // Run the 8-second timers using Playwright's controlled clock.
+    const auto = await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"no-preference"});
+    await auto.clock.install();
+    await auto.goto(base);
+    await auto.clock.fastForward(8100);
+    assert.equal(await auto.locator("#featured-status").textContent(),"2 / 7");
+    await auto.locator("#featured-stage").hover();
+    await auto.clock.fastForward(17000);
+    assert.equal(await auto.locator("#featured-status").textContent(),"2 / 7");
+    await auto.mouse.move(0,0);
+    await auto.clock.fastForward(8100);
+    assert.equal(await auto.locator("#featured-status").textContent(),"3 / 7");
+    await auto.locator("#featured-play").click();
+    await auto.mouse.move(0,0);
+    await auto.locator("#search").focus();
+    await auto.clock.fastForward(17000);
+    assert.equal(await auto.locator("#featured-status").textContent(),"3 / 7");
+    await auto.close();
+    console.log("PASS autoplay, hover pause and explicit pause");
+
+    // The generated site also opens without a server.
+    const offline=await browser.newPage({reducedMotion:"reduce"});
+    await offline.goto(pathToFileURL(path.join(root,"index.html")).href);
+    await offline.locator("#featured-image-link").click();
+    await offline.locator("#detail").waitFor({state:"visible"});
+    assert.match(await offline.locator("#dialog-title").textContent(),/Apollo 12/);
+    await offline.close();
+    console.log("PASS offline file:// record navigation");
+  } finally { await browser.close(); }
+}
+check().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

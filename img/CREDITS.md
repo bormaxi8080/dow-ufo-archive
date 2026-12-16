@@ -8,3 +8,9 @@
 - [mark.svg](mark.svg) · Original archive symbol.
 
 - [nasa-uap-vm5-apollo-12-1969.jpg](nasa-uap-vm5-apollo-12-1969.jpg) · NASA, Apollo 12, 1969; [Department of War UAP archive, NASA-UAP-VM005](https://www.war.gov/UFO/#NASA-UAP-VM005-Apollo-12-1969), VIRIN 260508-O-D0360-1071, released May 8, 2026. The repository preserves the released annotated JPEG without changing its bytes. Its SHA-256 matches the Drive copy indexed in the June 5 snapshot mirror. The publisher’s five callouts are contextual annotations, not analytical findings or determinations about the objects. [Original download](https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm5-apollo-12-1969.jpg).
+
+## Featured archive previews
+
+The seven WebP files in [featured configuration](../data/featured.json) are display derivatives of the indexed Drive copies, not new archive attachments. Before encoding, each original was checked against its indexed byte size and SHA-256. Preview hashes and dimensions are recorded separately. Images are proportionally resized to at most 1200 pixels and encoded as WebP (lossless for the FBI PNGs, quality 90 for the NASA JPEGs); no annotations are removed and no objects are retouched. The original Apollo 12 JPEG remains available unchanged above.
+
+The configuration stores the record IDs and snapshot date; the [catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) links each preview to its source record, original file and Drive copy.

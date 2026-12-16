@@ -35,3 +35,7 @@ The 222 unique IDs point to 221 unique paths. Both PR057 records refer to one fi
 The [mirror inventory](mirror/2026-06-05.json) maps saved filenames to public Drive URLs, byte counts and provider SHA-256 values. An absent entry means availability was unverified at the check date.
 
 The [verified Drive checksum list](mirror/2026-06-05.sha256) is relative to the downloaded capture folder (not the Git checkout) and covers 223 files: the 221 attachments, the portable snapshot and the complete mirror JSON. See [verification instructions](../docs/integrity.md).
+
+## Featured images
+
+[featured.json](featured.json) selects seven catalogue image records by snapshot and source ID. The local WebP previews are presentation derivatives, not additional source files. Every source SHA-256 must match the dated mirror inventory; every preview has a separate SHA-256 and dimensions. Regenerate `web/data.js` with `python3 scripts/build_site.py`; the builder rejects unknown records, duplicate slides, inconsistent hashes and invalid paths.
