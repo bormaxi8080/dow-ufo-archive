@@ -1,5 +1,6 @@
 """Validate catalogue relationships, portable paths and optional attachment hashes."""
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -160,6 +161,24 @@ def inventory(path):
     }
 
 
+def verify_source_csv(snapshot, path):
+    """Check the immutable input bytes and the source fields in their original order."""
+    meta = snapshot["metadata"]
+    require(meta.get("pagination_source") == "single_csv", "Expected a CSV capture")
+    require(sha256(path) == meta.get("capture_sha256"), "Source CSV digest mismatch")
+    with path.open(encoding="utf-8-sig") as stream:
+        rows = list(csv.DictReader(stream, strict=True))
+    docs = snapshot["documents"]
+    require(len(rows) == len(docs), "Source CSV length mismatch")
+    for number, (row, doc) in enumerate(zip(rows, docs), 1):
+        require(None not in row and None not in row.values(), f"Malformed source row {number}")
+        # Empty spreadsheet placeholder columns carry no source data.
+        fields = {k: value for k, value in row.items()
+                  if value or not (k == "Featured" or re.fullmatch(r"Column[0-9]+", k))}
+        require(fields == doc["raw_record"] and row.get("Title", "").strip() == doc["title"],
+                f"Source CSV mismatch at record {number}")
+
+
 def verify_downloads(folder, files):
     for name, item in files.items():
         path = folder / name
@@ -175,7 +194,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Refresh the manifest after review")
     parser.add_argument("--verify-dir", type=Path, help="Check files in a downloaded mirror directory")
-    parser.add_argument("--date", help="Snapshot for --verify-dir/--require-complete, defaults to the newest")
+    parser.add_argument("--source-csv", type=Path, help="Verify the original input for a CSV capture")
+    parser.add_argument("--date", help="Snapshot for optional checks, defaults to the newest")
     parser.add_argument("--require-complete", action="store_true", help="Fail unless every unique asset of the selected snapshot is indexed")
     args = parser.parse_args()
     manifest = [inventory(path) for path in snapshots()]
@@ -194,6 +214,9 @@ def main():
     for info in manifest:
         print(f"{info['date']} | {info['records']} records | {info['files']} files | "
               f"{info['mirror_files']} indexed on Drive")
+    if args.source_csv:
+        verify_source_csv(read(DATA / f"{stamp}.json"), args.source_csv)
+        print("Verified source CSV digest and raw catalogue fields.")
     if args.verify_dir:
         files = read(DATA / "mirror" / f"{stamp}.json")["files"]
         verify_downloads(args.verify_dir, files)

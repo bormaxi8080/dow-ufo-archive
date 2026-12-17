@@ -51,6 +51,19 @@ class MirrorTests(unittest.TestCase):
         self.assertEqual(sum(item["bytes"] for item in self.mirror["files"].values()), 8326445344)
         self.assertEqual(reconcile(self.snapshot, self.evidence, self.mirror), self.mirror)
 
+    def test_reused_files_require_complete_evidence_and_pinned_ids(self):
+        item = self.evidence["files"].pop()
+        item["parents"] = ["base"]
+        base = dict(self.evidence, folder_id="base", files=[item, dict(item, id="retired")])
+        self.assertEqual(reconcile(self.snapshot, self.evidence, self.mirror, base), self.mirror)
+        with self.assertRaises(ValueError):
+            reconcile(self.snapshot, self.evidence, None, base)
+        with self.assertRaises(ValueError):
+            reconcile(self.snapshot, self.evidence, self.mirror, dict(base, pagination_complete=False))
+        for change in ({"id": "unreviewed"}, {"parents": [self.folder]}, {"sha256Checksum": "0"*64}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                reconcile(self.snapshot, self.evidence, self.mirror, dict(base, files=[dict(item, **change)]))
+
     def test_checksum_list(self):
         manifests = sorted((DATA / "mirror").glob("*.sha256"))
         self.assertIn(DATA / "mirror" / f"{STAMP}.sha256", manifests)

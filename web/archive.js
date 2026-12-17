@@ -497,7 +497,7 @@ function about() {
   dialogRecord = false;
   const {info} = capture;
   const content = openDialog("About","Reading the archive");
-  content.append(node("p","OSINTech collected this independent snapshot from the US Department of War with Oriol Web Crawler v.1. Inclusion here does not verify the event or its cause."),
+  content.append(node("p","OSINTech preserves the US Department of War catalogue. The June 5 snapshot came from Oriol Web Crawler v.1. The December 17 snapshot uses an independent CSV copy from PURSUE UFO Tracker and media links from DVIDS. Inclusion here does not verify the event or its cause."),
     node("p","Each row describes a catalogue entry. Multiple entries may refer to one file. Release dates refer to publication. Incident dates can be incomplete or approximate. The timeline uses the first year of a range. Two-digit years fall within the 100 years ending in the capture year. Undated records include blanks and N/A."),
     node("h3","Search and export"),
     node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select VIRIN or DVIDS ID to search only that identifier.'),

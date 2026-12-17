@@ -12,6 +12,13 @@ let checks = """
 (()=>{
  const check=(ok, name)=>{ if(!ok)throw Error(name); };
  const id=x=>document.getElementById(x);
+ check(capture.info.date==='2026-12-17' && results.length===602,'December default');
+ check(capture.rows.every(r=>Object.hasOwn(capture.files,basename(r))),'December Drive links');
+ history.replaceState(null,"",location.pathname+"?snapshot=2026-12-17#updates");syncRoute();
+ check(document.querySelectorAll('.release-choice').length===9,'release list');
+ check(document.querySelector('.release-panel').textContent.includes('380 new and 51 updated'),'June comparison');
+ check(innerWidth>=document.body.scrollWidth,'December overflow');
+ history.replaceState(null,"",location.pathname+"?snapshot=2026-06-05");syncRoute();
  id('snapshot').value=String(snapshots.findIndex(s=>s.info.date==='2026-06-05'));
  selectSnapshot();
  const report=[innerWidth, document.body.scrollWidth,id('count').innerText];

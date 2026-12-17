@@ -24,7 +24,7 @@ The workflow writes only the aggregate JSON to [codex/monitor-status](https://gi
 
 ## Interpret source changes
 
-The first source is the [official CSV](https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv). If it cannot be read or fails validation, the monitor checks the newest dated CSV in [SeeingBlue/uap-corpus-viewer](https://github.com/SeeingBlue/uap-corpus-viewer/tree/main/snapshots), provided it postdates the reviewed snapshot. It pins the request to the discovered commit and records the CSV digest. This independent copy can lag the publisher or differ from it. The official status remains visible.
+The first source is the [official CSV](https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv). If it cannot be read or fails validation, the monitor checks the newest dated CSV in [SeeingBlue/uap-corpus-viewer](https://github.com/SeeingBlue/uap-corpus-viewer/tree/main/snapshots), provided it postdates the reviewed snapshot. It pins the request to the discovered commit and records the CSV digest. If there is no usable newer copy, the monitor tries the [PURSUE UFO Tracker CSV](https://pursueufotracker.com/uap-data-csv) and records its SHA-256. The tracker URL is mutable. Both independent copies can lag the publisher or differ from it. The official status remains visible.
 
 The CSV lacks stable archive IDs. Comparison uses unique titles and normalizes whitespace in source columns. A title change may produce an addition and a removal. The monitor rejects malformed or duplicate rows, required column changes and potentially truncated lists with fewer than 80% of the original row count or less than 70% overlap by title. These thresholds flag comparisons for manual investigation. An HTTP error alone cannot remove records.
 

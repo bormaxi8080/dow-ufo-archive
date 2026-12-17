@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-17",
+    "schema": 2,
+    "json": "2026-12-17.json",
+    "sha256": "a1ccb981b7998e39ef7e043999dfe9973deb7a9ed0743b3cefe16febcb837449",
+    "records": 602,
+    "files": 601,
+    "known_bytes": 24815303314,
+    "unknown_sizes": 0,
+    "by_kind": {
+      "pdf": 416,
+      "video": 137,
+      "image": 30,
+      "audio": 19
+    },
+    "by_agency": {
+      "Department of War": 386,
+      "FBI": 105,
+      "NASA": 40,
+      "CIA": 29,
+      "Federal Aviation Administration": 12,
+      "Department of State": 9,
+      "Local Law Enforcement": 8,
+      "Department of Energy": 5,
+      "Executive Office of the President": 2,
+      "National Archives and Records Administration": 2,
+      "U.S. Government": 2,
+      "Intelligence Community Agency": 1,
+      "Office of the Director of National Intelligence": 1
+    },
+    "mirror": "mirror/2026-12-17.json",
+    "mirror_sha256": "cfe595ad2512893b035dbb6167908865be2b1dccc8af8d93e3b5af250ac41888",
+    "mirror_files": 601,
+    "mirror_checked": "2026-12-17",
+    "mirror_timestamp": "2026-12-17T09:16:08Z",
+    "mirror_bytes": 24815303314
+  },
+  {
     "date": "2026-06-05",
     "schema": 2,
     "json": "2026-06-05.json",

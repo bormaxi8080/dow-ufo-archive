@@ -20,11 +20,13 @@
 
 [Gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Interface screenshot](gallery.png) · [June 5 records](../data/2026-06-05.json) · [Drive inventory](../data/mirror/2026-06-05.json)
 
-- The 77 JPEGs in the [video poster index](video/posters.json) are unchanged poster images from the Defense Visual Information Distribution Service (DVIDS) players linked in the snapshot. Each filename uses the DVIDS video ID. The index gives the exact source URL and SHA-256 of the JPEG. PR057a and PR057b share a video and poster.
-- The [PDF preview index](documents/pages.json) maps each public Drive file ID to the SHA-256 of its local WebP thumbnail. The Google Drive thumbnail service supplied 116 first pages at a requested width of 420 pixels. Six large files had no thumbnail. Their downloaded PDFs matched the size and SHA-256 in the mirror inventory before Poppler rendered page one at 420 pixels wide. All 122 previews use WebP quality 90.
+- The 136 JPEGs in the [video poster index](video/posters.json) are unchanged poster images from the Defense Visual Information Distribution Service (DVIDS) players linked in the snapshot. Each filename uses the DVIDS video ID. The index gives the exact source URL and SHA-256 of the JPEG. PR057a and PR057b share a video and poster.
+- The [PDF preview index](documents/pages.json) maps each public Drive file ID to the SHA-256 of its local WebP thumbnail. The Google Drive thumbnail service supplied 116 first pages at a requested width of 420 pixels. Six large files had no thumbnail. Their downloaded PDFs matched the size and SHA-256 in the mirror inventory before Poppler rendered page one at 420 pixels wide. All 122 June previews use WebP quality 90.
 - The [photograph previews](#featured-archive-previews) also appear in the gallery. The [audio symbol](audio.svg) is an interface icon. Its shape represents no recording data.
 
-The six locally rendered first pages come from the following attachments.
+The [December 17 edition](../data/2026-12-17.json) adds 59 DVIDS posters, 295 PDF first pages and 16 images. Poppler rendered page one at up to 600 pixels on the longer edge, followed by WebP encoding at quality 88. The image previews use WebP quality 90 with a 1,200-pixel limit. Thirteen FBI images are digital renderings. The other three are NASA STS-80 images. See the [attachment hashes](../data/mirror/2026-12-17.json) and [image preview hashes](../data/featured.json).
+
+The six locally rendered June first pages come from the following attachments.
 
 - [DOW-UAP-D017_General_Correspondence_Of_Sandia.pdf](documents/1TTvyAWFIjSA28ZNuWbWLGe75fsCWbfs1.webp)
 - [342_hs1-416511228_box186_319.1-flying-discs-1949.pdf](documents/1r2CE7AwsaJCodBz_IFWolYff02x5UaoQ.webp)

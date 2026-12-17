@@ -33,27 +33,29 @@ test("gallery links preserve view, selection and open record across reloads", ()
   assert.equal(new URL(selectionURL(open,"2026-06-05", {})).hash, "#catalogue");
 });
 
-test("all June media previews resolve to local assets with the right file type", () => {
-  const {posters, pages} = context.window.ARCHIVE;
-  const june = snapshots.find(s => s.info.date === "2026-06-05");
-  const previews = new Set();
-  for (const r of june.rows) {
-    if (r.document_kind === "audio") continue;
-    const file = june.files[r.download_path.split("/").pop()];
-    const id = new URL(file.url).pathname.split("/")[3];
-    let path;
-    if (r.document_kind === "video") path = posters[r.dvids_video_id];
-    if (r.document_kind === "pdf") path = pages[id];
-    if (r.document_kind === "image") path = [...featured.slides,...featured.record_previews]
-      .find(p => p.snapshot === june.info.date && p.record_id === r.id)?.preview;
-    assert.ok(path, r.id);
-    const header = fs.readFileSync(require("node:path").join(__dirname,"..",path)).subarray(0,12);
-    if (r.document_kind === "video") assert.equal(header.readUInt16BE(),0xffd8);
-    else assert.equal(header.toString("ascii",8,12),"WEBP");
-    previews.add(path);
-  }
-  assert.equal(previews.size, 77 + 122 + 14);
-});
+for (const [date, expected] of [["2026-06-05", 77 + 122 + 14], ["2026-12-17", 136 + 416 + 30]]) {
+  test("all media previews resolve to local assets for " + date, () => {
+    const {posters, pages} = context.window.ARCHIVE;
+    const edition = snapshots.find(s => s.info.date === date);
+    const previews = new Set();
+    for (const r of edition.rows) {
+      if (r.document_kind === "audio") continue;
+      const file = edition.files[r.download_path.split("/").pop()];
+      const id = new URL(file.url).pathname.split("/")[3];
+      let path;
+      if (r.document_kind === "video") path = posters[r.dvids_video_id];
+      if (r.document_kind === "pdf") path = pages[id];
+      if (r.document_kind === "image") path = [...featured.slides,...featured.record_previews]
+        .find(p => p.source_sha256 === file.sha256 && p.record_id === r.id)?.preview;
+      assert.ok(path, r.id);
+      const header = fs.readFileSync(require("node:path").join(__dirname,"..",path)).subarray(0,12);
+      if (r.document_kind === "video") assert.equal(header.readUInt16BE(),0xffd8);
+      else assert.equal(header.toString("ascii",8,12),"WEBP");
+      previews.add(path);
+    }
+    assert.equal(previews.size, expected);
+  });
+}
 
 const explore = require("../web/explore.js");
 const sample = snapshots.find(s => s.info.date === "2026-06-05");

@@ -2,15 +2,15 @@
 
 [Overview](../README.md) · [Data dictionary](../data/README.md)
 
-One capture is available in this repository. A June 14 screenshot in the [project history](https://github.com/bormaxi8080/bormaxi8080/blob/main/CHANGELOG.md#jun-2026--ufo-archive-structured-research-dataset) reports 294 entries. A screenshot cannot establish which rows were added, edited or removed. No second dataset was reconstructed from it.
+The [December 17 snapshot](../data/2026-12-17.json) adds 380 records to the [June 5 snapshot](../data/2026-06-05.json). There are 51 modified records and no removals. Changes include whitespace in source fields. D042 now describes the Arabian Gulf and links to a different PDF. Both versions remain accessible under the same record ID.
 
-Use the following once you have a second portable schema 2 JSON. Both inputs must pass structural checks.
+Run the comparison from the repository root. Both inputs must pass structural checks.
 
 ```sh
-python3 scripts/compare_snapshots.py data/2026-06-05.json newer.json > changes.json
-python3 scripts/compare_snapshots.py data/2026-06-05.json newer.json --format csv > changes.csv
-python3 scripts/compare_snapshots.py data/2026-06-05.json newer.json \
-  --mirrors data/mirror/2026-06-05.json newer-mirror.json > changes-with-files.json
+python3 scripts/compare_snapshots.py data/2026-06-05.json data/2026-12-17.json > changes.json
+python3 scripts/compare_snapshots.py data/2026-06-05.json data/2026-12-17.json --format csv > changes.csv
+python3 scripts/compare_snapshots.py data/2026-06-05.json data/2026-12-17.json \
+  --mirrors data/mirror/2026-06-05.json data/mirror/2026-12-17.json > changes-with-files.json
 ```
 
 - **Added and removed IDs** list every source identifier that appears in only one capture. A rename can produce both an addition and a removal.

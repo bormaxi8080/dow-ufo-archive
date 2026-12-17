@@ -58,8 +58,15 @@
           review.append(external("Independent CSV · "+result.date,
             "https://github.com/SeeingBlue/uap-corpus-viewer/blob/"+result.revision+"/snapshots/"+result.date+"/uap-data.csv"));
         }
-        review.append(note("Title matches for review · "+result.added+" added, "+result.modified+
-          " modified, "+result.removed+" absent. Renames can affect these counts. Pending review."));
+        if (result !== source && result.provider === "PURSUE UFO Tracker") {
+          review.append(external("Independent CSV · PURSUE UFO Tracker","https://pursueufotracker.com/uap-data-csv"));
+        }
+        if (result.added || result.modified || result.removed) {
+          review.append(note("Title matches for review · "+result.added+" added, "+result.modified+
+            " modified, "+result.removed+" absent. Renames can affect these counts. Pending review."));
+        } else {
+          review.append(note("No differences found in "+result.records+" catalogue rows."));
+        }
       } else review.append(note("No reliable change counts from this check."));
       box.append(review);
     }

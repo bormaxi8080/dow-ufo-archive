@@ -6,12 +6,27 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from prepare_snapshot import prepare
-from validate_snapshot import DATA, read, sha256, validate, verify_downloads
+from validate_snapshot import DATA, read, sha256, validate, verify_downloads, verify_source_csv
 
 
 class CatalogueTests(unittest.TestCase):
     def setUp(self):
         self.data = read(DATA / "2026-06-05.json")
+
+    def test_csv_capture_checks_bytes_and_source_fields(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "source.csv"
+            path.write_bytes(b"Title,Featured,Column1,Agency\r\nExample,,,NASA\r\n")
+            row = {"title": "Example", "raw_record": {"Title": "Example", "Agency": "NASA"}}
+            capture = {"metadata": {"pagination_source": "single_csv", "capture_sha256": sha256(path)},
+                       "documents": [row]}
+            verify_source_csv(capture, path)
+            row["raw_record"]["Agency"] = "FBI"
+            with self.assertRaisesRegex(ValueError, "record 1"):
+                verify_source_csv(capture, path)
+            path.write_bytes(b"Title,Agency\nExample,FBI\n")
+            with self.assertRaisesRegex(ValueError, "digest"):
+                verify_source_csv(capture, path)
 
     def test_counts_and_shared_video(self):
         files = validate(self.data)

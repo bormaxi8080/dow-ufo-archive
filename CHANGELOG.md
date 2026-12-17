@@ -4,6 +4,14 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.6.0 — 2026-12-17
+
+- Added the December 17 catalogue with 602 records from nine releases through December 11. The June 5 edition remains available at its original URLs. The comparison shows 380 additions, 51 modified records and no removals.
+- Documented the independent PURSUE UFO Tracker CSV copy, source digest and DVIDS media checks. The official catalogue returned HTTP 403 during collection.
+- Indexed 601 distinct attachments across two Google Drive folders. The new folder adds 381 files, including a replacement for D042. The inventory reuses 220 verified June links.
+- Added 295 PDF first pages, 59 video posters and 16 image previews. Existing image previews can be reused across captures when the record ID and source digest match.
+- Updated the offline catalogue, CSV export, Atom feed and snapshot comparison. Added checks for the archived CSV, both Drive folders and a second independent CSV fallback for monitoring.
+
 ## 1.5.0 — 2026-12-17
 
 - Added Updates with release filters, NEW and UPDATED catalogue labels, snapshot history, availability counts and links to monitoring reports. The initial snapshot marks 64 records from May 22 as new.

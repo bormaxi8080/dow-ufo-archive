@@ -21,6 +21,14 @@ class MonitorTests(unittest.TestCase):
         writer.writerows(rows)
         return text.getvalue().encode("utf-8-sig")
 
+    def test_independent_csv_digest_and_source(self):
+        body = self.csv([d["raw_record"] for d in self.docs])
+        with patch("monitor.request", return_value=(200, "", body)):
+            result, changes = monitor.source_check(self.docs, "https://pursueufotracker.com/data/uap-data.csv")
+        self.assertEqual(result["provider"], "PURSUE UFO Tracker")
+        self.assertEqual(len(result["sha256"]), 64)
+        self.assertEqual(changes, [])
+
     def test_candidates(self):
         rows = [dict(r["raw_record"]) for r in self.docs]
         self.assertEqual(monitor.publisher_diff(self.docs, self.csv(reversed(rows))), (222, []))

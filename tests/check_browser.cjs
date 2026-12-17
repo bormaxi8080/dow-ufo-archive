@@ -420,6 +420,13 @@ async function check() {
     const updates = await browser.newPage({reducedMotion:"reduce"});
     const updateErrors = [];
     updates.on("pageerror",e=>updateErrors.push(e.message));
+    await updates.goto(base+"?snapshot=2026-12-17#updates");
+    assert.equal(await updates.locator(".release-choice").count(),9);
+    assert.match(await updates.locator(".release-panel").innerText(),/380 new and 51 updated/);
+    await updates.locator(".release-choice").first().click();
+    assert.equal(await updates.locator("#count").innerText(),"81 records");
+    await updates.goto(base+"?snapshot=2026-12-17&type=image#gallery");
+    assert.equal(await updates.locator("#count").innerText(),"30 records");
     await updates.goto(juneURL);
     await updates.locator("#updates-link").click();
     await updates.locator("#updates-panel").waitFor();

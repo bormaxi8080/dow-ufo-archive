@@ -90,8 +90,8 @@ def request(url, partial=False):
         return int(code), final, target.read_bytes() if target.exists() else b""
 
 
-def source_check(documents):
-    code, _, body = request(CATALOGUE)
+def source_check(documents, url=CATALOGUE):
+    code, _, body = request(url)
     result = {"http": code, "state": "unavailable"}
     if code != 200:
         return result, None
@@ -103,6 +103,8 @@ def source_check(documents):
     totals = Counter(item["status"] for item in changes)
     result.update(state="checked", records=count,
                   **{k.lower(): totals[k] for k in ["Added", "Modified", "Removed"]})
+    if url != CATALOGUE:
+        result.update(provider="PURSUE UFO Tracker", sha256=hashlib.sha256(body).hexdigest())
     return result, changes
 
 
@@ -192,7 +194,10 @@ def main():
     files = read(DATA / "mirror" / path.name)["files"]
     source, changes = source_check(documents)
     if changes is None:
-        source["secondary"], changes = secondary_check(documents, path.stem)
+        secondary, changes = secondary_check(documents, path.stem)
+        if changes is None:
+            secondary, changes = source_check(documents, "https://pursueufotracker.com/data/uap-data.csv")
+        source["secondary"] = secondary
     summary, links = link_report(documents, files)
     report = {"snapshot": path.stem, "checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
               "run": os.getenv("GITHUB_RUN_ID"), "source": source, "links": summary,

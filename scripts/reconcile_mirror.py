@@ -52,21 +52,35 @@ def list_all(session, folder_id):
             "pagination_complete": True, "files": files}
 
 
-def reconcile(snapshot, evidence, previous=None):
-    assets = validate(snapshot)
-    folder = evidence["folder_id"]
-    require(DRIVE_ID.fullmatch(folder), "Invalid Drive folder ID")
+def audit_time(evidence):
+    require(DRIVE_ID.fullmatch(evidence["folder_id"]), "Invalid Drive folder ID")
     require(evidence.get("pagination_complete") is True, "Drive pagination not confirmed complete")
     checked = datetime.fromisoformat(evidence["checked_at"].replace("Z", "+00:00"))
     require(checked.utcoffset() is not None and checked.utcoffset().total_seconds() == 0,
             "Expected UTC audit timestamp")
+    return checked
+
+
+def reconcile(snapshot, evidence, previous=None, base=None):
+    assets = validate(snapshot)
+    folder = evidence["folder_id"]
+    checked = audit_time(evidence)
+    entries = [(folder, item) for item in evidence["files"]]
+    if base is not None:
+        require(previous and base["folder_id"] != folder,
+                "A separate base folder requires a previous inventory")
+        checked = max(checked, audit_time(base))
+        # Only an ID already pinned in this capture may come from the earlier folder.
+        # Historical files replaced or removed since then must stay out of the result.
+        pinned = {file_id(item["url"]) for item in previous["files"].values()}
+        entries.extend((base["folder_id"], item) for item in base["files"] if item["id"] in pinned)
     files, ids = {}, set()
-    for item in evidence["files"]:
+    for parent, item in entries:
         name, ident = item["name"], item["id"]
         require(name in assets, f"Unexpected Drive file: {name}")
         require(name not in files, f"Duplicate Drive filename: {name}")
         require(DRIVE_ID.fullmatch(ident) and ident not in ids, f"Invalid or duplicate Drive ID: {ident}")
-        require(item.get("trashed") is False and folder in item.get("parents", []),
+        require(item.get("trashed") is False and parent in item.get("parents", []),
                 f"Wrong parent or trashed file: {name}")
         mime = item.get("mimeType") or ""
         require(mime and not mime.startswith("application/vnd.google-apps."),
@@ -112,14 +126,23 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--metadata-json", type=Path, help="Completed metadata export")
     source.add_argument("--folder-id", help="Read-only live Drive API audit using ADC")
+    parser.add_argument("--base-folder-id", help="Also audit reused files in an earlier Drive folder")
+    parser.add_argument("--base-metadata-json", type=Path, help="Earlier folder metadata for offline audits")
     parser.add_argument("--previous", type=Path, help="Reject changed previously indexed bytes or IDs")
     parser.add_argument("--output", type=Path, help="Write checked inventory; otherwise print to stdout")
     parser.add_argument("--checksums-output", type=Path, help="Also write SHA256SUMS for the Drive parent layout (requires --output)")
     args = parser.parse_args()
     if args.checksums_output and not args.output:
         parser.error("--checksums-output requires --output")
+    if (args.base_folder_id or args.base_metadata_json) and not args.previous:
+        parser.error("Base folder audits require --previous")
+    if (args.metadata_json and args.base_folder_id) or (args.folder_id and args.base_metadata_json):
+        parser.error("Use the same data source for both folders")
+    base = None
     if args.metadata_json:
         evidence = read(args.metadata_json)
+        if args.base_metadata_json:
+            base = read(args.base_metadata_json)
     else:
         try:
             import google.auth
@@ -129,7 +152,9 @@ def main():
         credentials, _ = google.auth.default(scopes=[SCOPE])
         with AuthorizedSession(credentials) as session:
             evidence = list_all(session, args.folder_id)
-    mirror = reconcile(read(args.snapshot), evidence, read(args.previous) if args.previous else None)
+        if args.base_folder_id:
+            base = list_all(session, args.base_folder_id)
+    mirror = reconcile(read(args.snapshot), evidence, read(args.previous) if args.previous else None, base)
     output = json.dumps(mirror, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         # Validation is complete before writing; use a same-directory atomic replacement.

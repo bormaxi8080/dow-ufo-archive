@@ -1,8 +1,8 @@
 # UFO / UAP Archive
 
-**[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [Media gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Explore](https://bormaxi8080.github.io/dow-ufo-archive/#map) · [Updates](https://bormaxi8080.github.io/dow-ufo-archive/#updates) · [Atom](https://bormaxi8080.github.io/dow-ufo-archive/feed.xml) · [JSON](data/2026-06-05.json) · [CSV](data/2026-06-05.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
+**[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [Media gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Explore](https://bormaxi8080.github.io/dow-ufo-archive/#map) · [Updates](https://bormaxi8080.github.io/dow-ufo-archive/#updates) · [Atom](https://bormaxi8080.github.io/dow-ufo-archive/feed.xml) · [JSON](data/2026-12-17.json) · [CSV](data/2026-12-17.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
 
-Explore 222 records from seven US agencies in the [Department of War UFO archive](https://www.war.gov/UFO/). This independent snapshot preserves catalogue text, release dates and links to the original records as they appeared on **5 June 2026**. Later releases may differ.
+Explore **602 records across nine releases** in the [Department of War UFO archive](https://www.war.gov/UFO/). The **17 December 2026** snapshot covers releases from May 8 through December 11. [Compare it with June 5](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17#updates) or [open the original 222 records](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05#catalogue).
 
 <a href="img/nasa-uap-vm5-apollo-12-1969.jpg"><img src="img/nasa-uap-vm5-apollo-12-1969.jpg" width="600" alt="Apollo 12 lunar surface and five annotated areas of interest above the horizon"></a>
 
@@ -12,7 +12,7 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 
 | PDF | Video | Image | Audio | Distinct files |
 |---:|---:|---:|---:|---:|
-| 122 | 78 | 14 | 8 | 221 |
+| 416 | 137 | 30 | 19 | 601 |
 
 [![Six lunar photographs selected by format, location and date range](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Moon&from=1969-01-01&to=1972-12-31&type=image#catalogue)
 
@@ -30,7 +30,7 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 
 [Open Updates](https://bormaxi8080.github.io/dow-ufo-archive/#updates) · [Subscribe in an Atom reader](https://bormaxi8080.github.io/dow-ufo-archive/feed.xml) · [Monitoring history](https://github.com/bormaxi8080/dow-ufo-archive/actions/workflows/monitor.yml)
 
-The first reviewed snapshot covers 158 records released on May 8 and 64 released on May 22. Select a release to filter the catalogue. **Export new** downloads all records marked **NEW** for the selected snapshot as CSV or JSON. [See the May 22 release](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&release=5%2F22%2F26#updates).
+The December edition adds 380 records and updates 51, including changes to source formatting. All June records remain in the catalogue. Select a release to filter the results or choose **Export new** to download all 380 additions as CSV or JSON. [See the 81 records released December 11](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&release=12%2F11%2F26#updates).
 
 [![Archive updates with both May releases and the dated link check](img/updates.png)](https://bormaxi8080.github.io/dow-ufo-archive/#updates)
 
@@ -44,13 +44,13 @@ The [monitor](docs/monitoring.md) checks the publisher, original files and Drive
 
 [![Regional map of the June 5 snapshot showing records from both May releases](img/explore.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&date=release&from=2026-05-08&to=2026-05-22#map)
 
-The three views work offline. Search or filter the catalogue to update the charts and the list below them. **Copy link** saves the view and selection. The map opens at world scale.
+The examples below use the June 5 snapshot shown above. The three views work offline. Search or filter the catalogue to update the charts and the list below them. **Copy link** saves the view and selection. The map opens at world scale.
 
 - **Map** groups 112 records under 36 geographic labels. Green circles open a list of nearby labels. Blue circles select one location. Click the map to zoom, or focus it and use +, − and the arrow keys. **World** resets the zoom. Try [Kazakhstan](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Kazakhstan#map).
 - **Timeline** orders dated records by the start of the reported period by default. Choose a decade or jump to a year. The 157 dated records span 1945–2026. [65 undated records](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&decade=Undated#timeline) remain accessible. A range counts once in its starting decade, while the date filter checks for overlap.
 - **Statistics** shows how the matching records break down by agency, format and release date. Select a bar to filter the results. The totals distinguish records from unique files and count each file’s size once. For example, [DVIDS 1007720](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=1007720&field=dvids#statistics) has two records for one video.
 
-The [map positions](img/CREDITS.md#regional-map) are approximate anchors for location names. The original catalogue supplies no incident coordinates for this view. The location menu also lists 15 space records, 43 records with broad or ambiguous labels and 52 with no known location. Counts describe the catalogue. Several records can refer to the same event.
+The [map positions](img/CREDITS.md#regional-map) are approximate anchors for location names. The original catalogue supplies no incident coordinates for this view. The June location menu also lists 15 space records, 43 records with broad or ambiguous labels and 52 with no known location. Counts describe the catalogue. Several records can refer to the same event.
 
 ## Media gallery
 
@@ -58,9 +58,9 @@ The [map positions](img/CREDITS.md#regional-map) are approximate anchors for loc
 
 [![Gallery showing video records from both May releases](img/gallery.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&date=release&from=2026-05-08&to=2026-05-22&type=video#gallery)
 
-- [78 videos](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&type=video#gallery) and [8 audio recordings](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&type=audio#gallery) play from the original host. If playback fails, choose **Use Drive player**.
-- [122 PDFs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&type=pdf#gallery) have local first-page thumbnails. Choose **Preview PDF** to read a document in Google Drive. For files too large to preview, use **Original file** or **Drive copy**.
-- [14 photographs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&type=image#gallery) open locally. Select **Full screen** to enlarge the image, or load the original from its publisher.
+- [137 videos](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&type=video#gallery) and [19 audio recordings](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&type=audio#gallery) play from the original host. If playback fails, choose **Use Drive player**.
+- [416 PDFs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&type=pdf#gallery) have local first-page thumbnails. Choose **Preview PDF** to read a document in Google Drive. For files too large to preview, use **Original file** or **Drive copy**.
+- [30 images, including digital renderings](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&type=image#gallery) open locally. Select **Full screen** to enlarge the image, or load the original from its publisher.
 
 The arrows in the record viewer follow the filtered order across page boundaries. The left and right arrow keys also work outside the player controls. Close the viewer to return to your starting page. Playback stops when you leave a record.
 
@@ -68,53 +68,62 @@ The [video stills, document thumbnails and photographs](img/CREDITS.md#media-gal
 
 ## Get the data
 
-The complete **metadata snapshot** is [available as raw JSON](https://raw.githubusercontent.com/bormaxi8080/dow-ufo-archive/main/data/2026-06-05.json). No account or crawler is required. It uses Oriol schema 2. Keep the JSON beside the `war_gov_ufo_asset_archive/` directory to resolve local paths.
+The complete **metadata snapshot** is [available as raw JSON](https://raw.githubusercontent.com/bormaxi8080/dow-ufo-archive/main/data/2026-12-17.json). No account or crawler is required. It uses Oriol schema 2. Keep the JSON beside the `war_gov_ufo_asset_archive/` directory to resolve local paths.
 
-The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) contains `assets/05.06.2026/` with [the same JSON](https://drive.google.com/file/d/1UwlIDOd4Fvhr18ABVrDQ3gd2mSjJxo9m/view?usp=drivesdk) and [the complete attachment mirror](https://drive.google.com/drive/folders/1JSwqagSdLD_F9rjnJarrZLWCsqhvCnCO). At the 16 December 2026, 05:08 UTC inventory check, **221 of 221 unique files** matched the catalogue by filename and byte size (8,326,445,344 bytes; zero missing, extra or duplicate files). All 221 Drive SHA-256 values are indexed. The 222 catalogue records include two references to one video. Download the [Drive inventory](https://drive.google.com/file/d/1A495ws8aCNARhkZM6stdw_5Ia-dOEPdk/view?usp=drivesdk) and [SHA256SUMS](https://drive.google.com/file/d/1XxE0smZ_xK7mt8PPxecbTFfHdriu9hiq/view?usp=drivesdk) alongside the snapshot to verify a local copy. Provider hashes identify the Drive copies, not independently authenticated upstream originals. Use each record’s `download_url` to check the original host. Links may change.
+The [read-only Drive archive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) contains two dated folders.
+
+- **[December 17](https://drive.google.com/drive/folders/1s5_GuvSTHr8lJ14YCe32WBpDW5vXosGD)** contains the [snapshot JSON](https://drive.google.com/file/d/1uAsi8B3UN9b1jU3luSRZ1Zu0OWrHuUpF/view?usp=drivesdk), [source CSV](https://drive.google.com/file/d/1Nyu28L8zhBMQvd5FdPvmh85D3IiIUJgj/view) and 381 new or replaced files. The [December inventory](data/mirror/2026-12-17.json) links all 601 distinct attachments (24,815,303,314 bytes), including 220 unchanged files in the June folder. [Verify a local copy](docs/integrity.md#december-17-snapshot) with [SHA256SUMS](data/mirror/2026-12-17.sha256).
+- **[June 5](https://drive.google.com/drive/folders/1Y77idt0kNKMem6Ijy4dCWIRsEqEazQQs)** contains the [June JSON](data/2026-06-05.json), [221 attachments](https://drive.google.com/drive/folders/1JSwqagSdLD_F9rjnJarrZLWCsqhvCnCO), [inventory](data/mirror/2026-06-05.json) and [checksums](data/mirror/2026-06-05.sha256). The [June CSV](data/2026-06-05.csv) remains available.
 
 [Data dictionary and schema](data/README.md) · [Snapshot manifest](data/snapshots.json) · [Integrity checks and methodology](docs/integrity.md)
 
-[Compare two captures](docs/comparison.md) by ID, original fields, file links and attachment hashes. One verified capture is currently available.
+[Compare two captures](docs/comparison.md) by ID, original fields, file links and attachment hashes.
 
 ## Start with a question
 
-[Open the executed notebook](notebooks/archive_analysis.ipynb) for five offline examples. To search the original summaries and titles with Python 3.10+, try a keyword across the catalogue or limit results to one agency.
+[Open the June 5 notebook](notebooks/archive_analysis.ipynb) for five offline examples. To search the original summaries and titles with Python 3.10+, try a keyword across the catalogue or limit results to one agency.
 
 ```sh
 python3 scripts/export_csv.py --query Kazakhstan > mentions.csv
 python3 scripts/export_csv.py --agency NASA --kind image > photographs.csv
 python3 scripts/export_csv.py --field title --query '"Apollo 17"' > apollo.csv
 python3 scripts/export_csv.py --location Syria --related --from-date 2022-01-01 --to-date 2024-12-31 > syria.csv
-python3 scripts/export_csv.py --date-field release --from-date 2026-05-22 > second-release.csv
+python3 scripts/export_csv.py --date-field release --from-date 2026-05-22 --to-date 2026-05-22 > second-release.csv
 ```
 
-[Download all 222 rows](data/2026-06-05.csv) as UTF-8 CSV. The flat export keeps source dates as text and condenses whitespace. It prefixes cells beginning with spreadsheet formula characters with an apostrophe. Use the JSON for exact source text.
+[Download all 602 rows](data/2026-12-17.csv) as UTF-8 CSV. The flat export keeps source dates as text and condenses whitespace. It prefixes cells beginning with spreadsheet formula characters with an apostrophe. Use the JSON for exact source text.
 
 Which agencies released these records? From the repository root, run the following with [jq](https://jqlang.org/).
 
 ```sh
-jq -r '.documents | group_by(.agency)[] | [.[0].agency, length] | @tsv' data/2026-06-05.json
+jq -r '.documents | group_by(.agency)[] | [.[0].agency, length] | @tsv' data/2026-12-17.json
 ```
 
 | Agency | Records |
 |---|---:|
-| Department of War | 131 |
-| FBI | 57 |
-| NASA | 22 |
-| Department of State | 7 |
-| Department of Energy | 3 |
-| Central Intelligence Agency | 1 |
+| Department of War | 386 |
+| FBI | 105 |
+| NASA | 40 |
+| CIA | 29 |
+| Federal Aviation Administration | 12 |
+| Department of State | 9 |
+| Local Law Enforcement | 8 |
+| Department of Energy | 5 |
+| Executive Office of the President | 2 |
+| National Archives and Records Administration | 2 |
+| U.S. Government | 2 |
+| Intelligence Community Agency | 1 |
 | Office of the Director of National Intelligence | 1 |
 
 Find the NASA photographs and open the corresponding source entries.
 
 ```sh
-jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | [.title, .detail_url] | @tsv' data/2026-06-05.json
+jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | [.title, .detail_url] | @tsv' data/2026-12-17.json
 ```
 
 ## How to read the archive
 
-[OSINTech](https://github.com/bormaxi8080) collected 23 catalogue pages with Oriol Web Crawler v.1. The export retains the original row in `raw_record`, normalizes metadata and resolves media links. The public copy replaces workstation paths with portable paths. The crawler itself is separate.
+[OSINTech](https://github.com/bormaxi8080) collected the June edition with Oriol Web Crawler v.1. The official CSV returned HTTP 403 on December 17. The December edition uses an [independent CSV copy from PURSUE UFO Tracker](https://pursueufotracker.com/uap-data-csv) and media links resolved through DVIDS. The [collection notes](docs/integrity.md) explain the checks and limitations.
 
 - Search `raw_record["Description Blurb"]` for the original summaries. The normalized `description` fields in this export are empty.
 - PR057a and PR057b refer to one video. Keep both catalogue entries when studying publication history. Count the file once when measuring storage.
@@ -122,7 +131,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.5.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.5.0/data/2026-06-05.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.6.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.6.0/data/2026-12-17.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 
@@ -138,7 +147,7 @@ You can search and download the archive for free. If it helps your research, a c
 
 | Preview | Archive or registry |
 |---|---|
-| <a href="https://war-gov-ufo-release-1.vercel.app/"><img src="img/featured/fbi-photo-a006.webp" width="190" alt="A dark spot near the crosshairs in a redacted monochrome image"></a><br><sub>FBI Photo A6 · Release 01</sub> | **[PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/)**<br>Search three 2026 releases from war.gov by agency, location or keyword. The June 12 release extends beyond this archive’s June 5 snapshot. |
+| <a href="https://war-gov-ufo-release-1.vercel.app/"><img src="img/featured/fbi-photo-a006.webp" width="190" alt="A dark spot near the crosshairs in a redacted monochrome image"></a><br><sub>FBI Photo A6 · Release 01</sub> | **[PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/)**<br>Search three 2026 releases from war.gov by agency, location or keyword. Includes the May 8, May 22 and June 12 releases. |
 | <a href="http://ufoevidence.org/"><img src="img/related/salem-1952.jpg" width="190" alt="Four lights above buildings and parked cars in Salem"></a><br><sub>Salem, MA · July 16, 1952</sub> | **[UFO Evidence](http://ufoevidence.org/)** · HTTP<br>Browse historical UFO photographs, case summaries and eyewitness reports, with articles organized by topic. |
 | <a href="https://uaptrace.org/"><img src="img/related/uap-trace-overview.webp" width="190" alt="UAP Trace overview with registry counts and source totals"></a><br><sub>Screenshot · Dec 17, 2026</sub> | **[UAP Trace](https://uaptrace.org/)**<br>Explore profiles of researchers in UAP, antigravity and related fields, with citations and a timeline of documented deaths and disappearances. |
 

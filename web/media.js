@@ -6,12 +6,13 @@ window.ArchiveMedia = function ({node, button, link, featured, posters, pages, d
   function driveID(copy) {
     return copy?.url.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/view(?:\?|$)/)?.[1];
   }
-  function photo(row, snapshot) {
-    return photos.find(s => s.snapshot === snapshot && s.record_id === row.id);
+  function photo(row, snapshot, copy) {
+    return photos.find(s => s.record_id === row.id &&
+      (s.snapshot === snapshot || (copy && s.source_sha256 === copy.sha256)));
   }
   function thumbnail(row, snapshot, copy) {
     switch (row.document_kind) {
-      case "image": return photo(row, snapshot)?.preview;
+      case "image": return photo(row, snapshot, copy)?.preview;
       case "video": return posters[row.dvids_video_id];
       case "pdf": return pages[driveID(copy)];
     }
@@ -73,7 +74,7 @@ window.ArchiveMedia = function ({node, button, link, featured, posters, pages, d
     }
   });
   function showPhoto(content, row, snapshot, copy) {
-    const slide = photo(row,snapshot);
+    const slide = photo(row,snapshot,copy);
     const wrap = node("div",undefined,"photo");
     const controls = node("div",undefined,"actions");
     const toggle = button("Full screen",async () => {
