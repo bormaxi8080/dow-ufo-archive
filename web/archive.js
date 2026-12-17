@@ -1,6 +1,6 @@
 "use strict";
 const { snapshots, sources, fields, featured } = window.ARCHIVE;
-const { recordURL, clearRecordURL, resolveRoute } = window.ArchiveNavigation;
+const { recordURL, clearRecordURL, resolveRoute, readSelection, selectionURL } = window.ArchiveNavigation;
 const $ = id => document.getElementById(id);
 const kinds = {
   pdf: ["PDF", "#c1f583"], video: ["Video", "#80c6fe"],
@@ -17,7 +17,9 @@ const released = s => {
 };
 const basename = row => row.download_path.split("/").pop();
 const known = v => v && v !== "N/A" ? v : "Unknown";
-let capture, page = 1, results, searchIndex, dialogRecord = false;
+let capture, page = 1, results, searchIndex, dialogRecord = false, currentSelection;
+const controls = {q:"search", field:"field", location:"location", date:"date-field", from:"from", to:"to", sort:"sort"};
+const normal = value => String(value ?? "").toLowerCase().trim().replace(/\s+/g, " ");
 
 function checkedAt(info) {
   const time = info.mirror_timestamp?.slice(11,16);
@@ -103,7 +105,17 @@ function facet(r,key) {
 function selectSnapshot() {
   capture = snapshots[Number($("snapshot").value)];
   const { info, rows } = capture;
-  searchIndex = rows.map(row => Object.values(row).join(" ").toLowerCase());
+  searchIndex = rows.map(row => {
+    const virin = normal(capture.virins[row.id]);
+    return {all:[...Object.values(row).map(normal), virin].join("\n"), virin,
+      title:normal(row.title), summary:normal(row.summary), id:normal(row.id), dvids:normal(row.dvids_video_id)};
+  });
+  const places = new Set(rows.map(r => known(r.incident_location)));
+  $("location").replaceChildren(new Option("All locations",""));
+  for (const place of [...places].sort((a,b) => a.localeCompare(b, "en"))) {
+    $("location").add(new Option(place,place));
+  }
+  $("linked-count").textContent = Object.keys(capture.related).length;
   $("summary").textContent = "Search " + info.records + " records from " +
     Object.keys(info.by_agency).length + " agencies. Read the original summaries and trace each entry to its source.";
   $("coverage").textContent = mirrorCoverage(info);
@@ -141,34 +153,91 @@ function selectSnapshot() {
       $(id).append(label);
     }
   }
-  reset();
+  return restoreSelection(readSelection(location.href));
+}
+function restoreSelection(state) {
+  const warnings = [];
+  for (const [param, id] of Object.entries(controls)) {
+    const control = $(id);
+    control.value = state[param];
+    if (control.value !== state[param]) {
+      warnings.push(param);
+      if (control.tagName === "SELECT") control.selectedIndex = 0;
+    }
+  }
+  $("mirrored").checked = state.drive;
+  $("linked").checked = state.related;
+  for (const [key, set] of Object.entries(filters)) {
+    set.clear();
+    const options = new Set(capture.rows.map(row => facet(row,key)));
+    for (const value of state.filters[key]) {
+      if (options.has(value)) set.add(value);
+      else warnings.push(key);
+    }
+  }
+  render(state.page, false);
+  currentSelection = resultURL();
+  return warnings.length ? "Ignored unavailable filters: " + [...new Set(warnings)].join(", ") + "." : "";
+}
+function resultURL(base = location.href) {
+  const state = {page, filters, drive:$("mirrored").checked, related:$("linked").checked};
+  for (const [param, id] of Object.entries(controls)) state[param] = $(id).value;
+  return selectionURL(base, capture.info.date, state);
 }
 function reset() {
-  for (const f of Object.values(filters)) f.clear();
-  $("search").value = "";
-  $("mirrored").checked = false;
-  $("sort").value = "source";
+  for (const set of Object.values(filters)) set.clear();
+  for (const id of Object.values(controls)) {
+    if ($(id).tagName === "SELECT") $(id).selectedIndex = 0;
+    else $(id).value = "";
+  }
+  $("mirrored").checked = $("linked").checked = false;
   render();
 }
 function filterRows() {
-  const terms = $("search").value.trim().toLowerCase().split(/\s+/);
+  const query = $("search").value.toLowerCase().replace(/[“”]/g, '"');
+  const terms = Array.from(query.matchAll(/"([^"]+)"|([^\s"]+)/g), m => normal(m[1] || m[2])).filter(Boolean);
+  const field = $("field").value, place = $("location").value;
+  const from = $("from").value, to = $("to").value;
+  const byRelease = $("date-field").value === "release";
   const selected = Object.entries(filters).filter(([,set]) => set.size);
-  const rows = capture.rows.filter((r,i) =>
-    terms.every(term => searchIndex[i].includes(term)) &&
-    selected.every(([key,set]) => set.has(facet(r,key))) &&
-    (!$("mirrored").checked || Object.hasOwn(capture.files,basename(r))));
+  const rows = capture.rows.filter((r,i) => {
+    if (place && known(r.incident_location) !== place) return false;
+    if ($("linked").checked && !Object.hasOwn(capture.related, r.id)) return false;
+    if (from || to) {
+      const range = byRelease ? [released(r.release_date), released(r.release_date)] : capture.incidents[r.id];
+      if (!range || (from && range[1] < from) || (to && range[0] > to)) return false;
+    }
+    return terms.every(term => searchIndex[i][field].includes(term)) &&
+      selected.every(([key,set]) => set.has(facet(r,key))) &&
+      (!$("mirrored").checked || Object.hasOwn(capture.files,basename(r)));
+  });
   const sort = $("sort").value;
   if (names[sort]) rows.sort((a,b) => a[sort].localeCompare(b[sort], "en"));
   if (sort === "latest" || sort === "earliest") rows.sort((a,b) =>
     released(a.release_date).localeCompare(released(b.release_date)) * (sort === "latest" ? -1 : 1));
   return rows;
 }
-function render(next = 1) {
-  page = next;
-  results = filterRows();
+function render(next = 1, save = true) {
+  const from = $("from").value, to = $("to").value;
+  const reversed = from && to && from > to;
+  $("range-note").textContent = $("date-field").value === "release" ?
+    "Both dates are inclusive." : "Approximate dates match if their period overlaps the range.";
+  $("to").setAttribute("aria-invalid", String(Boolean(reversed)));
+  results = reversed ? [] : filterRows();
   const total = results.length;
   const pages = Math.ceil(total/pageSize);
+  page = Math.max(1, Math.min(next, pages));
+  $("share-status").textContent = "";
+  $("share-url").hidden = true;
+  $("share").disabled = Boolean(reversed);
+  if (save) {
+    currentSelection = resultURL();
+    $("route-status").hidden = true;
+    try { history.replaceState(null, "", currentSelection); }
+    catch { /* Local file browsers may restrict URL updates. Copy link still works. */ }
+  }
   $("count").textContent = total + (total === 1 ? " record" : " records");
+  $("show-results").textContent = "Show " + $("count").textContent;
   $("csv").disabled = $("json").disabled = total === 0;
   document.querySelectorAll("#types button").forEach(b =>
     b.setAttribute("aria-pressed", filters.document_kind.has(b.dataset.kind)));
@@ -185,18 +254,35 @@ function render(next = 1) {
     $("mirrored").checked = false;
     render();
   }));
+  if ($("location").value) $("active").append(button($("location").value + " ×", () => {
+    $("location").value = "";
+    render();
+  }));
+  if (from || to) {
+    const label = $("date-field").value === "release" ? "Released" : "Incident";
+    $("active").append(button(label + " · " + (from || "…") + " – " + (to || "…") + " ×", () => {
+      $("from").value = $("to").value = "";
+      render();
+    }));
+  }
+  if ($("linked").checked) $("active").append(button("Has related records ×", () => {
+    $("linked").checked = false;
+    render();
+  }));
   $("rows").replaceChildren();
   $("pages").replaceChildren();
   $("pages").hidden = !total;
   if (!total) {
-    const empty = node("p","No matching records. Try another term or clear your filters.","empty");
+    const empty = node("p", reversed ? "The start date must be on or before the end date." :
+      "No matching records. Try another term or clear your filters.","empty");
     empty.append(button("Clear search and filters",reset,"reset"));
     $("rows").append(empty);
     return;
   }
+  const baseURL = resultURL();
   for (const r of results.slice((page-1)*pageSize, page*pageSize)) {
     const el = node("a", undefined, "columns record");
-    el.href = recordURL(location.href, capture.info.date, r.id);
+    el.href = recordURL(baseURL, capture.info.date, r.id);
     el.dataset.recordLink = "";
     const [format,color] = kinds[r.document_kind];
     const pill = node("span",format,"pill");
@@ -205,6 +291,8 @@ function render(next = 1) {
     const title = node("span",r.title,"name");
     const meta = [r.incident_location,r.incident_date].filter(v => known(v) !== "Unknown");
     if (Object.hasOwn(capture.files,basename(r))) meta.push("Drive copy");
+    const connections = Object.keys(capture.related[r.id] || {}).length;
+    if (connections) meta.push(connections + " related");
     if (meta.length) title.append(node("span",meta.join(" · "),"record-meta"));
     main.append(pill,title);
     el.append(main, node("span",r.agency,"secondary agency"),
@@ -231,6 +319,35 @@ function openDialog(category,title) {
   $("detail").scrollTop = 0;
   return $("content");
 }
+function appendRelated(content, actions, row) {
+  const links = capture.related[row.id];
+  if (!links) return;
+  const records = capture.rows.filter(r => Object.hasOwn(links, r.id));
+  const heading = node("h3", "Related records · " + records.length);
+  heading.tabIndex = -1;
+  actions.append(button("Related (" + records.length + ") ↓", () => {
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:"start"});
+  }, "open"));
+  content.append(heading);
+  const list = node("ul", undefined, "record-links");
+  const baseURL = resultURL();
+  for (const target of records) {
+    const item = node("li");
+    const a = node("a");
+    a.href = recordURL(baseURL, capture.info.date, target.id);
+    a.dataset.recordLink = "";
+    const [format, color] = kinds[target.document_kind];
+    const pill = node("span",format,"pill");
+    pill.style.setProperty("--accent",color);
+    const label = node("span", target.title);
+    label.append(node("small", links[target.id] + " · " + target.agency));
+    a.append(pill,label,node("span","›","arrow"));
+    item.append(a);
+    list.append(item);
+  }
+  content.append(list);
+}
 function showRecord(r) {
   dialogRecord = true;
   const content = openDialog(kinds[r.document_kind][0] + " / " + r.agency,r.title);
@@ -240,7 +357,9 @@ function showRecord(r) {
   for (const [k,v] of [
     ["Incident date",known(r.incident_date)],["Location",known(r.incident_location)],
     ["Released",dateLabel(released(r.release_date))],["File size",size !== "" && size != null ?
-       (size / 1e6).toFixed(2) + " MB" : "See shared file"]]) {
+       (size / 1e6).toFixed(2) + " MB" : "See shared file"],
+    ["VIRIN",capture.virins[r.id]],["DVIDS video ID",r.dvids_video_id]]) {
+    if (!v) continue;
     const pair = node("div");
     pair.append(node("dt",k),node("dd",v));
     attrs.append(pair);
@@ -275,10 +394,10 @@ function showRecord(r) {
     },"open");
     content.append(preview);
   }
-  content.append(node("h3","Source summary"), node("p",r.summary || "No summary supplied."),
-    node("h3","Archive reference"),node("p",r.id,"hash"),node("p",r.download_path,"hash"));
+  content.append(node("h3","Source summary"), node("p",r.summary || "No summary supplied."));
+  appendRelated(content,actions,r);
+  content.append(node("h3","Archive reference"),node("p",r.id,"hash"),node("p",r.download_path,"hash"));
   if (copy) content.append(node("p","Drive SHA-256 · " + copy.sha256,"hash"));
-  if (r.dvids_video_id) content.append(node("p","DVIDS video ID · " + r.dvids_video_id,"hash"));
 }
 function guide() {
   dialogRecord = false;
@@ -311,7 +430,10 @@ function about() {
   content.append(node("p","OSINTech collected this independent snapshot from the US Department of War with Oriol Web Crawler v.1. Inclusion here does not verify the event or its cause."),
     node("p","Each row describes a catalogue entry. Multiple entries may refer to one file. Release dates refer to publication. Incident dates can be incomplete or approximate. The timeline uses the first year of a range. Two-digit years fall within the 100 years ending in the capture year. Undated records include blanks and N/A."),
     node("h3","Search and export"),
-    node("p","Press / to search. All words must match somewhere in the row. Select formats above the search box. Choices within one filter are combined with OR. Different filters are combined with AND."),
+    node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select VIRIN or DVIDS ID to search only that identifier.'),
+    node("p","Select formats above the search box. Choices within a filter use OR. Different filters use AND. Date ranges include both endpoints. Unknown incident dates are excluded from incident ranges. Copy link saves the snapshot, search, filters, order and page."),
+    node("h3","Related records"),
+    node("p","Linked document and Source pairing follow references in the original catalogue in either direction. Same file means two entries point to one attachment. A connection does not establish a common cause."),
     node("p","Export buttons include all matching rows across pages and preserve the current sort. For the full metadata, including original columns and collection details, use the snapshot below."),
     node("h3","Snapshot · " + dateLabel(info.date)),
     node("p",mirrorCoverage(info) + " Drive hashes describe the indexed copies. External links may change."),
@@ -351,24 +473,51 @@ function download(format) {
 }
 
 $("search").oninput = () => render();
-$("sort").onchange = $("mirrored").onchange = () => render();
+for (const id of ["sort","mirrored","linked","field","location","date-field","from","to"]) {
+  $(id).onchange = () => render();
+}
+$("share").onclick = async () => {
+  const url = resultURL(location.protocol === "file:" ? "https://bormaxi8080.github.io/dow-ufo-archive/" : location.href);
+  try {
+    await navigator.clipboard.writeText(url);
+    $("share-status").textContent = "Link copied.";
+    $("share-url").hidden = true;
+  } catch {
+    $("share-status").textContent = "Copy the selected link to share these results.";
+    $("share-url").value = url;
+    $("share-url").hidden = false;
+    $("share-url").select();
+  }
+};
 document.querySelector(".reset").onclick = reset;
 $("toggle").onclick = () => {
   const shown = $("filters").classList.toggle("shown");
   $("toggle").setAttribute("aria-expanded",String(shown));
+};
+$("show-results").onclick = () => {
+  $("toggle").click();
+  $("catalogue").scrollIntoView();
+  $("toggle").focus({preventScroll:true});
 };
 $("sources").onclick = guide;
 $("about").onclick = about;
 function syncRoute() {
   const route = resolveRoute(snapshots, location.href);
   const index = route.index < 0 ? 0 : route.index;
+  let warning = "";
+  const state = readSelection(location.href);
   if (capture !== snapshots[index]) {
     $("snapshot").value = String(index);
-    selectSnapshot();
+    warning = selectSnapshot();
+  } else if (currentSelection !== selectionURL(location.href, capture.info.date, state)) {
+    warning = restoreSelection(state);
   }
-  $("route-status").textContent = route.error;
-  $("route-status").hidden = !route.error;
-  if (route.record) showRecord(route.record);
+  $("route-status").textContent = route.error || warning;
+  $("route-status").hidden = !(route.error || warning);
+  if (route.record) {
+    showRecord(route.record);
+    $("close").focus({preventScroll:true});
+  }
   else if (dialogRecord && $("detail").open) {
     dialogRecord = false;
     $("detail").close();
@@ -379,7 +528,7 @@ function dismissDialog() {
   dialogRecord = false;
   $("detail").close();
   if (wasRecord && new URL(location.href).searchParams.has("record")) {
-    if (history.state?.archiveRecord === true) history.back();
+    if (history.state?.archiveDepth) history.go(-history.state.archiveDepth);
     else {
       const url = clearRecordURL(location.href);
       try { history.replaceState(null, "", url); }
@@ -393,7 +542,17 @@ document.addEventListener("click", e => {
   if (!new URL(a.href).searchParams.has("record")) return;
   e.preventDefault();
   if (a.href !== location.href) {
-    try { history.pushState({ archiveRecord: true }, "", a.href); }
+    try {
+      let depth = history.state?.archiveDepth || 0;
+      if (dialogRecord && !depth) {
+        // A shared record may have no results page in this tab's history.
+        const direct = location.href;
+        history.replaceState(null, "", resultURL());
+        history.pushState({archiveDepth:1}, "", direct);
+        depth = 1;
+      }
+      history.pushState({archiveDepth:depth + 1}, "", a.href);
+    }
     catch { location.href = a.href; return; }
   }
   syncRoute();
@@ -413,10 +572,8 @@ document.addEventListener("keydown",e => {
 snapshots.forEach((s,i) => $("snapshot").add(new Option(dateLabel(s.info.date), String(i))));
 $("snapshot").disabled = snapshots.length === 1;
 $("snapshot").onchange = () => {
-  const url = new URL(clearRecordURL(location.href));
-  url.searchParams.set("snapshot", snapshots[Number($("snapshot").value)].info.date);
-  history.replaceState(null, "", url.href);
-  selectSnapshot();
+  const url = selectionURL(location.href, snapshots[Number($("snapshot").value)].info.date, {});
+  history.replaceState(null, "", url);
   syncRoute();
 };
 syncRoute();

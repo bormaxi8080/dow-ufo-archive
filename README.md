@@ -14,15 +14,17 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 |---:|---:|---:|---:|---:|
 | 122 | 78 | 14 | 8 | 221 |
 
-[![Catalogue with format counts, search, filters and export controls](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/)
+[![Six lunar photographs selected by format, location and date range](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Moon&from=1969-01-01&to=1972-12-31&type=image#catalogue)
 
 ## Search the catalogue
 
 [Open the interactive archive](https://bormaxi8080.github.io/dow-ufo-archive/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. All 14 image records have local previews. Opening original attachments and Drive copies requires a connection.
 
-- Press `/` to search. Try `Kazakhstan` or `Apollo 17`. The site and the Python `--query` option match every word, in any order, across the exported fields. Select one or more formats in the chart legend.
-- Filter by agency, release date, incident decade or availability on Drive. Ranges use the first year. Two-digit years use the 100 years ending in the capture year. Sixty-five entries have no usable incident date.
-- Open a row to see its original summary and file references. Export the filtered rows across all pages as CSV or flat JSON. The full snapshot below includes the original columns and collection metadata.
+- Press `/` to search. Use `Apollo 17` for both words or [`"Apollo 17"`](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=%22Apollo+17%22#catalogue) for an exact phrase. Choose a field to search titles, summaries, record IDs, [VIRINs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=260508-O-D0360-1071&field=virin#catalogue) or [DVIDS IDs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=1007720&field=dvids#catalogue).
+- Filter by agency, format, location, dates, related records or Drive coverage. Date ranges include both endpoints. Try [linked records from Syria in 2022–2024](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Syria&from=2022-01-01&to=2024-12-31&related=1#catalogue). The incident timeline groups records by their first year. The range filter includes overlapping periods and excludes 65 undated records.
+- Open [mission report D032](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&record=DOW-UAP-D032-Mission-Report-Syria-October-2024) and follow **Related** to its three videos. Each link states how the records are connected. Close the dialog to resume your search.
+- **Copy link** saves the selected snapshot, query, filters, sort order and page in a URL. Opening a copied link from the offline edition points to the public catalogue. Search text is visible in shared URLs.
+- Export all filtered rows across pages as CSV or flat JSON. The full snapshot includes original columns and collection metadata.
 
 ## Get the data
 
@@ -41,6 +43,9 @@ The [read-only Drive folder](https://drive.google.com/drive/folders/10Pgjx1tvBdz
 ```sh
 python3 scripts/export_csv.py --query Kazakhstan > mentions.csv
 python3 scripts/export_csv.py --agency NASA --kind image > photographs.csv
+python3 scripts/export_csv.py --field title --query '"Apollo 17"' > apollo.csv
+python3 scripts/export_csv.py --location Syria --related --from-date 2022-01-01 --to-date 2024-12-31 > syria.csv
+python3 scripts/export_csv.py --date-field release --from-date 2026-05-22 > second-release.csv
 ```
 
 [Download all 222 rows](data/2026-06-05.csv) as UTF-8 CSV. The flat export keeps source dates as text and condenses whitespace. It prefixes cells beginning with spreadsheet formula characters with an apostrophe. Use the JSON for exact source text.
@@ -77,7 +82,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.1.1. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.1.1/data/2026-06-05.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.2.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.2.0/data/2026-06-05.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 

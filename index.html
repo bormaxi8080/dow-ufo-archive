@@ -61,19 +61,41 @@
     <p id="route-status" class="route-status" role="status" hidden></p>
     <section id="catalogue" aria-label="Catalogue">
       <div class="tools">
-        <label class="search"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-          <input type="search" id="search" aria-label="Search catalogue" placeholder="Search titles, summaries, places or IDs" autocomplete="off"><kbd>/</kbd>
-        </label>
+        <div class="search">
+          <select id="field" aria-label="Search field">
+            <option value="all">All fields</option><option value="title">Title</option>
+            <option value="summary">Summary</option><option value="id">Record ID</option>
+            <option value="virin">VIRIN</option><option value="dvids">DVIDS ID</option>
+          </select>
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" id="search" aria-label="Search catalogue" placeholder='Words or "exact phrase"' autocomplete="off"><kbd>/</kbd>
+        </div>
         <button id="toggle" aria-controls="filters" aria-expanded="false">Filters</button>
-        <label class="sort">Sort <select id="sort" aria-label="Sort records"><option value="source">Source order</option><option value="latest">Latest release</option><option value="earliest">Earliest release</option><option value="title">Title A–Z</option><option value="agency">Agency A–Z</option></select></label>
+        <label class="sort"><span>Sort</span><select id="sort" aria-label="Sort records"><option value="source">Source order</option><option value="latest">Latest release</option><option value="earliest">Earliest release</option><option value="title">Title A–Z</option><option value="agency">Agency A–Z</option></select></label>
+        <button id="share" type="button" aria-label="Copy link to results" title="Copy link to results"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
       </div>
+      <p id="share-status" role="status"></p>
+      <input id="share-url" type="text" readonly hidden aria-label="Link to results">
       <div class="layout">
         <aside id="filters" aria-label="Filters">
           <div class="row"><h2>Filters</h2><button class="reset">Reset</button></div>
           <fieldset><legend>Agency</legend><div id="agencies"></div></fieldset>
+          <fieldset class="narrow">
+            <legend>Location</legend>
+            <select id="location" aria-label="Incident location"></select>
+          </fieldset>
+          <fieldset class="narrow">
+            <legend>Date range</legend>
+            <select id="date-field" aria-label="Date range field"><option value="incident">Incident date</option><option value="release">Release date</option></select>
+            <label>From <input type="date" id="from" aria-label="From date"></label>
+            <label>To <input type="date" id="to" aria-label="To date"></label>
+            <small id="range-note">Approximate dates match if their period overlaps the range.</small>
+          </fieldset>
           <fieldset><legend>Release date</legend><div id="dates"></div></fieldset>
+          <fieldset><legend>Connections</legend><label><input id="linked" type="checkbox">Has related records <b id="linked-count"></b></label></fieldset>
           <fieldset><legend>Availability</legend><label><input id="mirrored" type="checkbox">On Google Drive</label><small id="coverage"></small></fieldset>
           <fieldset><legend>Incident timeline</legend><div id="decades"></div><small>Records by decade of the first reported date.</small></fieldset>
+          <button id="show-results" type="button"></button>
         </aside>
         <section class="results" aria-labelledby="count">
           <div class="row">

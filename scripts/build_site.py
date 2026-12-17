@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 
+from catalogue import search_metadata
 from export_csv import FIELDS, project
 from validate_snapshot import DATA, ROOT, inventory, read, require, sha256, snapshots, valid_url
 
@@ -76,8 +77,10 @@ def build():
     manifest = [inventory(path) for path in snapshots()]
     require(read(DATA / "snapshots.json") == manifest, "Validate the manifest before building")
     for info in manifest:
-        rows = [project(row) for row in read(DATA / info["json"])["documents"]]
-        entries.append({"info": info, "rows": rows, "files": read(DATA / info["mirror"])["files"]})
+        records = read(DATA / info["json"])["documents"]
+        entries.append({"info": info, "rows": [project(row) for row in records],
+                        "files": read(DATA / info["mirror"])["files"],
+                        **search_metadata(records, info["date"])})
     payload = {"snapshots": entries, "sources": sources(), "fields": FIELDS, "featured": featured(entries)}
     return "window.ARCHIVE = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
 

@@ -72,11 +72,23 @@ select:disabled{opacity:1;cursor:default;appearance:none;-webkit-text-fill-color
 .search,.sort,#toggle{border:1px solid #3b4a4c;border-radius:9px;background:var(--panel);height:55px;padding:0 18px}
 .search{flex:1;min-width:0;color:var(--mute);gap:12px}
 .search:focus-within{border-color:var(--lime)}
-.search svg{stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+.search svg,#share svg{stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+#field{height:60%;font-size:14px;font-weight:500;padding-right:7px;border-right:1px solid #3b4a4c;flex:none}
+#share{height:55px;padding:0 16px;display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;color:var(--lime);border:1px solid #465a48;border-radius:9px;background:#1d2b24}
+#share:hover{border-color:var(--lime)}
+#share-status:not(:empty){font-size:13px;margin-top:8px;text-align:right;color:var(--lime)}
+#share-url{width:100%;font-size:14px;padding:9px;margin-top:6px;background:var(--panel);border:1px solid var(--line)}
+.narrow select,.narrow input{font-size:13px;line-height:1.4;padding:7px;border:1px solid #384648;border-radius:6px;background:var(--panel);height:36px;top:0}
+.narrow select{width:100%}
+.narrow input{flex:1;width:0}
+.narrow label{align-items:center;padding:8px 0 0;display:grid;grid-template-columns:36px minmax(0,1fr)}
+.narrow label input{width:100%}
+.narrow input[aria-invalid=true]{border-color:#ffa696}
+.narrow small{margin-left:0}
 .search input{width:100%;height:100%;font-size:16px;color:var(--text);outline:none}
 input::placeholder{color:#95a6a8}
 kbd{font:13px var(--mono);border:1px solid #445356;border-radius:4px;padding:2px 7px}
-#toggle{display:none}
+#toggle,#show-results{display:none}
 .layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:40px;margin:30px 0 54px}
 h2{font-size:19px;font-weight:550;letter-spacing:-.5px}
 .layout .row{min-height:40px}
@@ -144,12 +156,18 @@ body:has(dialog[open]){overflow:hidden}
 #close{font-size:17px;padding:4px 10px}
 article{padding:24px 28px 32px;overflow-wrap:anywhere}
 article h2{font-size:26px;line-height:1.25;letter-spacing:-.7px;margin-bottom:18px}
-article h3{font-size:17px;margin:24px 0 9px}
+article h3{font-size:17px;margin:24px 0 9px;scroll-margin-top:78px}
+.actions button.open{color:var(--lime)}
 article p{white-space:pre-line;color:#c4cece;line-height:1.6;margin-bottom:16px}
 article .actions{flex-wrap:wrap;gap:9px;margin:12px 0 20px}
 article img{display:block;width:auto;height:auto;max-width:100%;max-height:480px;border-radius:5px;margin:14px auto}
 article dt{font-size:12px;color:var(--mute)}
 article dd{margin:0;font-size:14px}
+.record-links{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.record-links a{display:grid;grid-template-columns:46px minmax(0,1fr) 14px;gap:12px;align-items:center;font-size:14px;line-height:1.4;padding:11px 3px;border-bottom:1px solid var(--line)}
+.record-links small{display:block;color:var(--mute);margin-top:4px}
+.record-links a:hover{background:#1e2d2e;text-decoration:none}
+.record-links a:hover .arrow{color:var(--lime)}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 25px}
 .hash{font:12px/1.6 var(--mono);color:var(--mute)}
 .open:hover,.back:hover{background:#2b393b}
@@ -190,10 +208,15 @@ article .project{display:flex;gap:14px;align-items:center;margin-top:15px}
   .tools{flex-wrap:wrap;gap:8px}
   .search{flex-basis:100%;height:48px;gap:7px;padding-inline:9px}
   .search input::placeholder{font-size:13px}
+  #field{font-size:13px}
+  #share{height:38px;padding:0 10px;font-size:13px;gap:5px}
+  .narrow label{grid-template-columns:44px minmax(0,1fr)}
+  .narrow input,.narrow select{height:41px;font-size:16px}
   .sort,#toggle{height:38px;padding:0 12px}
   .sort{margin-left:auto}
   aside{display:none;padding:4px 0 20px}
   aside.shown{display:block}
+  #show-results{display:block;position:sticky;bottom:8px;margin-top:16px;width:100%;padding:10px;border-radius:8px;background:var(--lime);color:var(--bg);font-size:14px;font-weight:600}
   .results>.row:first-child{border-bottom:1px solid var(--line);padding-bottom:12px}
   .columns.record{grid-template-columns:1fr 95px 12px;padding:14px 0;gap:5px}
   .record .main{grid-column:1/3;grid-row:1;gap:9px}
@@ -213,6 +236,13 @@ article .project{display:flex;gap:14px;align-items:center;margin-top:15px}
   .drive{font-size:12px}
   .actions{flex-wrap:wrap}
   .exports{gap:6px}
+  #share span,.search svg{display:none}
+  #share{width:40px;justify-content:center}
+  .sort,#toggle{padding-inline:8px}
+  .sort{gap:5px;flex:1;min-width:0;justify-content:space-between}
+  .sort select{width:100%;min-width:0}
+  .record-links a{gap:8px}
+  #active button{max-width:100%;overflow-wrap:anywhere}
   .exports button{font-size:12px}
   h2{font-size:17px}
   .project img{width:83px}

@@ -158,13 +158,25 @@ async function check() {
       await page.locator("#detail").waitFor({state:"hidden"});
       // Existing filtering, links, and the catalogue remain available.
       await page.locator("#search").fill("Apollo 12");
+      const selection = page.url();
+      assert.equal(new URL(selection).searchParams.get("q"), "Apollo 12");
       assert.ok(await page.locator(".record").count()>0);
       const entry=page.locator(".record").first();
       const target=await entry.getAttribute("href");
       await entry.click(); await page.waitForURL(target);
       assert.equal(await page.locator("#detail").isVisible(),true);
       await page.locator("#close").click();
-      await page.waitForURL(base+"?snapshot="+first.snapshot);
+      await page.waitForURL(selection);
+      assert.equal(await page.locator("#search").inputValue(), "Apollo 12");
+      if (width < 500) {
+        await page.locator("#toggle").click();
+        await page.selectOption("#location","Moon");
+        await page.locator("#show-results").click();
+        assert.equal(await page.locator("#filters").isVisible(), false);
+        const toolbar = await page.evaluate(() => ["toggle","sort","share"].map(id =>
+          document.getElementById(id).getBoundingClientRect().top));
+        assert.ok(Math.max(...toolbar)-Math.min(...toolbar)<15, "wrapped toolbar");
+      }
       await page.goto(base+"?snapshot=missing&record=unknown");
       assert.match(await page.locator("#route-status").textContent(),/Snapshot not found/);
       assert.equal(await page.locator("#detail").isVisible(),false);
@@ -176,12 +188,66 @@ async function check() {
     const june = await browser.newPage({reducedMotion:"reduce"});
     const juneURL = base + "?snapshot=2026-06-05";
     await june.goto(juneURL);
-    for (const query of ["NASA Apollo", "Apollo 17", "  apollo   NASA ", "Kazakhstan"]) {
+    for (const query of ["NASA Apollo", "Apollo 17", '"Apollo 17"', "  apollo   NASA ", "Kazakhstan", "260508-O-D0360-1071"]) {
       await june.locator("#search").fill(query);
       const expected = execFileSync("python3", ["scripts/export_csv.py", "data/2026-06-05.json", "--query", query],
         {cwd:root, encoding:"utf8"});
       assert.equal(await june.evaluate(() => serialize(results, "csv")), expected, query);
     }
+    const count = () => june.locator("#count").innerText();
+    await june.selectOption("#field", "virin");
+    assert.equal(await count(), "1 record");
+    await june.locator("#search").fill("1007720");
+    await june.selectOption("#field", "dvids");
+    assert.equal(await count(), "2 records");
+    await june.locator(".reset").click();
+    await june.selectOption("#location","Kazakhstan");
+    assert.equal(await count(), "2 records");
+    await june.selectOption("#location","");
+    await june.locator("#from").fill("1949-01-01");
+    await june.locator("#to").fill("1949-12-31");
+    assert.equal(await count(), "1 record");
+    assert.match(await june.locator(".record").innerText(), /Sandia/i);
+    await june.locator("#from").fill("1950-01-01");
+    assert.ok(await june.locator("#share").isDisabled());
+    assert.ok(await june.locator("#csv").isDisabled());
+    await june.locator(".reset").first().click();
+    await june.selectOption("#date-field","release");
+    await june.locator("#from").fill("2026-05-08");
+    await june.locator("#to").fill("2026-05-08");
+    assert.equal(await count(), "158 records");
+    await june.locator("#linked").check();
+    await june.selectOption("#sort","title");
+    await june.locator("#pages button").last().click();
+    const sharedURL = june.url();
+    const ids = () => june.locator(".record").evaluateAll(links => links.map(a => new URL(a.href).searchParams.get("record")));
+    const before = await ids();
+    assert.equal(new URL(sharedURL).searchParams.get("page"),"2");
+    // Simulate an unavailable clipboard without modifying the system clipboard.
+    await june.evaluate(() => Object.defineProperty(navigator,"clipboard",{value:undefined,configurable:true}));
+    await june.locator("#share").click();
+    assert.equal(await june.locator("#share-url").inputValue(),sharedURL);
+    await june.reload();
+    assert.deepEqual(await ids(),before);
+    assert.equal(await june.locator("#sort").inputValue(),"title");
+    assert.ok(await june.locator("#linked").isChecked());
+    await june.goto(juneURL + "&q=DOW-UAP-D032#catalogue");
+    const listURL = june.url();
+    await june.locator(".record").first().click();
+    const reportURL = june.url();
+    await june.getByRole("button",{name:"Related (3) ↓"}).click();
+    const related = june.locator(".record-links a");
+    assert.equal(await related.count(),3);
+    await related.first().click();
+    assert.match(await june.locator("#dialog-title").textContent(),/PR031/);
+    assert.equal(await related.count(),3);
+    await june.goBack();
+    assert.equal(june.url(),reportURL);
+    await june.goForward();
+    await june.keyboard.press("Escape");
+    await june.waitForURL(listURL);
+    assert.equal(await count(),"1 record");
+    console.log("PASS identifiers, dates, shared search, related records and history");
     // Serve only local previews, then simulate a failed request for one original.
     await june.route("https://www.war.gov/**", route => route.abort());
     const images = await june.evaluate(() => capture.rows.filter(r => r.document_kind === "image").map(r => r.id));

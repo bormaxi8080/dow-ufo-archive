@@ -2,13 +2,29 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-const { recordURL, clearRecordURL, resolveRoute } = require("../web/navigation.js");
+const { recordURL, clearRecordURL, resolveRoute, readSelection, selectionURL } = require("../web/navigation.js");
 const { wrapIndex, canAutoplay } = require("../web/carousel.js");
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(require("node:path").join(__dirname,"../web/data.js"), "utf8"), context);
 const { snapshots, featured } = context.window.ARCHIVE;
 const base = "https://bormaxi8080.github.io/dow-ufo-archive/";
 
+test("a shared result URL round-trips repeated filters, punctuation and sort order", () => {
+  const state = {q:'"A+B" & C #2', field:"summary", location:"East China Sea", date:"release",
+    from:"2026-05-08", to:"2026-05-22", drive:true, related:true, sort:"title", page:3,
+    filters:{agency:["FBI","NASA"], document_kind:["image","pdf"], release_date:["5/8/26"], decade:["2020s"]}};
+  const href = selectionURL(base+"?utm_source=docs&record=old&agency=old#related", "2026-06-05", state);
+  assert.deepEqual(readSelection(href),state);
+  const url = new URL(href);
+  assert.equal(url.searchParams.get("utm_source"),"docs");
+  assert.equal(url.searchParams.has("record"),false);
+  assert.equal(url.hash,"#catalogue");
+  assert.deepEqual(readSelection(recordURL(href,"2026-06-05","other")),state);
+  assert.deepEqual(readSelection(selectionURL(href,"2026-06-05",{})),readSelection(base));
+});
+test("bad page numbers use the first page", () => {
+  for (const page of ["-1","NaN","0","2.5","1e100"]) assert.equal(readSelection(base+"?page="+page).page,1);
+});
 test("every record has an exact round-trip permalink", () => {
   let count=0;
   for (const snapshot of snapshots) for (const row of snapshot.rows) {

@@ -4,6 +4,14 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.2.0 — 2026-12-17
+
+- Added two-way links between related records, with the source of each connection. The June 5 capture contains 83 links across 59 records, including reports, photographs and videos.
+- Added quoted phrases and field-specific search for titles, summaries, record IDs, VIRINs and DVIDS IDs in the catalogue and Python exporter.
+- Added location, related-record and inclusive incident or release date filters. Approximate incident periods match when they overlap the selected dates.
+- Added shareable links that preserve the snapshot, query, filters, sort order and page. Closing a related record returns to the original selection.
+- Updated the README preview and examples. Original snapshot files, mirror inventory and CSV columns are unchanged.
+
 ## 1.1.1 — 2026-12-17
 
 - Aligned multi-word searches in the catalogue and Python CSV exporter. Both match all terms across fields in any order, ignoring case.
