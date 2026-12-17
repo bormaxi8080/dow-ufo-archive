@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" role="img" aria-labelledby="heading description">
+  <title id="heading">UAP Trace · research directory</title>
+  <desc id="description">An editorial illustration of linked profiles, citations and a timeline. The nodes are illustrative.</desc>
+  <rect width="720" height="540" fill="#102629"/>
+  <g fill="none" stroke="#396064" stroke-width="2">
+    <circle cx="359" cy="250" r="151" stroke-dasharray="4 10"/>
+    <circle cx="359" cy="250" r="105"/>
+    <path d="M112 280L228 158 359 250 482 144 618 236 492 349 359 250 228 367 112 280M228 158L228 367M482 144L492 349"/>
+    <path stroke="#7cd6c2" stroke-width="4" d="M112 280L228 158 359 250 492 349 618 236"/>
+  </g>
+  <g fill="#8fddcb" stroke="#102629" stroke-width="5">
+    <circle cx="112" cy="280" r="13"/><circle cx="228" cy="158" r="18"/>
+    <circle cx="228" cy="367" r="10"/><circle cx="482" cy="144" r="12"/>
+    <circle cx="618" cy="236" r="13"/><circle cx="492" cy="349" r="17"/>
+  </g>
+  <circle cx="359" cy="250" r="59" fill="#102629" stroke="#f2bb73" stroke-width="3"/>
+  <g fill="#f2bb73"><circle cx="359" cy="233" r="16"/><path d="M328 277a31 27 0 0 1 62 0Z"/></g>
+  <g font-family="system-ui,sans-serif">
+    <text x="36" y="67" font-weight="700" font-size="44" fill="#f2f5ef">UAP Trace</text>
+    <text x="677" y="60" text-anchor="end" font-size="19" letter-spacing="3" fill="#8fddcb">DIRECTORY</text>
+    <path d="M55 445H665" stroke="#648689" stroke-width="2"/>
+    <g fill="#f2bb73"><circle cx="55" cy="445" r="7"/><circle cx="360" cy="445" r="7"/><circle cx="665" cy="445" r="7"/></g>
+    <g font-size="25" fill="#f2f5ef"><text x="40" y="497">Profiles</text><text x="360" y="497" text-anchor="middle">Citations</text><text x="680" y="497" text-anchor="end">Timeline</text></g>
+  </g>
+</svg>

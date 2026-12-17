@@ -28,7 +28,7 @@ Creation checks the stored bytes and prints the commit and manifest SHA-256. **K
 
 ## Check and restore offline
 
-Use a trusted matching checkout. If only the backup remains and you trust the device, run the commands from `"$VAULT/v1.9.0/project"`. Verification and recovery use the Python standard library and require no network or Git. Set VAULT as above and replace the digest below with your independent copy.
+Use a trusted matching checkout. If only the backup remains and you trust the device, run the commands from `"$VAULT/v1.9.1/project"`. Verification and recovery use the Python standard library and require no network or Git. Set VAULT as above and replace the digest below with your independent copy.
 
 ```sh
 DIGEST='paste-the-64-hexadecimal-characters-here'

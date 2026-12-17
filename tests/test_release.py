@@ -42,7 +42,7 @@ class ReleaseTests(unittest.TestCase):
         for preview, url in (
             ("featured/fbi-photo-a006.webp", "https://war-gov-ufo-release-1.vercel.app/"),
             ("related/salem-1952.jpg", "http://ufoevidence.org/"),
-            ("related/uap-trace-overview.webp", "https://uaptrace.org/"),
+            ("related/trace-directory.svg", "https://uaptrace.org/"),
         ):
             for text in (readme, page):
                 self.assertIn(f'href="{url}"', text)
@@ -50,12 +50,14 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(f"]({url})", readme)
             self.assertIn(f"]({preview})", credits)
             data = (ROOT / "img" / preview).read_bytes()
-            if preview.endswith(".webp"):
+            if preview.endswith(".svg"):
+                self.assertTrue(data.startswith(b"<svg "))
+            elif preview.endswith(".webp"):
                 self.assertEqual(data[8:12], b"WEBP")
             else:
                 self.assertTrue(data.startswith(b"\xff\xd8\xff"))
 
-        for preview in ("eso1737b.jpg", "related/ufo-sightings-map.webp"):
+        for preview in ("eso1737b.jpg", "related/archive-regions.svg"):
             self.assertIn(f"](img/{preview})", readme)
             self.assertIn(f"]({preview})", credits)
 

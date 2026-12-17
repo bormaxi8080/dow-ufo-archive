@@ -157,7 +157,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.9.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.9.0/data/2026-12-17.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.9.1. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.9.1/data/2026-12-17.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 
@@ -174,18 +174,18 @@ You can search and download the archive for free. If it helps your research, a c
 | Preview | Archive or registry |
 |---|---|
 | <a href="https://war-gov-ufo-release-1.vercel.app/"><img src="img/featured/fbi-photo-a006.webp" width="190" alt="A dark spot near the crosshairs in a redacted monochrome image"></a><br><sub>FBI Photo A6 · Release 01</sub> | **[PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/)**<br>Search three 2026 releases from war.gov by agency, location or keyword. Includes the May 8, May 22 and June 12 releases. |
-| <a href="http://ufoevidence.org/"><img src="img/related/salem-1952.jpg" width="190" alt="Four lights above buildings and parked cars in Salem"></a><br><sub>Salem, MA · July 16, 1952</sub> | **[UFO Evidence](http://ufoevidence.org/)** · HTTP<br>Browse historical UFO photographs, case summaries and eyewitness reports, with articles organized by topic. |
-| <a href="https://uaptrace.org/"><img src="img/related/uap-trace-overview.webp" width="190" alt="UAP Trace overview with registry counts and source totals"></a><br><sub>Screenshot · Dec 17, 2026</sub> | **[UAP Trace](https://uaptrace.org/)**<br>Explore profiles of researchers in UAP, antigravity and related fields, with citations and a timeline of documented deaths and disappearances. |
+| <a href="http://ufoevidence.org/"><img src="img/related/salem-1952.jpg" width="190" alt="Four lights above buildings and parked cars in Salem"></a><br><sub>Salem · S. R. Alpert, USCG</sub> | **[UFO Evidence](http://ufoevidence.org/)** · HTTP<br>Browse historical UFO photographs, case summaries and eyewitness reports, with articles organized by topic. |
+| <a href="https://uaptrace.org/"><img src="img/related/trace-directory.svg" width="190" alt="Illustration of linked researcher profiles, citations and a timeline"></a><br><sub>Directory illustration</sub> | **[UAP Trace](https://uaptrace.org/)**<br>Explore profiles of researchers in UAP, antigravity and related fields, with citations and a timeline of documented deaths and disappearances. |
 
 [Image sources and credits](img/CREDITS.md#related-project-previews)
 
 ### Other visualizations
 
-| [![ʻOumuamua among star trails](img/eso1737b.jpg)](https://github.com/bormaxi8080/ouamuamua) | [![UFO Sightings demo showing reports on a world map from 1906 to 2014](img/related/ufo-sightings-map.webp)](https://github.com/wlouie1/UFO-Sightings) |
+| [![ʻOumuamua among star trails](img/eso1737b.jpg)](https://github.com/bormaxi8080/ouamuamua) | [![Original map showing approximate regions in this archive, independent of UFO Sightings](img/related/archive-regions.svg)](https://github.com/wlouie1/UFO-Sightings) |
 |---|---|
-| **[1I/ʻOumuamua Investigations](https://github.com/bormaxi8080/ouamuamua)** · Follow the astrometry and competing explanations for an interstellar object. [Interactive guide](https://bormaxi8080.github.io/ouamuamua/) | **[UFO Sightings](https://github.com/wlouie1/UFO-Sightings)** · Explore over 80,000 civilian reports from 1906–2014. [Interactive map](https://wlouie1.github.io/UFO-Sightings/) · [Author’s demo](https://github.com/wlouie1/UFO-Sightings/blob/master/resources/images/a4ufo_small.gif) |
+| **[1I/ʻOumuamua Investigations](https://github.com/bormaxi8080/ouamuamua)** · Follow the astrometry and competing explanations for an interstellar object. [Interactive guide](https://bormaxi8080.github.io/ouamuamua/) | **[UFO Sightings](https://github.com/wlouie1/UFO-Sightings)** · Our preview maps regional labels from this archive. The linked project covers over 80,000 civilian reports from 1906–2014. [Interactive map](https://wlouie1.github.io/UFO-Sightings/) · [Author’s demo](https://github.com/wlouie1/UFO-Sightings/blob/master/resources/images/a4ufo_small.gif) |
 
-ʻOumuamua © [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Frame from wlouie1’s demo. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), tiles © [CARTO](https://carto.com/attributions).
+ʻOumuamua © [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Regional preview © OSINTech, using [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) land outlines.
 
 The government snapshot uses only the Department of War catalogue. [Browse related archives, studies and reporting systems](docs/sources.md).
 

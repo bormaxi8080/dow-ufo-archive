@@ -12,4 +12,4 @@ Source descriptions, documents, recordings and photographs retain their original
 
 ## Related projects
 
-The ESO observation is credited under CC BY 4.0. See [image credits](img/CREDITS.md#related-project-previews) for the sources of the photographs, registry screenshot and map frame. Links do not imply endorsement.
+The ESO observation is credited under CC BY 4.0. See [image credits](img/CREDITS.md#related-project-previews) for the sources of the photographs, original registry illustration and regional map. Links do not imply endorsement.

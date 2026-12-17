@@ -4,6 +4,11 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.9.1 — 2026-12-17
+
+- Replace the third-party screenshot and map frame with original illustrations. Plot regional labels from the December snapshot using Natural Earth outlines.
+- Use the Library of Congress rendition of Coast Guard photograph 5554 and cite its publication advisory.
+
 ## 1.9.0 — 2026-12-17
 
 - Added an offline backup and recovery command for the committed project, dated inventories, original catalogue CSV, OCR bundle and attachments from both snapshots.

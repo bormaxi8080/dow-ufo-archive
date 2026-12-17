@@ -508,15 +508,15 @@ function guide() {
   content.append(node("h3","Related projects"), $("related").querySelector(".related-cards").cloneNode(true));
   for (const [name,url,image] of [
     ["1I/ʻOumuamua Investigations","bormaxi8080/ouamuamua","eso1737b.jpg"],
-    ["UFO Sightings · interactive map","wlouie1/UFO-Sightings","related/ufo-sightings-map.webp"]]) {
+    ["UFO Sightings · interactive map","wlouie1/UFO-Sightings","related/archive-regions.svg"]]) {
     const item = link(name,"https://github.com/" + url,"project");
     const img = node("img");
-    img.alt = "";
+    img.alt = image.endsWith(".svg") ? "December archive regions, approximate locations" : "ʻOumuamua among star trails";
     img.src = "img/" + image;
     item.prepend(img);
     content.append(item);
   }
-  content.append(node("p","ʻOumuamua © ESO/K. Meech et al. · CC BY 4.0. UFO Sightings frame from wlouie1’s demo. Map © OpenStreetMap contributors and CARTO."),
+  content.append(node("p","ʻOumuamua © ESO/K. Meech et al. · CC BY 4.0. Our illustration maps regional labels from the December archive on Natural Earth outlines. The linked UFO Sightings project uses a separate dataset."),
     link("Image sources and terms","https://github.com/bormaxi8080/dow-ufo-archive/blob/main/img/CREDITS.md"));
 }
 function about() {

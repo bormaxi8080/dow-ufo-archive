@@ -77,7 +77,7 @@ async function check() {
       }
       await page.locator("#sources").click();
       await checkProjects("#content");
-      for (const preview of ["eso1737b.jpg", "related/ufo-sightings-map.webp"]) {
+      for (const preview of ["eso1737b.jpg", "related/archive-regions.svg"]) {
         const image = page.locator('#content .project img[src="img/' + preview + '"]');
         assert.ok(await image.isVisible(), preview);
         await image.evaluate(img => img.decode());
