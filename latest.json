@@ -1,30 +1,30 @@
 {
-  "snapshot": "2026-06-05",
-  "checked": "2026-12-17T07:27:34Z",
-  "run": "50000818212",
+  "snapshot": "2026-12-17",
+  "checked": "2026-12-17T09:18:34Z",
+  "run": "50018825280",
   "source": {
     "http": 403,
     "state": "unavailable",
     "secondary": {
+      "http": 200,
       "state": "checked",
-      "date": "2026-09-18",
-      "revision": "73cf769e5fc55ccc0e07d64b50411428a3dc7113",
-      "records": 447,
-      "sha256": "be3a4b744f4a57b0c3a921cbc21bff416e6b1be1339c10a5f4d95e92eb6c990f",
-      "added": 228,
-      "modified": 3,
-      "removed": 3
+      "records": 602,
+      "added": 0,
+      "modified": 0,
+      "removed": 0,
+      "provider": "PURSUE UFO Tracker",
+      "sha256": "d003b03368b9c44d25fbe7c7c3014611b8156d06314656a77dd72e41dced3a52"
     }
   },
   "links": {
     "original": {
-      "restricted": 136,
-      "reachable": 85
+      "restricted": 446,
+      "reachable": 155
     },
     "drive": {
-      "reachable": 221
+      "reachable": 601
     }
   },
-  "indexed": 221,
-  "files": 221
+  "indexed": 601,
+  "files": 601
 }
