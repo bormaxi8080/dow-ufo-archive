@@ -1,11 +1,12 @@
 /* Stable URLs for records; usable in browsers and dependency-free Node tests. */
 (function (root) {
   "use strict";
+  const exploreViews = new Set(["#map","#timeline","#statistics"]);
   function recordURL(base, snapshot, id) {
     const url = new URL(base);
     url.searchParams.set("snapshot", snapshot);
     url.searchParams.set("record", id);
-    if (url.hash !== "#gallery") url.hash = "";
+    if (url.hash !== "#gallery" && !exploreViews.has(url.hash)) url.hash = "";
     return url.href;
   }
   function clearRecordURL(base) {
@@ -32,6 +33,7 @@
     const params = url.searchParams;
     const state = {filters:{}, drive:params.get("drive")==="1", related:params.get("related")==="1"};
     if (url.hash === "#gallery") state.gallery = true;
+    if (exploreViews.has(url.hash)) state.view = url.hash.slice(1);
     for (const [key, fallback] of Object.entries(defaults)) state[key] = params.get(key) || fallback;
     for (const [key, param] of Object.entries(facets)) state.filters[key] = params.getAll(param);
     const page = Number(params.get("page"));
@@ -56,7 +58,7 @@
     }
     if (state.page > 1) params.set("page", String(state.page));
     else params.delete("page");
-    url.hash = state.gallery ? "gallery" : "catalogue";
+    url.hash = exploreViews.has("#" + state.view) ? state.view : state.gallery ? "gallery" : "catalogue";
     return url.href;
   }
   const api = { recordURL, clearRecordURL, resolveRoute, readSelection, selectionURL };

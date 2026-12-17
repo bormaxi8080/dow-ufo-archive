@@ -55,6 +55,60 @@ test("all June media previews resolve to local assets with the right file type",
   assert.equal(previews.size, 77 + 122 + 14);
 });
 
+const explore = require("../web/explore.js");
+const sample = snapshots.find(s => s.info.date === "2026-06-05");
+
+test("analysis views survive shared results and record links", () => {
+  for (const view of ["map","timeline","statistics"]) {
+    const state = readSelection(base + "?location=Syria&sort=newest&page=2#" + view);
+    assert.equal(state.view,view);
+    const url = selectionURL(base,sample.info.date,state);
+    const record = recordURL(url,sample.info.date,"one");
+    assert.deepEqual(readSelection(record),state);
+    assert.equal(clearRecordURL(record),url);
+    assert.equal(new URL(record).hash,"#"+view);
+  }
+  assert.equal(readSelection(base+"#unknown").view,undefined);
+});
+test("map clusters cover each named region once and leave unmapped records visible", () => {
+  const locations = explore.counts(sample.rows,r =>
+    !r.incident_location || r.incident_location === "N/A" ? "Unknown" : r.incident_location);
+  const groups = {};
+  for (const [place,n] of locations) {
+    const key = explore.locationGroup(place);
+    groups[key] = (groups[key] || 0) + n;
+  }
+  assert.deepEqual(groups,{"On map":112,Space:15,Unknown:52,"Other areas":43});
+  for (const width of [240,340,800,1200]) {
+    const pins = explore.clusters(locations,width,width/2,{zoom:1,lon:0,lat:0});
+    assert.equal(pins.reduce((n,p)=>n+p.total,0),112);
+    assert.equal(new Set(pins.flatMap(p=>p.places.map(([name])=>name))).size,36);
+    for (const pin of pins) {
+      assert.ok(pin.x>=20 && pin.x<=width-20 && pin.y>=20 && pin.y<=width/2-20);
+      assert.ok(pins.every(p=>pin===p || Math.hypot(pin.x-p.x,pin.y-p.y)>=42));
+    }
+  }
+});
+test("incident sorting respects source periods and keeps all undated rows last", () => {
+  for (const descending of [false,true]) {
+    const rows = [...sample.rows].sort(explore.incidentOrder(sample.incidents,descending));
+    const starts = rows.map(r=>sample.incidents[r.id]?.[0]);
+    assert.equal(starts[0].slice(0,4),descending ? "2026" : "1945");
+    assert.ok(starts.slice(157).every(d=>!d));
+    assert.ok(starts.slice(0,157).every(Boolean));
+    assert.deepEqual(starts.slice(0,157),starts.slice(0,157).sort((a,b)=>descending?b.localeCompare(a):a.localeCompare(b)));
+  }
+});
+test("selection totals deduplicate file bytes without losing either source record", () => {
+  const summarize = rows => explore.summary(rows,sample,r=>r.download_path.split("/").pop());
+  assert.deepEqual(summarize(sample.rows),{files:221,bytes:8326445344,missing:0,dated:157,linked:59});
+  const pair = sample.rows.filter(r=>r.dvids_video_id==="1007720");
+  assert.equal(pair.length,2);
+  assert.equal(summarize(pair).files,1);
+  assert.equal(summarize(pair).bytes,32245123);
+  assert.deepEqual(summarize([]),{files:0,bytes:0,missing:0,dated:0,linked:0});
+  assert.equal(summarize([{id:"other",download_path:"other.pdf",download_bytes:null}]).missing,1);
+});
 test("bad page numbers use the first page", () => {
   for (const page of ["-1","NaN","0","2.5","1e100"]) assert.equal(readSelection(base+"?page="+page).page,1);
 });

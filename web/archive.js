@@ -9,7 +9,7 @@ const kinds = {
 const pageSize = 12;
 const media = window.ArchiveMedia({node, button, link, featured, dialog:$("detail"),
   posters:window.ARCHIVE.posters, pages:window.ARCHIVE.pages});
-let galleryMode = false, currentRecord = null;
+let galleryMode = false, view = "", currentRecord = null;
 const names = { agency: "Agency", title: "Title" };
 const filters = { agency: new Set(), release_date: new Set(), decade: new Set(), document_kind: new Set() };
 const dateLabel = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-US",
@@ -23,6 +23,28 @@ const known = v => v && v !== "N/A" ? v : "Unknown";
 let capture, page = 1, results, searchIndex, dialogRecord = false, currentSelection;
 const controls = {q:"search", field:"field", location:"location", date:"date-field", from:"from", to:"to", sort:"sort"};
 const normal = value => String(value ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+
+const explore = window.ArchiveExplore.create({
+  node, button, known, basename, kinds, decade, released, dateLabel,
+  selectPlace(place) {
+    $("location").value = place;
+    render();
+    $("active").lastChild?.focus({preventScroll:true});
+  },
+  selectFacet(key,value) {
+    const clear = filters[key].size === 1 && filters[key].has(value);
+    filters[key].clear();
+    if (!clear) filters[key].add(value);
+    render();
+    $("analysis").focus({preventScroll:true});
+  },
+  jump(index) {
+    render(Math.floor(index / pageSize) + 1);
+    const item = $("rows").children[index % pageSize];
+    item.focus({preventScroll:true});
+    item.scrollIntoView({block:"center"});
+  }
+});
 
 function checkedAt(info) {
   const time = info.mirror_timestamp?.slice(11,16);
@@ -161,11 +183,19 @@ function selectSnapshot() {
 function restoreSelection(state) {
   galleryMode = Boolean(state.gallery);
   document.body.classList.toggle("gallery-view", galleryMode);
-  $("featured").hidden = galleryMode;
-  $("catalogue").setAttribute("aria-label", galleryMode ? "Media gallery" : "Catalogue");
-  $("gallery-link").removeAttribute("aria-current");
-  $("list-link").removeAttribute("aria-current");
-  $(galleryMode ? "gallery-link" : "list-link").setAttribute("aria-current","page");
+  view = state.view || "";
+  document.body.classList.toggle("exploring",Boolean(view));
+  document.body.classList.toggle("chronology",view === "timeline");
+  $("featured").hidden = galleryMode || Boolean(view);
+  $("catalogue").setAttribute("aria-label", view ? "Explore" : galleryMode ? "Media gallery" : "Catalogue");
+  for (const id of ["gallery-link","list-link","explore-link"]) $(id).removeAttribute("aria-current");
+  $(view ? "explore-link" : galleryMode ? "gallery-link" : "list-link").setAttribute("aria-current","page");
+  for (const tab of document.querySelectorAll(".views a")) {
+    if (tab.hash === "#" + view) tab.setAttribute("aria-current","page");
+    else tab.removeAttribute("aria-current");
+  }
+  $("sort").options[0].text = view === "timeline" ? "Incident date ↑" : "Source order";
+  $("sort").querySelector('[value="oldest"]').hidden = view === "timeline" && state.sort !== "oldest";
   const warnings = [];
   for (const [param, id] of Object.entries(controls)) {
     const control = $(id);
@@ -190,7 +220,7 @@ function restoreSelection(state) {
   return warnings.length ? "Ignored unavailable filters: " + [...new Set(warnings)].join(", ") + "." : "";
 }
 function resultURL(base = location.href) {
-  const state = {page, filters, gallery:galleryMode, drive:$("mirrored").checked, related:$("linked").checked};
+  const state = {page, filters, view, gallery:galleryMode, drive:$("mirrored").checked, related:$("linked").checked};
   for (const [param, id] of Object.entries(controls)) state[param] = $(id).value;
   return selectionURL(base, capture.info.date, state);
 }
@@ -222,6 +252,9 @@ function filterRows() {
       (!$("mirrored").checked || Object.hasOwn(capture.files,basename(r)));
   });
   const sort = $("sort").value;
+  if (sort === "oldest" || sort === "newest" || (view === "timeline" && sort === "source")) {
+    rows.sort(window.ArchiveExplore.incidentOrder(capture.incidents,sort === "newest"));
+  }
   if (names[sort]) rows.sort((a,b) => a[sort].localeCompare(b[sort], "en"));
   if (sort === "latest" || sort === "earliest") rows.sort((a,b) =>
     released(a.release_date).localeCompare(released(b.release_date)) * (sort === "latest" ? -1 : 1));
@@ -279,6 +312,7 @@ function render(next = 1, save = true) {
     $("linked").checked = false;
     render();
   }));
+  explore(view,results,capture);
   $("rows").replaceChildren();
   $("pages").replaceChildren();
   $("pages").hidden = !total;
@@ -302,6 +336,16 @@ function render(next = 1, save = true) {
       $("rows").append(el);
       continue;
     }
+    if (view === "timeline") {
+      const span = capture.incidents[r.id];
+      const label = !span ? "Undated" : span[0] === span[1] ? dateLabel(span[0]) : r.incident_date;
+      const date = node("span",label,"incident-label");
+      const title = node("span",r.title,"name");
+      title.append(node("span",r.agency + " · " + known(r.incident_location),"record-meta"));
+      el.append(date,pill,title,node("span","›","arrow"));
+      $("rows").append(el);
+      continue;
+    }
     const main = node("span",undefined,"main");
     const title = node("span",r.title,"name");
     const meta = [r.incident_location,r.incident_date].filter(v => known(v) !== "Unknown");
@@ -316,7 +360,7 @@ function render(next = 1, save = true) {
   }
   function move(delta) {
     render(page + delta);
-    $("catalogue").scrollIntoView();
+    $(view ? "rows" : "catalogue").scrollIntoView();
     $("rows").firstChild.focus({preventScroll:true});
   }
   const prev = button("← Previous", () => move(-1));
@@ -440,6 +484,8 @@ function about() {
     node("h3","Search and export"),
     node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select VIRIN or DVIDS ID to search only that identifier.'),
     node("p","Select formats above the search box. Choices within a filter use OR. Different filters use AND. Date ranges include both endpoints. Unknown incident dates are excluded from incident ranges. Copy link saves the snapshot, search, filters, order and page."),
+    node("h3","Explore"),
+    node("p","Map markers use approximate regions. Choose a location to see the matching records. Timeline counts a range by its first year. Statistics count records by agency, release and format, and each distinct file once for storage."),
     node("h3","Media gallery"),
     node("p","Gallery uses the same filters and order as Catalogue. Use the arrows to browse matches across pages. Photos and video stills are stored locally. Playback and Drive previews require a connection."),
     node("h3","Related records"),
@@ -602,7 +648,7 @@ document.addEventListener("keydown",e => {
 snapshots.forEach((s,i) => $("snapshot").add(new Option(dateLabel(s.info.date), String(i))));
 $("snapshot").disabled = snapshots.length === 1;
 $("snapshot").onchange = () => {
-  const url = selectionURL(location.href, snapshots[Number($("snapshot").value)].info.date, {gallery:galleryMode});
+  const url = selectionURL(location.href, snapshots[Number($("snapshot").value)].info.date, {gallery:galleryMode,view});
   history.replaceState(null, "", url);
   syncRoute();
 };

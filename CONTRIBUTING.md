@@ -44,6 +44,7 @@ python3 -m unittest discover -s tests
 node --test tests/test_navigation.cjs
 node --check web/archive.js
 node --check web/media.js
+node --check web/explore.js
 node --check tests/check_browser.cjs
 ```
 

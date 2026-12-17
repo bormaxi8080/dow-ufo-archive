@@ -4,6 +4,14 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.4.0 — 2026-12-17
+
+- Added Explore with a regional map, an incident timeline and statistics for the current search. Shared links preserve the view, filters, sort order and page.
+- Added an offline map with zoom, keyboard navigation and grouped markers. The June 5 snapshot has 112 records across 36 mapped location labels. The location list also covers space, broad areas and missing locations.
+- Added incident date sorting, a jump to year control and decade filters. The timeline spans 1945–2026 and keeps 65 undated records accessible.
+- Added interactive breakdowns by agency, format and release date, plus counts of dated and linked records, distinct files and their combined size.
+- Added browser and data checks for the new views. The snapshot, mirror inventory, CSV and JSON formats are unchanged.
+
 ## 1.3.0 — 2026-12-17
 
 - Added a media gallery for all 222 records. Switching between the catalogue and gallery keeps the search, filters, sort order and page. Shared links restore the selected view.

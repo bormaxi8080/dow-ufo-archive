@@ -360,6 +360,63 @@ async function check() {
     await media.close();
     console.log("PASS gallery, playback, PDF preview, fullscreen, cleanup, page boundaries and history");
 
+    const explorer = await browser.newPage({reducedMotion:"reduce"});
+    const issues = [];
+    explorer.on("pageerror", error => issues.push(error.message));
+    await explorer.goto(juneURL);
+    await explorer.locator("#explore-link").click();
+    await explorer.waitForSelector(".world");
+    const mapped = () => explorer.locator(".map-pin").evaluateAll(pins =>
+      pins.reduce((n,pin)=>n+Number(pin.textContent),0));
+    assert.equal(await mapped(),112);
+    await explorer.getByRole("button",{name:"Zoom in"}).click();
+    assert.ok(await explorer.locator(".world .land").evaluate(el=>el.style.width==="200%"));
+    await explorer.getByRole("button",{name:"World",exact:true}).click();
+    await explorer.locator(".map-pin.cluster").first().click();
+    await explorer.locator(".map-places button").first().click();
+    const area = new URL(explorer.url()).searchParams.get("location");
+    assert.ok(area);
+    assert.ok(await explorer.evaluate(place=>results.length && results.every(r=>r.incident_location===place),area));
+    await explorer.goto(juneURL+"#map");
+    await explorer.locator("#analysis select").selectOption("Moon");
+    assert.equal(await explorer.locator("#count").innerText(),"8 records");
+    assert.equal(await mapped(),0);
+    const lunar = explorer.url();
+    await explorer.locator(".record").first().click();
+    assert.equal(new URL(explorer.url()).hash,"#map");
+    await explorer.goBack();
+    assert.equal(explorer.url(),lunar);
+    await explorer.locator(".views a[href='#statistics']").click();
+    await explorer.waitForSelector(".metrics");
+    assert.equal(await explorer.locator("#count").innerText(),"8 records");
+    await explorer.goto(juneURL+"#statistics");
+    assert.deepEqual(await explorer.locator(".metrics dd").allTextContents(),["221","8.326 GB","157","59"]);
+    await explorer.locator(".stat-bar").filter({hasText:"NASA"}).click();
+    assert.equal(await explorer.locator("#count").innerText(),"22 records");
+    await explorer.reload();
+    assert.equal(await explorer.locator("#count").innerText(),"22 records");
+    await explorer.goto(juneURL+"#timeline");
+    assert.match(await explorer.locator(".incident-label").first().textContent(),/1945/);
+    await explorer.locator("#analysis select").selectOption("2025");
+    assert.ok(Number(new URL(explorer.url()).searchParams.get("page"))>1);
+    await explorer.locator("[data-decade=Undated]").click();
+    assert.equal(await explorer.locator("#count").innerText(),"65 records");
+    await explorer.locator("#search").fill("no-matches-zzzz");
+    assert.equal(await explorer.locator("#analysis").isVisible(),false);
+    for (const width of [320,390,800,1280]) {
+      await explorer.setViewportSize({width,height:950});
+      for (const section of ["map","timeline","statistics"]) {
+        await explorer.goto(juneURL+"#"+section);
+        assert.ok(await explorer.locator("#analysis").isVisible());
+        assert.ok(await explorer.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+          [...document.querySelectorAll(".decade-chart,.views,#analysis")].every(el=>el.scrollWidth<=el.clientWidth+1)),
+          section+" overflow at "+width);
+      }
+    }
+    assert.deepEqual(issues,[]);
+    await explorer.close();
+    console.log("PASS map clusters and zoom, statistics, timeline, shared filters and narrow screens");
+
     // Run the 8-second timers using Playwright's controlled clock.
     const auto = await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"no-preference"});
     await auto.clock.install();
@@ -386,6 +443,13 @@ async function check() {
     await offline.locator("#featured-image-link").click();
     await offline.locator("#detail").waitFor({state:"visible"});
     assert.match(await offline.locator("#dialog-title").textContent(),/Apollo 12/);
+    await offline.goto(pathToFileURL(path.join(root,"index.html")).href+"#map");
+    await offline.waitForSelector(".map-pin");
+    await offline.evaluate(async () => {
+      const land = new Image();
+      land.src = "img/land.svg";
+      await land.decode();
+    });
     await offline.close();
     console.log("PASS offline file:// record navigation");
   } finally { await browser.close(); }

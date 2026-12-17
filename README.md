@@ -1,6 +1,6 @@
 # UFO / UAP Archive
 
-**[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [Media gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [JSON](data/2026-06-05.json) · [CSV](data/2026-06-05.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
+**[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [Media gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Explore](https://bormaxi8080.github.io/dow-ufo-archive/#map) · [JSON](data/2026-06-05.json) · [CSV](data/2026-06-05.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
 
 Explore 222 records from seven US agencies in the [Department of War UFO archive](https://www.war.gov/UFO/). This independent snapshot preserves catalogue text, release dates and links to the original records as they appeared on **5 June 2026**. Later releases may differ.
 
@@ -25,6 +25,20 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 - Open [mission report D032](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&record=DOW-UAP-D032-Mission-Report-Syria-October-2024) and follow **Related** to its three videos. Each link states how the records are connected. Close the dialog to resume your search.
 - **Copy link** saves the selected snapshot, query, filters, sort order and page in a URL. Opening a copied link from the offline edition points to the public catalogue. Search text is visible in shared URLs.
 - Export all filtered rows across pages as CSV or flat JSON. The full snapshot includes original columns and collection metadata.
+
+## Explore the archive
+
+[Map](https://bormaxi8080.github.io/dow-ufo-archive/#map) · [Timeline](https://bormaxi8080.github.io/dow-ufo-archive/#timeline) · [Statistics](https://bormaxi8080.github.io/dow-ufo-archive/#statistics)
+
+[![Regional map of the June 5 snapshot showing records from both May releases](img/explore.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&date=release&from=2026-05-08&to=2026-05-22#map)
+
+The three views work offline. Search or filter the catalogue to update the charts and the list below them. **Copy link** saves the view and selection. The map opens at world scale.
+
+- **Map** groups 112 records under 36 geographic labels. Green circles open a list of nearby labels. Blue circles select one location. Click the map to zoom, or focus it and use +, − and the arrow keys. **World** resets the zoom. Try [Kazakhstan](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Kazakhstan#map).
+- **Timeline** orders dated records by the start of the reported period by default. Choose a decade or jump to a year. The 157 dated records span 1945–2026. [65 undated records](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&decade=Undated#timeline) remain accessible. A range counts once in its starting decade, while the date filter checks for overlap.
+- **Statistics** shows how the matching records break down by agency, format and release date. Select a bar to filter the results. The totals distinguish records from unique files and count each file’s size once. For example, [DVIDS 1007720](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=1007720&field=dvids#statistics) has two records for one video.
+
+The [map positions](img/CREDITS.md#regional-map) are approximate anchors for location names. The original catalogue supplies no incident coordinates for this view. The location menu also lists 15 space records, 43 records with broad or ambiguous labels and 52 with no known location. Counts describe the catalogue. Several records can refer to the same event.
 
 ## Media gallery
 
@@ -96,7 +110,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.3.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.3.0/data/2026-06-05.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.4.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.4.0/data/2026-06-05.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 

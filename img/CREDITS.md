@@ -8,6 +8,12 @@
 
 - [nasa-uap-vm5-apollo-12-1969.jpg](nasa-uap-vm5-apollo-12-1969.jpg) · NASA, Apollo 12, 1969; [Department of War UAP archive, NASA-UAP-VM005](https://www.war.gov/UFO/#NASA-UAP-VM005-Apollo-12-1969), VIRIN 260508-O-D0360-1071, released May 8, 2026. The repository preserves the released annotated JPEG without changing its bytes. Its SHA-256 matches the Drive copy indexed in the June 5 snapshot mirror. The publisher’s five callouts are contextual annotations, not analytical findings or determinations about the objects. [Original download](https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm5-apollo-12-1969.jpg).
 
+## Regional map
+
+- [Explore screenshot](explore.png) · WebKit capture of the June 5 snapshot with both release dates selected.
+- [Land outlines](land.svg) · Made with [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). The local SVG uses the land polygons from [ne_110m_land.geojson at v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Source SHA-256 `9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9`. Each ring uses the equirectangular projection `x = 10 × (longitude + 180)` and `y = 10 × (90 − latitude)`, rounded to one decimal place.
+- [Regional anchors](../web/explore.js) · Approximate display positions chosen by the project for named land and water areas in the catalogue. Georgia refers to the State Department cable from Tbilisi. The map leaves command areas, the USSR, Pacific Time Zone, off-Earth and unknown locations unplotted. Markers merge by screen distance. A cluster count covers the labels in its menu.
+
 ## Media gallery
 
 [Gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Interface screenshot](gallery.png) · [June 5 records](../data/2026-06-05.json) · [Drive inventory](../data/mirror/2026-06-05.json)

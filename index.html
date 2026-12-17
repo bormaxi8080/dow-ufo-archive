@@ -9,10 +9,12 @@
   <link rel="icon" href="img/mark.svg">
   <link rel="stylesheet" href="web/archive.css">
   <link rel="stylesheet" href="web/media.css">
+  <link rel="stylesheet" href="web/explore.css">
   <script defer src="web/data.js"></script>
   <script defer src="web/navigation.js"></script>
   <script defer src="web/carousel.js"></script>
   <script defer src="web/media.js"></script>
+  <script defer src="web/explore.js"></script>
   <script defer src="web/archive.js"></script>
 </head>
 <body id="gallery">
@@ -22,6 +24,7 @@
     <nav aria-label="Main">
       <a id="list-link" aria-current="page" href="#catalogue">Catalogue</a>
       <a id="gallery-link" href="#gallery">Gallery</a>
+      <a id="explore-link" href="#map">Explore</a>
       <button id="sources" aria-label="Research guide"><span>Research </span>Guide</button>
       <button id="about">About</button>
       <a href="https://github.com/bormaxi8080/dow-ufo-archive" target="_blank" rel="noopener">GitHub ↗</a>
@@ -34,7 +37,7 @@
     <section class="intro" aria-labelledby="title">
       <div class="intro-copy">
         <div class="overline"><i></i> US government records</div>
-        <h1 id="title"><b class="list-only">UFO <span>/</span> UAP Archive</b><b class="gallery-only">Media gallery</b></h1>
+        <h1 id="title"><b class="list-only">UFO <span>/</span> UAP Archive</b><b class="gallery-only">Media gallery</b><b class="explore-only">Explore the archive</b></h1>
         <p id="summary" class="list-only"></p>
         <p class="gallery-only">Browse source footage, audio, photographs and documents. Select one or more formats to narrow your search.</p>
         <div class="actions">
@@ -57,6 +60,11 @@
         </div>
         <figcaption><a id="featured-title" data-record-link href="https://www.war.gov/UFO/#NASA-UAP-VM005-Apollo-12-1969">NASA-UAP-VM005 · Apollo 12, 1969</a><span id="featured-caption"> · NASA</span>. Source imagery; annotations are not analytical conclusions.</figcaption>
       </figure>
+      <div class="explore-only views" role="group" aria-label="Explore the archive">
+        <a href="#map">Map</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#statistics">Statistics</a>
+      </div>
       <div class="breakdown">
         <svg id="chart" viewBox="0 0 200 200" role="img" aria-label="Records by format"></svg>
         <div class="legend">
@@ -78,7 +86,7 @@
           <input type="search" id="search" aria-label="Search catalogue" placeholder='Words or "exact phrase"' autocomplete="off"><kbd>/</kbd>
         </div>
         <button id="toggle" aria-controls="filters" aria-expanded="false">Filters</button>
-        <label class="sort"><span>Sort</span><select id="sort" aria-label="Sort records"><option value="source">Source order</option><option value="latest">Latest release</option><option value="earliest">Earliest release</option><option value="title">Title A–Z</option><option value="agency">Agency A–Z</option></select></label>
+        <label class="sort"><span>Sort</span><select id="sort" aria-label="Sort records"><option value="source">Source order</option><option value="oldest">Oldest incident</option><option value="newest">Newest incident</option><option value="latest">Latest release</option><option value="earliest">Earliest release</option><option value="title">Title A–Z</option><option value="agency">Agency A–Z</option></select></label>
         <button id="share" type="button" aria-label="Copy link to results" title="Copy link to results"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>
       </div>
       <p id="share-status" role="status"></p>
@@ -110,6 +118,7 @@
             <div class="exports"><span>Export</span><button id="csv" title="Download filtered rows as CSV">↓ CSV</button><button id="json" title="Download filtered rows as JSON">↓ JSON</button></div>
           </div>
           <div id="active"></div>
+          <section id="analysis" aria-label="Explore results" tabindex="-1" hidden></section>
           <div class="columns heading" aria-hidden="true"><span>Record</span><span>Agency</span><span>Released</span></div>
           <div id="rows"></div>
           <div id="pages" class="row"></div>

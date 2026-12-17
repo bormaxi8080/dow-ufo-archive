@@ -56,6 +56,25 @@ let checks = """
    if(kind==='video'||kind==='audio') check(preview.paused && !preview.hasAttribute('src'),kind+' cleanup');
    history.replaceState(null,'',clearRecordURL(location.href));id('close').click();
  }
+ const exploreView=hash=>{
+   history.replaceState(null,"",location.pathname+"?snapshot=2026-06-05#"+hash);syncRoute();
+   check(!id('analysis').hidden && view===hash && id('featured').hidden,hash);
+   check(id('analysis').scrollWidth<=id('analysis').clientWidth+1,'analysis overflow');
+ };
+ exploreView('map');
+ check([...document.querySelectorAll('.map-pin')].reduce((n,p)=>n+Number(p.textContent),0)===112,'mapped total');
+ document.querySelector('.map-pin.cluster').click();
+ document.querySelector('.map-places button').click();
+ check(results.length>0 && results.every(r=>r.incident_location===id('location').value),'map location filter');
+ exploreView('timeline');
+ check(id('rows').firstChild.textContent.includes('1945'),'timeline sort');
+ const years=id('analysis').querySelector('select');years.value='2025';years.onchange();
+ check(page>1 && document.activeElement.textContent.includes('2025'),'jump to year');
+ document.querySelector('[data-decade=Undated]').click();
+ check(results.length===65,'undated filter');
+ exploreView('statistics');
+ check(document.querySelector('.metrics dd').textContent==='221','unique file count');
+ document.querySelector('.stat-bar').click();check(results.length===131,'agency filter');
  return report.concat('all UI checks passed');
 })()
 """
