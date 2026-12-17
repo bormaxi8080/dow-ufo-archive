@@ -1,0 +1,186 @@
+"""Check the publisher and reviewed links. Write reports only, never a snapshot."""
+import argparse
+import csv
+import html
+import io
+import json
+import os
+import re
+import subprocess
+import tempfile
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from export_csv import cell
+from validate_snapshot import DATA, read, snapshots, validate
+
+CATALOGUE = "https://www.war.gov/Portals/1/Interactive/2026/UFO/uap-data.csv"
+ORIGINS = {"www.war.gov", "d34w7g4gy10iej.cloudfront.net"}
+REQUIRED = {"Title", "Type", "Agency", "Release Date", "Incident Date", "Incident Location",
+            "Description Blurb", "DVIDS Video ID", "PDF | Image Link"}
+
+
+def clean(text):
+    return " ".join(text.split())
+
+
+def publisher_diff(documents, body):
+    """The publisher CSV has no archive ID. Treat title matches as candidates only."""
+    try:
+        text = body.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = body.decode("cp1252")
+    reader = csv.reader(io.StringIO(text, newline=""), strict=True)
+    header = [clean(v) for v in next(reader, [])]
+    named = [v for v in header if v]
+    if not REQUIRED.issubset(header) or len(set(named)) != len(named):
+        raise ValueError("Unexpected CSV columns")
+    old = {clean(r["title"]): r for r in documents}
+    if len(old) != len(documents):
+        raise ValueError("Ambiguous snapshot titles")
+    new = {}
+    for values in reader:
+        if not any(v.strip() for v in values):
+            continue
+        if len(values) != len(header):
+            raise ValueError("Incomplete CSV row")
+        row = {k: clean(v) for k, v in zip(header, values) if k}
+        title = row["Title"]
+        if not title or title in new or not row["Type"] or not row["Agency"]:
+            raise ValueError("Missing or ambiguous source record")
+        new[title] = row
+    if not new or len(new) < len(old) * .8 or len(new.keys() & old.keys()) < len(old) * .7:
+        raise ValueError("Possible truncated or incompatible catalogue")
+    changes = []
+    for title in sorted(old.keys() | new.keys()):
+        if title not in new:
+            status, fields = "Removed", []
+        elif title not in old:
+            status, fields = "Added", []
+        else:
+            raw = old[title]["raw_record"]
+            fields = sorted(k for k in set(raw) | set(new[title])
+                            if k and clean(raw.get(k) or "") != new[title].get(k, ""))
+            if not fields:
+                continue
+            status = "Modified"
+        changes.append({"status": status, "id": old.get(title, {}).get("id", ""),
+                        "title": title, "fields": fields})
+    return len(new), changes
+
+
+def request(url, partial=False):
+    """Use the host trust store and bound response size, duration and redirects."""
+    with tempfile.TemporaryDirectory() as folder:
+        target = Path(folder) / "response"
+        command = ["curl", "-q", "-sL", "--proto", "=https", "--max-redirs", "4",
+                   "--connect-timeout", "6", "--max-time", "15",
+                   "--max-filesize", "65536" if partial else "12582912",
+                   "-o", str(target), "-w", "%{http_code}\n%{url_effective}"]
+        if partial:
+            command.extend(["--range", "0-511"])
+        response = subprocess.run(command + ["--", url], capture_output=True, text=True)
+        if response.returncode:
+            return 0, "", b""
+        code, final = response.stdout.split("\n", 1)
+        return int(code), final, target.read_bytes() if target.exists() else b""
+
+
+def source_check(documents):
+    code, _, body = request(CATALOGUE)
+    result = {"http": code, "state": "unavailable"}
+    if code != 200:
+        return result, None
+    try:
+        count, changes = publisher_diff(documents, body)
+    except (ValueError, csv.Error) as exc:
+        result.update(state="invalid", reason=str(exc))
+        return result, None
+    totals = Counter(item["status"] for item in changes)
+    result.update(state="checked", records=count,
+                  **{k.lower(): totals[k] for k in ["Added", "Modified", "Removed"]})
+    return result, changes
+
+
+def probe(url, drive, name):
+    if not url:
+        return "unindexed", None
+    parsed = urlsplit(url)
+    hosts = {"drive.google.com"} if drive else ORIGINS
+    if parsed.scheme != "https" or parsed.netloc not in hosts:
+        return "unverified", None
+    code, final, body = request(url, partial=not drive)
+    if code in (404, 410):
+        return "missing", code
+    if code in (401, 403, 429) or urlsplit(final).hostname == "accounts.google.com":
+        return "restricted", code
+    if code not in (200, 206) or not body:
+        return "unverified", code
+    if drive:
+        # A sign-in page or a generic HTML error is not a public file viewer.
+        title = re.search(r"<title>(.*?)</title>", body.decode("utf-8", errors="replace"), re.I)
+        if (urlsplit(final).hostname != "drive.google.com" or not title or
+                not html.unescape(title[1]).startswith(name + " - Google") or b"Request access" in body):
+            return "unverified", code
+    elif not (body.startswith((b"%PDF-", b"\xff\xd8\xff", b"\x89PNG")) or body[4:8] == b"ftyp"):
+        return "unverified", code
+    return "reachable", code
+
+
+def link_report(documents, files):
+    names = {Path(r["download_path"]).name: r["download_url"] for r in documents}
+    tasks = [(name, origin, url) for name, original in sorted(names.items())
+             for origin, url in [("original", original), ("drive", files.get(name, {}).get("url"))]]
+
+    def check(task):
+        name, origin, url = task
+        status, code = probe(url, origin == "drive", name)
+        return {"file": name, "origin": origin, "status": status, "http": code}
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        details = list(pool.map(check, tasks))
+    totals = {origin: dict(Counter(r["status"] for r in details if r["origin"] == origin))
+              for origin in ["original", "drive"]}
+    return totals, details
+
+
+def save(folder, name, data):
+    (folder / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=Path(".local/monitor"))
+    args = parser.parse_args()
+    path = snapshots()[0]
+    snapshot = read(path)
+    validate(snapshot)
+    documents = snapshot["documents"]
+    files = read(DATA / "mirror" / path.name)["files"]
+    source, changes = source_check(documents)
+    summary, links = link_report(documents, files)
+    report = {"snapshot": path.stem, "checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "run": os.getenv("GITHUB_RUN_ID"), "source": source, "links": summary,
+              "indexed": len(files), "files": len(links)//2}
+    out = args.output
+    out.mkdir(parents=True, exist_ok=True)
+    save(out, "latest.json", report)
+    save(out, "review.json", {"summary": report, "candidates": changes, "links": links})
+    with (out / "candidates.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["status", "id", "title", "fields"])
+        for item in changes or []:
+            writer.writerow([cell(item[k]) for k in ("status", "id", "title")] + [cell(", ".join(item["fields"]))])
+    print(json.dumps(report, indent=2))
+    if "GITHUB_STEP_SUMMARY" in os.environ:
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+            handle.write("## Archive check\n\nReview candidates before publishing a snapshot. "
+                         "An unavailable or invalid catalogue produces no removal claims.\n\n"
+                         "~~~json\n" + json.dumps(report, indent=2) + "\n~~~\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,52 @@
+name: Monitor archive
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/monitor.yml'
+      - 'scripts/monitor.py'
+      - 'data/????-??-??.json'
+      - 'data/mirror/????-??-??.json'
+
+concurrency:
+  group: archive-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check catalogue, original attachments and Drive viewers
+        run: python3 scripts/monitor.py --output .local/monitor
+      - name: Save review files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-review
+          path: .local/monitor/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Publish only the check summary on a dedicated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=refs/heads/codex/monitor-status
+          parents=()
+          if git ls-remote --exit-code origin "$branch" >/dev/null; then
+            git fetch --no-tags --depth=1 origin "$branch"
+            parents=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w .local/monitor/latest.json)
+          tree=$(printf '100644 blob %s\tlatest.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Archive check $GITHUB_RUN_ID")
+          git push origin "$commit:$branch"
