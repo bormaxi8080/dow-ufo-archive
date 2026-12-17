@@ -8,8 +8,8 @@ on:
     paths:
       - '.github/workflows/monitor.yml'
       - 'scripts/monitor.py'
-      - 'data/????-??-??.json'
-      - 'data/mirror/????-??-??.json'
+      - 'data/20*.json'
+      - 'data/mirror/20*.json'
 
 concurrency:
   group: archive-monitor
