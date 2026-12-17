@@ -1,6 +1,7 @@
 """Check the publisher and reviewed links. Write reports only, never a snapshot."""
 import argparse
 import csv
+import hashlib
 import html
 import io
 import json
@@ -105,6 +106,35 @@ def source_check(documents):
     return result, changes
 
 
+def secondary_check(documents, baseline):
+    """Use only a dated, public CSV copy for leads if the publisher is unavailable."""
+    repo = "SeeingBlue/uap-corpus-viewer"
+    code, _, body = request(f"https://api.github.com/repos/{repo}/git/trees/main?recursive=1")
+    if code != 200:
+        return {"state": "unavailable", "http": code}, None
+    try:
+        tree = json.loads(body)
+        revision = tree["sha"]
+        if tree.get("truncated") or not re.fullmatch("[a-f0-9]{40}", revision):
+            raise ValueError("Incomplete listing")
+        dates = [m[1] for item in tree["tree"] if item.get("type") == "blob"
+                 and (m := re.fullmatch(r"snapshots/(\d{4}-\d\d-\d\d)/uap-data\.csv", item["path"]))]
+        date = max(dates)
+        if date <= baseline:
+            return {"state": "stale", "date": date}, None
+        path = f"{repo}/{revision}/snapshots/{date}/uap-data.csv"
+        code, _, data = request("https://raw.githubusercontent.com/" + path)
+        if code != 200:
+            return {"state": "unavailable", "http": code}, None
+        count, changes = publisher_diff(documents, data)
+    except (ValueError, KeyError, TypeError, csv.Error):
+        return {"state": "invalid"}, None
+    totals = Counter(item["status"] for item in changes)
+    return {"state": "checked", "date": date, "revision": revision, "records": count,
+            "sha256": hashlib.sha256(data).hexdigest(),
+            **{k.lower(): totals[k] for k in ["Added", "Modified", "Removed"]}}, changes
+
+
 def probe(url, drive, name):
     if not url:
         return "unindexed", None
@@ -161,6 +191,8 @@ def main():
     documents = snapshot["documents"]
     files = read(DATA / "mirror" / path.name)["files"]
     source, changes = source_check(documents)
+    if changes is None:
+        source["secondary"], changes = secondary_check(documents, path.stem)
     summary, links = link_report(documents, files)
     report = {"snapshot": path.stem, "checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
               "run": os.getenv("GITHUB_RUN_ID"), "source": source, "links": summary,
@@ -171,14 +203,17 @@ def main():
     save(out, "review.json", {"summary": report, "candidates": changes, "links": links})
     with (out / "candidates.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["status", "id", "title", "fields"])
+        writer.writerow(["origin", "status", "id", "title", "fields"])
+        origin = "Independent copy" if "secondary" in source else "Official CSV"
         for item in changes or []:
-            writer.writerow([cell(item[k]) for k in ("status", "id", "title")] + [cell(", ".join(item["fields"]))])
+            writer.writerow([origin] + [cell(item[k]) for k in ("status", "id", "title")]
+                            + [cell(", ".join(item["fields"]))])
     print(json.dumps(report, indent=2))
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
             handle.write("## Archive check\n\nReview candidates before publishing a snapshot. "
-                         "An unavailable or invalid catalogue produces no removal claims.\n\n"
+                         "Secondary results come from an independent CSV copy. "
+                         "They do not confirm changes at the publisher.\n\n"
                          "~~~json\n" + json.dumps(report, indent=2) + "\n~~~\n")
 
 

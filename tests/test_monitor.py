@@ -43,6 +43,18 @@ class MonitorTests(unittest.TestCase):
             self.assertNotIn("removed", source)
             self.assertIsNone(changes)
 
+    def test_secondary_is_pinned_and_never_uses_older_data(self):
+        rows = [dict(r["raw_record"]) for r in self.docs]
+        listing = ('{"sha":"' + 'a'*40 + '","tree":['
+                   '{"type":"blob","path":"snapshots/2026-09-18/uap-data.csv"}]}').encode()
+        with patch("monitor.request", side_effect=[(200,"",listing),(200,"",self.csv(rows))]) as req:
+            result, changes = monitor.secondary_check(self.docs,"2026-06-05")
+            self.assertEqual(result["state"], "checked")
+            self.assertIn("a"*40, req.call_args.args[0])
+            self.assertEqual(changes, [])
+        with patch("monitor.request", return_value=(200,"",listing)):
+            self.assertEqual(monitor.secondary_check(self.docs,"2026-10-01")[0]["state"],"stale")
+
     def test_link_states(self):
         for code, body, status in [(403,b"","restricted"), (410,b"","missing"),
                                    (200,b"<html>","unverified"), (206,b"%PDF-1.7","reachable")]:
