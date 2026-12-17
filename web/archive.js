@@ -458,10 +458,14 @@ function stepRecord(delta) {
   const control = $(delta < 0 ? "previous-record" : "next-record");
   (control.disabled ? $("close") : control).focus({preventScroll:true});
 }
+const research = window.ArchiveResearch.create({
+  snapshots,node,button,recordURL,openDialog,launcher:$("research")
+});
 function showRecord(r) {
   dialogRecord = true;
   const content = openDialog(kinds[r.document_kind][0] + " / " + r.agency,r.title);
   currentRecord = r;
+  research.record(content,r,capture.info.date);
   const index = results.indexOf(r);
   $("media-nav").hidden = index < 0 || results.length < 2;
   $("position").textContent = (index + 1) + " / " + results.length;
@@ -524,6 +528,8 @@ function about() {
     node("h3","Search and export"),
     node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select Document text for PDF pages, All fields to include catalogue fields, or Exact phrase for consecutive words. Select VIRIN or DVIDS ID to search only that identifier.'),
     node("p","Select formats above the search box. Choices within a filter use OR. Different filters use AND. Date ranges include both endpoints. Unknown incident dates are excluded from incident ranges. Copy link saves the snapshot, search, filters, order and page."),
+    node("h3","My research"),
+    node("p","Bookmark a record or open Notes & collections to organize evidence. My research keeps each snapshot separate. Download a backup before clearing browser data. BibTeX and RIS exports omit personal notes."),
     node("h3","Updates"),
     node("p","NEW marks records added since the previous reviewed snapshot, or the newest release in the first snapshot. UPDATED marks changes to an existing record or its indexed file. Monitoring leads stay separate until reviewed."),
     node("h3","Explore"),

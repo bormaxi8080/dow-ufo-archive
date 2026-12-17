@@ -28,6 +28,7 @@ jobs:
           python3 scripts/pdf_index.py --check
           node --check web/pdf-search.js
           node --check web/pdf-index.js
+          node --check web/research.js
           node --check web/archive.js
           node --check web/media.js
           node --check web/explore.js
@@ -39,7 +40,7 @@ jobs:
       - name: Run regression tests
         run: |
           python3 -m unittest discover -s tests
-          node --test tests/test_navigation.cjs tests/test_pdf_search.cjs
+          node --test tests/test_navigation.cjs tests/test_pdf_search.cjs tests/test_research.cjs
       - name: Install browser test dependency
         run: npm install --no-save --package-lock=false playwright@1.62.1
       - name: Run browser regression checks

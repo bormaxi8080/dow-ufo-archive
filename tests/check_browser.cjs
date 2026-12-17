@@ -417,6 +417,52 @@ async function check() {
     await explorer.close();
     console.log("PASS map clusters and zoom, statistics, timeline, shared filters and narrow screens");
 
+    const library = await browser.newPage({viewport:{width:390,height:860},reducedMotion:"reduce"});
+    const clickTool = name=>library.getByRole("button",{name,exact:true}).click();
+    await library.goto(base);
+    await library.locator(".record").first().click();
+    const recordURLSaved = library.url();
+    await clickTool("Bookmark");
+    await clickTool("Notes & collections");
+    await library.getByLabel("Research note").fill("Private <tag> & notes");
+    await library.getByLabel("Collection name").fill("Reading list");
+    await clickTool("Create collection");
+    await library.reload();
+    await library.locator("#close").click();
+    await library.locator("#research").click();
+    assert.equal(await library.locator(".research-item p").textContent(),"Private <tag> & notes");
+    assert.equal(await library.locator(".research-item tag").count(),0);
+    async function downloadTool(name) {
+      const ready = library.waitForEvent("download");
+      await clickTool(name);
+      return fs.readFile(await (await ready).path());
+    }
+    const backup = await downloadTool("Download backup");
+    const bib = (await downloadTool("BibTeX")).toString();
+    assert.ok(bib.includes("@misc{") && !bib.includes("Private"));
+    await clickTool("Remove");
+    assert.equal(await library.locator(".research-item").count(),0);
+    library.once("dialog",dialog=>dialog.accept());
+    await library.locator('.research-footer input').setInputFiles({
+      name:"backup.json",mimeType:"application/json",buffer:backup});
+    await library.locator(".research-item").waitFor();
+    await clickTool("Collections");
+    await library.locator(".research-group").click();
+    assert.ok((await downloadTool("RIS")).toString().includes("TY  - GEN"));
+    const saved = new URL(await library.locator(".research-item a").getAttribute("href"));
+    assert.equal(saved.searchParams.get("record"),new URL(recordURLSaved).searchParams.get("record"));
+    await clickTool("History");
+    await clickTool("Pause history");
+    library.once("dialog",dialog=>dialog.accept());
+    await clickTool("Clear history");
+    await library.goto(recordURLSaved);
+    await library.locator("#close").click();
+    await library.locator("#research").click();
+    await clickTool("History");
+    assert.equal(await library.locator(".research-item").count(),0);
+    await library.close();
+    console.log("PASS local research, backup restore and citation downloads");
+
     const updates = await browser.newPage({reducedMotion:"reduce"});
     const updateErrors = [];
     updates.on("pageerror",e=>updateErrors.push(e.message));

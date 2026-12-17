@@ -4,6 +4,13 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.8.0 — 2026-12-17
+
+- Added My research with snapshot-specific bookmarks, named collections, autosaved notes and a history of the last 100 distinct records. History can be paused or cleared.
+- Added local JSON backup and restore with validation and confirmation before replacement. A visible warning reports unavailable storage and concurrent changes.
+- Added BibTeX and RIS downloads for individual records and research lists. Citation links retain the exact snapshot and exclude private annotations.
+- Added browser and regression checks for persistence, restore, collection membership, history and citation keys across both snapshots. The original files, OCR index and archive inventories remain unchanged.
+
 ## 1.7.0 — 2026-12-17
 
 - Added page-level PDF search for the December and June snapshots. The 416 December PDFs and the earlier version of D042 have separate entries by file hash.

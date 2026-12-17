@@ -16,6 +16,20 @@ Explore **602 records across nine releases** in the [Department of War UFO archi
 
 [![Six lunar photographs selected by format, location and date range](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Moon&from=1969-01-01&to=1972-12-31&type=image#catalogue)
 
+## My research
+
+Open [the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/#catalogue) and select **My research** below the search bar. No account is required.
+
+- **Bookmarks** keep individual records. The same record from two snapshots can have separate bookmarks and notes.
+- **Collections** group records across publications. Open **Notes & collections** in a record to create a list or select multiple lists. Rename or delete a collection in My research. Removing a collection preserves its records, notes and bookmarks.
+- **Notes** save as you type. Open a note's record to edit it. Delete a note by clearing its text or selecting **Delete note**.
+- **History** lists the 100 most recently opened distinct records. Pause recording, remove individual entries or clear the list.
+- **BibTeX** and **RIS** export one record or all records in the current research list. Each citation includes the issuing agency, release date and a stable link to that snapshot. Check the agency and original document before publishing a citation. Notes and collection names stay out of citation files and shared URLs.
+
+Research data uses local browser storage. Other users of the same browser profile can see it. The online catalogue and a local copy may use separate storage. Private browsing, clearing site data and browser storage limits can cause data loss. If saving fails, the site displays a warning and keeps changes in the current session.
+
+Use **Download backup** to keep a JSON copy of your notes, bookmarks, collections, history and history preference. Backups are plain text. Store them privately. **Restore backup** validates record IDs and asks before replacing the current library. It requires the referenced snapshots to be available. No research data is uploaded to Google Drive or the repository.
+
 ## Search inside PDFs
 
 [Find “Project Blue Book” in the December PDFs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&field=text&q=%22Project%20Blue%20Book%22#catalogue) · [Extraction and coverage](docs/pdf-search.md) · [Download all TXT files](https://drive.google.com/file/d/1C4Az83LHgOzxzmDAtJHMMf5jvOZwan51/view?usp=drivesdk)
@@ -139,7 +153,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.7.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.7.0/data/2026-12-17.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.8.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.8.0/data/2026-12-17.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 

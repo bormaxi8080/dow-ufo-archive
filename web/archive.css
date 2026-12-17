@@ -277,3 +277,27 @@ mark.current{background:#ffc38e;outline:2px solid #ffc38e}
 #pdf-toggle::before{content:"";width:12px;height:12px;border:1px solid var(--mute);border-radius:3px}
 #pdf-toggle[aria-pressed=true]::before{background:var(--lime);border-color:var(--lime);box-shadow:inset 0 0 0 2px var(--panel)}
 #pdf-toggle:hover,#pdf-toggle[aria-pressed=true]{color:var(--lime)}
+
+/* Personal research tools */
+#research{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--lime);padding:6px 0}
+#research::before{content:"";width:11px;height:15px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.research{margin:0 0 15px;min-width:0}
+.research .actions{gap:6px;margin:10px 0;flex-wrap:wrap}
+.research button.open{border:1px solid #455358;background:#1a272b;color:var(--text);padding:7px 11px;border-radius:7px;font-size:13px;min-height:36px;overflow-wrap:anywhere}
+.research button.open:hover,.research button[aria-pressed=true],.research button[aria-expanded=true]{border-color:var(--lime);color:var(--lime);background:#243329}
+.research .cite{margin:0 0 0 auto;font-size:13px;color:var(--mute)}
+.research>.cite{margin:16px 0}
+.research-editor,.research-footer{padding:14px;background:var(--bg);border-radius:10px;margin:14px 0}
+.research small,.research-status{display:block;font-size:13px;color:var(--mute)}
+.research-status:empty{display:none}
+.research textarea,.research form input{background:var(--bg);border:1px solid #455358;border-radius:7px;color:var(--text);font:inherit;padding:9px 12px}
+.research textarea{display:block;margin:8px 0 16px;resize:vertical;width:100%}
+.research form input{flex:1 1 150px}
+.collection-choices label{display:flex;align-items:center;gap:9px;margin-top:9px;cursor:pointer}
+.collection-choices input{accent-color:var(--lime);flex:none}
+.research-item,.research-group{display:block;width:100%;text-align:left;border-top:1px solid #364549;padding:14px 0;overflow-wrap:anywhere}
+.research-group{color:var(--lime)}
+.research-item a{display:block;font-weight:600;line-height:1.4;margin:5px 0 8px}
+.research-item p{white-space:pre-wrap;margin-bottom:8px}
+.research-item button.open{font-size:12px;color:var(--mute);min-height:32px}
+@media(max-width:600px){.research .cite{margin-left:0}.pdf-choice{justify-content:space-between}#pdf-help{order:3;width:100%}#research{margin:0}}

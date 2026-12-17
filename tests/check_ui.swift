@@ -5,7 +5,9 @@ let app = NSApplication.shared
 app.setActivationPolicy(.prohibited)
 let width = Int(CommandLine.arguments.dropFirst().first ?? "1220") ?? 1220
 let dir = URL(fileURLWithPath:FileManager.default.currentDirectoryPath, isDirectory:true)
-let web = WKWebView(frame:NSRect(x:0,y:0,width:width,height:width < 700 ? 860 : 980))
+let config = WKWebViewConfiguration()
+config.websiteDataStore = .nonPersistent()
+let web = WKWebView(frame:NSRect(x:0,y:0,width:width,height:width < 700 ? 860 : 980), configuration:config)
 let entry = dir.appendingPathComponent("index.html")
 var finished = false
 let checks = """
@@ -47,6 +49,26 @@ let checks = """
  id('dates').querySelector('input').click();check(results.length===158,'release filter');reset();
  id('sources').click();check(id('detail').open && id('content').querySelectorAll('a').length>=20,'guide');id('close').click();
  id('about').click();check(id('content').querySelectorAll('[download]').length===2,'about');id('close').click();
+ const researchButton = label=>Array.from(id("content").querySelectorAll("button")).find(b=>b.textContent===label);
+ id("rows").firstChild.click();
+ researchButton('Bookmark').click();
+ researchButton('Notes & collections').click();
+ const input=id("content").querySelector("textarea");
+ input.value="Case notes <tag>"; input.dispatchEvent(new Event("input"));
+ const group=id("content").querySelector("form input");
+ group.value="My cases";researchButton("Create collection").click();
+ check(id("content").querySelector(".collection-choices input").checked,"collection assignment");
+ check(id("content").scrollWidth<=id("content").clientWidth+1,"editor overflow");
+ history.replaceState(null,'',clearRecordURL(location.href)); id("close").click();
+ id("research").click();
+ check(id("content").querySelector(".research-item p").textContent===input.value,"saved note");
+ researchButton("Collections").click();
+ id("content").querySelector(".research-group").click();
+ check(id("content").querySelector(".research-item a").href.includes("snapshot=2026-06-05"),"edition link");
+ check(id("content").scrollWidth<=id("content").clientWidth+1,"library overflow");
+ researchButton("History").click();
+ check(id("content").querySelector(".research-item"),"recent records");
+ id("close").click();
  history.replaceState(null,'',resultURL().split('#')[0]+'#gallery');syncRoute();
  check(id('featured').hidden && document.querySelectorAll('.media-card').length===12,'gallery');
  check(id('rows').scrollWidth<=id('rows').clientWidth+1,'gallery layout');

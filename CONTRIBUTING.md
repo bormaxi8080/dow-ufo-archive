@@ -50,7 +50,7 @@ done
 python3 scripts/build_site.py --check
 python3 scripts/pdf_index.py --check
 python3 -m unittest discover -s tests
-node --test tests/test_navigation.cjs tests/test_pdf_search.cjs
+node --test tests/test_navigation.cjs tests/test_pdf_search.cjs tests/test_research.cjs
 node --check web/archive.js
 node --check web/media.js
 node --check web/explore.js
