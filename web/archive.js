@@ -461,6 +461,29 @@ function stepRecord(delta) {
 const research = window.ArchiveResearch.create({
   snapshots,node,button,recordURL,openDialog,launcher:$("research")
 });
+function reuseNotice(content, record) {
+  const [review, flags] = window.ARCHIVE_RIGHTS[capture.info.date + "/" + record.id] || [];
+  const box = node("aside", undefined, "rights-note");
+  let note = "Check the issuing agency and third-party credits before reuse.";
+  if (review) {
+    box.classList.add("rights-review");
+    if (flags.photo_limit) {
+      note = "Photo restriction · The source warns against further distribution of photographs. Check page " +
+        flags.photo_limit.join(", ") + " before sharing.";
+    } else if (flags.photo_credit) {
+      note = "Third-party photograph · Check the Reuters credit on page " + flags.photo_credit.join(", ") +
+        " and obtain permission where required.";
+    } else if (review === "local-authority-review") {
+      note = "Local law enforcement record · Check the originating authority’s terms and any privacy restrictions.";
+    } else {
+      const pages = [...new Set(Object.values(flags).flat())].sort((a,b) => a-b);
+      note = "Review possible credit or copyright references on PDF page(s) " + pages.join(", ") +
+        ". Search hits need confirmation against the original.";
+    }
+  }
+  box.append(node("span", note + " "), link("Reuse guide", "https://github.com/bormaxi8080/dow-ufo-archive/blob/main/docs/rights.md"));
+  content.append(box);
+}
 function showRecord(r) {
   dialogRecord = true;
   const content = openDialog(kinds[r.document_kind][0] + " / " + r.agency,r.title);
@@ -472,6 +495,7 @@ function showRecord(r) {
   $("previous-record").disabled = index <= 0;
   $("next-record").disabled = index < 0 || index === results.length - 1;
   const copy = capture.files[basename(r)];
+  reuseNotice(content, r);
   media.show(content, r, capture.info.date, copy);
   const size = copy?.bytes ?? r.download_bytes;
   const attrs = node("dl");
@@ -525,6 +549,9 @@ function about() {
   const content = openDialog("About","Reading the archive");
   content.append(node("p","OSINTech preserves the US Department of War catalogue. The June 5 snapshot came from Oriol Web Crawler v.1. The December 17 snapshot uses an independent CSV copy from PURSUE UFO Tracker and media links from DVIDS. Inclusion here does not verify the event or its cause."),
     node("p","Each row describes a catalogue entry. Multiple entries may refer to one file. Release dates refer to publication. Incident dates can be incomplete or approximate. The timeline uses the first year of a range. Two-digit years fall within the 100 years ending in the capture year. Undated records include blanks and N/A."),
+    node("h3","Rights and redistribution"),
+    node("p","Public access and matching checksums do not establish permission to redistribute. Check each record for restrictions on photographs and third-party works."),
+    link("Rights register and review guide","https://github.com/bormaxi8080/dow-ufo-archive/blob/main/docs/rights.md"),
     node("h3","Search and export"),
     node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select Document text for PDF pages, All fields to include catalogue fields, or Exact phrase for consecutive words. Select VIRIN or DVIDS ID to search only that identifier.'),
     node("p","Select formats above the search box. Choices within a filter use OR. Different filters use AND. Date ranges include both endpoints. Unknown incident dates are excluded from incident ranges. Copy link saves the snapshot, search, filters, order and page."),

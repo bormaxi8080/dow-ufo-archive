@@ -4,6 +4,11 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.10.0 — 2026-12-17
+
+- Add an offline rights register for all 824 dated records and all published media. Display record-specific flags for photograph restrictions, external credits, local authorities and possible copyright references.
+- Reconcile 602 distinct Drive attachments against both inventories. Record the verification scope and add automated provenance, notice and map checks.
+
 ## 1.9.1 — 2026-12-17
 
 - Replace the third-party screenshot and map frame with original illustrations. Plot regional labels from the December snapshot using Natural Earth outlines.

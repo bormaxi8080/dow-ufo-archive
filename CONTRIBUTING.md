@@ -72,6 +72,10 @@ swift tests/check_ui.swift 390
 
 Open `index.html` offline. Check a known keyword, one agency, one format and the resulting CSV. Verify the mirror status and reference links separately with a network connection.
 
+## Review media and rights
+
+Follow the [review procedure](docs/rights.md) for new sources, assets, source warnings or policy changes. Inspect the proposed inventory diff before accepting it. Validate offline with `python3 scripts/rights.py` and `node scripts/regions.cjs --check`.
+
 ## Publish
 
 1. Update `VERSION`, `CHANGELOG.md` and `CITATION.cff` together. Use UTC for the release date.

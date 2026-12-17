@@ -1,0 +1,43 @@
+{
+  "bytes": 24815598935,
+  "checked_utc": "2026-12-17",
+  "folders": {
+    "2026-06-05": 221,
+    "2026-12-17": 381
+  },
+  "inventory_sha256": "44ff58ae92b00e989baf848a965cd9df50110039a4e8a192e3df94bdaeddab77",
+  "method": "Google Drive metadata. Digest of compact UTF-8 JSON rows sorted by ID: [id, filename, bytes, sha256, first snapshot date]. No attachment downloads.",
+  "public_reader_files": 602,
+  "snapshots": [
+    "2026-06-05",
+    "2026-12-17"
+  ],
+  "supplementary_zips": [
+    {
+      "bytes": 5644377817,
+      "name": "uap052226.zip",
+      "sha256": "ccd6bcf9805beef17ffcfbe61817b9955791b0af48883ac31a1627518d0369b2"
+    },
+    {
+      "bytes": 1223976178,
+      "name": "Release_1.zip",
+      "sha256": "ceb1823304fd2fdabc3b911a600db631b3f90520bffc6d1e0c8117f7e0427b98"
+    },
+    {
+      "bytes": 1334665058,
+      "name": "uapvideos.zip",
+      "sha256": "8eb571400674a896e58c0307f44048e847390177758b4ee7206ef3612d2649cd"
+    },
+    {
+      "bytes": 69986448,
+      "name": "release_02_document_bundle.zip",
+      "sha256": "4b6e91fab8251e74152a51ab0da08a471354c40f3d0991a1f061f814ac4067a4"
+    },
+    {
+      "bytes": 8584724,
+      "name": "ufo-archive-pdf-text-v1.7.0.zip",
+      "sha256": "f032a9c4b529cd766a4fd29bb8caf7a52f29e657a9e3458387f6de3637fc00a4"
+    }
+  ],
+  "unique_files": 602
+}

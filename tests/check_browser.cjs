@@ -148,6 +148,19 @@ async function check() {
         assert.equal(await status(),"2 / 7");
         assert.equal(await page.locator("#detail").isVisible(),false);
       }
+      if (width === 1440) {
+        for (const [code, pattern] of [
+          ["photo-redistribution-warning", /Photo restriction.+page [23]/],
+          ["third-party-photo-credit", /Reuters.+page 6/],
+          ["local-authority-review", /Local law enforcement record/],
+        ]) {
+          const key = await page.evaluate(code => Object.keys(window.ARCHIVE_RIGHTS)
+            .find(k => k.startsWith("2026-12-17/") && window.ARCHIVE_RIGHTS[k][0] === code), code);
+          assert.ok(key, code);
+          await page.goto(base + "?snapshot=2026-12-17&record=" + encodeURIComponent(key.slice(11)));
+          assert.match(await page.locator("#detail .rights-review").innerText(), pattern);
+        }
+      }
       // A copied permalink opens directly, and dismissing it stays on this page.
       const first=slides[0];
       const direct=base+"?snapshot="+first.snapshot+"&record="+encodeURIComponent(first.record_id);

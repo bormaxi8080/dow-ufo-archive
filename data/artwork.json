@@ -1,0 +1,65 @@
+{
+  "img/audio.svg": {
+    "basis": "project-artwork",
+    "credit": "OSINTech",
+    "source": "img/CREDITS.md"
+  },
+  "img/buy-me-a-coffee.svg": {
+    "basis": "project-artwork",
+    "credit": "OSINTech",
+    "source": "img/CREDITS.md"
+  },
+  "img/catalogue.png": {
+    "basis": "interface-with-source-records",
+    "credit": "OSINTech interface; embedded works retain their terms",
+    "source": "img/CREDITS.md"
+  },
+  "img/eso1737b.jpg": {
+    "basis": "CC-BY-4.0",
+    "credit": "ESO/K. Meech et al.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.eso.org/public/images/eso1737b/"
+  },
+  "img/explore.png": {
+    "basis": "interface-with-source-records",
+    "credit": "OSINTech interface; embedded works retain their terms",
+    "source": "img/CREDITS.md"
+  },
+  "img/gallery.png": {
+    "basis": "interface-with-source-records",
+    "credit": "OSINTech interface; embedded works retain their terms",
+    "source": "img/CREDITS.md"
+  },
+  "img/land.svg": {
+    "basis": "public-domain-source",
+    "credit": "Natural Earth",
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/"
+  },
+  "img/mark.svg": {
+    "basis": "project-artwork",
+    "credit": "OSINTech",
+    "source": "img/CREDITS.md"
+  },
+  "img/related/archive-regions.svg": {
+    "basis": "project-map",
+    "credit": "OSINTech, Natural Earth",
+    "snapshot": "2026-12-17",
+    "source": "scripts/regions.cjs"
+  },
+  "img/related/salem-1952.jpg": {
+    "basis": "no-known-publication-restrictions",
+    "credit": "Shell R. Alpert, US Coast Guard photo 5554",
+    "reproduction": "LC-USZ62-44252",
+    "source": "https://www.loc.gov/item/2007680837/"
+  },
+  "img/related/trace-directory.svg": {
+    "basis": "project-artwork",
+    "credit": "OSINTech",
+    "source": "img/CREDITS.md"
+  },
+  "img/updates.png": {
+    "basis": "interface-with-source-records",
+    "credit": "OSINTech interface; embedded works retain their terms",
+    "source": "img/CREDITS.md"
+  }
+}

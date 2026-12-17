@@ -96,6 +96,8 @@ The [video stills, document thumbnails and photographs](img/CREDITS.md#media-gal
 
 The complete **metadata snapshot** is [available as raw JSON](https://raw.githubusercontent.com/bormaxi8080/dow-ufo-archive/main/data/2026-12-17.json). No account or crawler is required. It uses Oriol schema 2. Keep the JSON beside the `war_gov_ufo_asset_archive/` directory to resolve local paths.
 
+**Before redistributing files**, check the [rights register](docs/rights.md). Some reports restrict further circulation of photographs. The mirror preserves the source files and does not grant reuse permission.
+
 The [read-only Drive archive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) contains two dated folders.
 
 - **[December 17](https://drive.google.com/drive/folders/1s5_GuvSTHr8lJ14YCe32WBpDW5vXosGD)** contains the [snapshot JSON](https://drive.google.com/file/d/1uAsi8B3UN9b1jU3luSRZ1Zu0OWrHuUpF/view?usp=drivesdk), [source CSV](https://drive.google.com/file/d/1Nyu28L8zhBMQvd5FdPvmh85D3IiIUJgj/view) and 381 new or replaced files. The [December inventory](data/mirror/2026-12-17.json) links all 601 distinct attachments (24,815,303,314 bytes), including 220 unchanged files in the June folder. [Verify a local copy](docs/integrity.md#december-17-snapshot) with [SHA256SUMS](data/mirror/2026-12-17.sha256).
@@ -157,11 +159,11 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.9.1. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.9.1/data/2026-12-17.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.10.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.10.0/data/2026-12-17.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 
-[Machine-readable citation](CITATION.cff) · [Rights and attribution](LICENSE.md) · [Contribute a correction or snapshot](CONTRIBUTING.md) · [Releases](https://github.com/bormaxi8080/dow-ufo-archive/releases)
+[Machine-readable citation](CITATION.cff) · [Rights and attribution](LICENSE.md) · [Reuse guide](docs/rights.md) · [Rights register](data/rights.json) · [Contribute a correction or snapshot](CONTRIBUTING.md) · [Releases](https://github.com/bormaxi8080/dow-ufo-archive/releases)
 
 ## Support the project
 
