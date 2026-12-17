@@ -28,6 +28,8 @@ jobs:
           node --check web/archive.js
           node --check web/media.js
           node --check web/explore.js
+          node --check web/updates.js
+          node --check web/history.js
           node --check web/navigation.js
           node --check web/carousel.js
           node --check web/data.js

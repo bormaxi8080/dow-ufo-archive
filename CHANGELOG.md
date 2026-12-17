@@ -4,6 +4,14 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.5.0 — 2026-12-17
+
+- Added Updates with release filters, NEW and UPDATED catalogue labels, snapshot history, availability counts and links to monitoring reports. The initial snapshot marks 64 records from May 22 as new.
+- Added comparisons between reviewed snapshots, with added, modified and removed records, links to earlier editions, changed fields and CSV and JSON exports. The comparison command now accepts `--format csv`.
+- Added an Atom feed for reviewed records with persistent IDs and snapshot-specific links.
+- Scheduled checks of the official CSV, original files and public Drive viewers twice a week. An independent CSV copy provides separately labeled leads when the publisher is unavailable. Checks publish only aggregate results to a dedicated status branch.
+- Added regression tests for monitoring, feed generation, historical links, exports and mobile layouts. The June 5 snapshot and mirror inventory remain unchanged.
+
 ## 1.4.0 — 2026-12-17
 
 - Added Explore with a regional map, an incident timeline and statistics for the current search. Shared links preserve the view, filters, sort order and page.

@@ -1,7 +1,7 @@
 /* Stable URLs for records; usable in browsers and dependency-free Node tests. */
 (function (root) {
   "use strict";
-  const exploreViews = new Set(["#map","#timeline","#statistics"]);
+  const exploreViews = new Set(["#map","#timeline","#statistics","#updates"]);
   function recordURL(base, snapshot, id) {
     const url = new URL(base);
     url.searchParams.set("snapshot", snapshot);

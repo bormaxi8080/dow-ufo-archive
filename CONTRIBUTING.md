@@ -28,6 +28,10 @@ Use Python 3.10+ from the repository root. Keep raw inputs and unpublished attac
 
 5. Review the diff. Update the dated coverage note, README table, examples, tests and preview where appropriate. New snapshots appear automatically in the selector, newest first. Historical snapshots stay at their existing paths. Include a concise change report and identify any missing material.
 
+## Review monitoring results
+
+Open the [monitoring guide](docs/monitoring.md) before accepting changes. Review the source and any new attachment inventory, then follow the snapshot procedure above. Keep older editions intact. The site build also creates `web/history.js` and `feed.xml`. Include both in the same commit as the approved snapshot. For a refreshed offline report, copy the verified aggregate JSON from the status branch to `data/monitor.json` and rebuild.
+
 ## Gallery previews
 
 Keep preview files separate from the attachment inventory. For a new video, use the poster referenced by its DVIDS player and add its source URL and JPEG hash to [posters.json](img/video/posters.json). Name the JPEG after the DVIDS video ID. For a PDF, use its public first-page thumbnail or render the first page from a verified mirror copy. Name the WebP after the Drive file ID and record its hash in [pages.json](img/documents/pages.json). Document the sources and conversion in [image credits](img/CREDITS.md#media-gallery). Rebuild the site after changing either index.
@@ -45,6 +49,8 @@ node --test tests/test_navigation.cjs
 node --check web/archive.js
 node --check web/media.js
 node --check web/explore.js
+node --check web/updates.js
+node --check web/history.js
 node --check tests/check_browser.cjs
 ```
 

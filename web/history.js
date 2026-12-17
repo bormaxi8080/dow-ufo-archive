@@ -1,0 +1,2 @@
+window.ARCHIVE_HISTORY = {"2026-06-05": {}};
+window.ARCHIVE_CHECK = {"snapshot": "2026-06-05", "checked": "2026-12-17T07:27:34Z", "run": "50000818212", "source": {"http": 403, "state": "unavailable", "secondary": {"state": "checked", "date": "2026-09-18", "revision": "73cf769e5fc55ccc0e07d64b50411428a3dc7113", "records": 447, "sha256": "be3a4b744f4a57b0c3a921cbc21bff416e6b1be1339c10a5f4d95e92eb6c990f", "added": 228, "modified": 3, "removed": 3}}, "links": {"original": {"restricted": 136, "reachable": 85}, "drive": {"reachable": 221}}, "indexed": 221, "files": 221};

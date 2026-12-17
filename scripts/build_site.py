@@ -4,6 +4,7 @@ import json
 import re
 
 from catalogue import search_metadata
+from updates import outputs
 from export_csv import FIELDS, project
 from validate_snapshot import DATA, ROOT, inventory, read, require, sha256, snapshots, valid_url
 
@@ -136,10 +137,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    path = ROOT / "web/data.js"
-    output = build()
-    if args.check:
-        require(path.read_text(encoding="utf-8") == output, "Regenerate web/data.js")
-    else:
-        path.parent.mkdir(exist_ok=True)
-        path.write_text(output, encoding="utf-8")
+    for name, content in {"web/data.js": build(), **outputs()}.items():
+        path = ROOT / name
+        if args.check:
+            require(path.is_file() and path.read_text(encoding="utf-8") == content, "Regenerate " + name)
+        else:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(content, encoding="utf-8")

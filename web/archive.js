@@ -46,6 +46,19 @@ const explore = window.ArchiveExplore.create({
   }
 });
 
+const updates = window.ArchiveUpdates.create({
+  node, button, dateLabel, released, recordURL, csvCell, download,
+  chooseRelease(value) {
+    const selected = filters.release_date;
+    const clear = selected.size === 1 && selected.has(value);
+    selected.clear();
+    if (!clear) selected.add(value);
+    render();
+    $("catalogue").scrollIntoView();
+    $("search").focus({preventScroll:true});
+  }
+});
+
 function checkedAt(info) {
   const time = info.mirror_timestamp?.slice(11,16);
   return dateLabel(info.mirror_checked) + (time ? " at " + time + " UTC" : "");
@@ -184,12 +197,14 @@ function restoreSelection(state) {
   galleryMode = Boolean(state.gallery);
   document.body.classList.toggle("gallery-view", galleryMode);
   view = state.view || "";
-  document.body.classList.toggle("exploring",Boolean(view));
+  document.body.classList.toggle("exploring",Boolean(view) && view !== "updates");
+  document.body.classList.toggle("updating",view === "updates");
   document.body.classList.toggle("chronology",view === "timeline");
   $("featured").hidden = galleryMode || Boolean(view);
-  $("catalogue").setAttribute("aria-label", view ? "Explore" : galleryMode ? "Media gallery" : "Catalogue");
-  for (const id of ["gallery-link","list-link","explore-link"]) $(id).removeAttribute("aria-current");
-  $(view ? "explore-link" : galleryMode ? "gallery-link" : "list-link").setAttribute("aria-current","page");
+  $("catalogue").setAttribute("aria-label", galleryMode ? "Media gallery" : "Catalogue");
+  for (const id of ["gallery-link","list-link","explore-link","updates-link"]) $(id).removeAttribute("aria-current");
+  const tab = view === "updates" ? "updates-link" : view ? "explore-link" : galleryMode ? "gallery-link" : "list-link";
+  $(tab).setAttribute("aria-current","page");
   for (const tab of document.querySelectorAll(".views a")) {
     if (tab.hash === "#" + view) tab.setAttribute("aria-current","page");
     else tab.removeAttribute("aria-current");
@@ -312,7 +327,8 @@ function render(next = 1, save = true) {
     $("linked").checked = false;
     render();
   }));
-  explore(view,results,capture);
+  updates.render(capture,view === "updates",filters.release_date);
+  explore(view === "updates" ? "" : view,results,capture);
   $("rows").replaceChildren();
   $("pages").replaceChildren();
   $("pages").hidden = !total;
@@ -348,6 +364,8 @@ function render(next = 1, save = true) {
     }
     const main = node("span",undefined,"main");
     const title = node("span",r.title,"name");
+    const badge = updates.badge(r);
+    if (badge) title.prepend(badge);
     const meta = [r.incident_location,r.incident_date].filter(v => known(v) !== "Unknown");
     if (Object.hasOwn(capture.files,basename(r))) meta.push("Drive copy");
     const connections = Object.keys(capture.related[r.id] || {}).length;
@@ -484,6 +502,8 @@ function about() {
     node("h3","Search and export"),
     node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select VIRIN or DVIDS ID to search only that identifier.'),
     node("p","Select formats above the search box. Choices within a filter use OR. Different filters use AND. Date ranges include both endpoints. Unknown incident dates are excluded from incident ranges. Copy link saves the snapshot, search, filters, order and page."),
+    node("h3","Updates"),
+    node("p","NEW marks records added since the previous reviewed snapshot, or the newest release in the first snapshot. UPDATED marks changes to an existing record or its indexed file. Monitoring leads stay separate until reviewed."),
     node("h3","Explore"),
     node("p","Map markers use approximate regions. Choose a location to see the matching records. Timeline counts a range by its first year. Statistics count records by agency, release and format, and each distinct file once for storage."),
     node("h3","Media gallery"),
@@ -515,13 +535,13 @@ function serialize(rows,format) {
   if (format === "json") return JSON.stringify(rows,null,2);
   return [fields.join(","),...rows.map(r => fields.map(f => csvCell(r[f])).join(","))].join("\n") + "\n";
 }
-function download(format) {
-  const blob = new Blob([serialize(results,format)],{
+function download(format, rows = results, name = "uap") {
+  const blob = new Blob([serialize(rows,format)],{
     type: format === "json" ? "application/json" : "text/csv;charset=utf-8"
   });
   const a = node("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "uap-" + capture.info.date + "-" + results.length + "." + format;
+  a.download = name + "-" + capture.info.date + "-" + rows.length + "." + format;
   document.body.append(a);
   a.click();
   a.remove();

@@ -417,6 +417,62 @@ async function check() {
     await explorer.close();
     console.log("PASS map clusters and zoom, statistics, timeline, shared filters and narrow screens");
 
+    const updates = await browser.newPage({reducedMotion:"reduce"});
+    const updateErrors = [];
+    updates.on("pageerror",e=>updateErrors.push(e.message));
+    await updates.goto(juneURL);
+    await updates.locator("#updates-link").click();
+    await updates.locator("#updates-panel").waitFor();
+    assert.equal(await updates.locator("link[rel=alternate]").getAttribute("href"),"feed.xml");
+    assert.equal(await updates.locator(".release-choice").count(),2);
+    for (const width of [320,390,800,1280]) {
+      await updates.setViewportSize({width,height:900});
+      assert.ok(await updates.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+        [...document.querySelectorAll("#updates-panel,nav,.check-report,.release-panel")].every(el=>el.scrollWidth<=el.clientWidth+1)));
+    }
+    const file = updates.waitForEvent("download");
+    await updates.locator(".release-panel .exports button").last().click();
+    const records = JSON.parse(await fs.readFile(await (await file).path(),"utf8"));
+    assert.equal(records.length,64);
+    assert.ok(records.every(r=>r.release_date==="5/22/26"));
+    await updates.locator(".release-choice").first().click();
+    assert.equal(await updates.locator("#count").innerText(),"64 records");
+    await updates.reload();
+    assert.equal(await updates.locator("#rows .change-badge").count(),12);
+    await updates.locator(".record").first().click();
+    await updates.keyboard.press("Escape");
+    await updates.waitForURL(url=>url.hash==="#updates" && !url.searchParams.has("record"));
+    await updates.locator(".release-choice").last().click();
+    assert.equal(await updates.locator("#count").innerText(),"158 records");
+    assert.equal(await updates.locator("#rows .change-badge").count(),0);
+    // Exercise the comparison UI with a synthetic earlier edition in memory.
+    await updates.evaluate(()=>{
+      const earlier=structuredClone(capture);
+      earlier.info.date="2026-05-01";
+      snapshots.push(earlier);
+      document.getElementById("snapshot").add(new Option("Earlier",String(snapshots.length-1)));
+      window.ARCHIVE_HISTORY[capture.info.date][earlier.info.date]=[
+        {status:"Modified",id:capture.rows[0].id,title:capture.rows[0].title,fields:["agency"]},
+        {status:"Removed",id:earlier.rows[1].id,title:earlier.rows[1].title,fields:[]}
+      ];
+      document.getElementById("snapshot").value=String(snapshots.length-1);
+      selectSnapshot();
+      document.getElementById("snapshot").value=String(snapshots.findIndex(s=>s.info.date==="2026-06-05"));
+      selectSnapshot();
+    });
+    assert.equal(await updates.locator(".release-panel details").count(),3);
+    const delta = updates.waitForEvent("download");
+    await updates.locator(".release-panel .exports button").first().click();
+    const csv = await fs.readFile(await (await delta).path(),"utf8");
+    assert.ok(csv.includes(",Modified,") && csv.includes(",Removed,"));
+    await updates.locator(".release-panel summary").last().click();
+    await updates.locator(".release-panel details").last().locator("a").click();
+    await updates.waitForURL(url=>url.searchParams.get("snapshot")==="2026-05-01");
+    assert.ok(await updates.locator("#detail").isVisible());
+    assert.deepEqual(updateErrors,[]);
+    await updates.close();
+    console.log("PASS updates, release selection, comparison exports and historical record links");
+
     // Run the 8-second timers using Playwright's controlled clock.
     const auto = await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"no-preference"});
     await auto.clock.install();

@@ -75,6 +75,12 @@ let checks = """
  exploreView('statistics');
  check(document.querySelector('.metrics dd').textContent==='221','unique file count');
  document.querySelector('.stat-bar').click();check(results.length===131,'agency filter');
+ history.replaceState(null,"",location.pathname+"?snapshot=2026-06-05#updates");syncRoute();
+ check(!id('updates-panel').hidden && id('analysis').hidden,'updates view');
+ check(id('updates-panel').scrollWidth<=id('updates-panel').clientWidth+1,'updates overflow');
+ document.querySelector('.release-choice').click();
+ check(results.length===64 && document.querySelectorAll('#rows .change-badge').length===12,'new release');
+ check(document.querySelector('.check-report progress').max>0,'check report');
  return report.concat('all UI checks passed');
 })()
 """

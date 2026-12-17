@@ -10,11 +10,15 @@
   <link rel="stylesheet" href="web/archive.css">
   <link rel="stylesheet" href="web/media.css">
   <link rel="stylesheet" href="web/explore.css">
+  <link rel="stylesheet" href="web/updates.css">
+  <link rel="alternate" type="application/atom+xml" title="UFO / UAP Archive · Reviewed records" href="feed.xml">
   <script defer src="web/data.js"></script>
   <script defer src="web/navigation.js"></script>
   <script defer src="web/carousel.js"></script>
   <script defer src="web/media.js"></script>
   <script defer src="web/explore.js"></script>
+  <script defer src="web/history.js"></script>
+  <script defer src="web/updates.js"></script>
   <script defer src="web/archive.js"></script>
 </head>
 <body id="gallery">
@@ -25,6 +29,7 @@
       <a id="list-link" aria-current="page" href="#catalogue">Catalogue</a>
       <a id="gallery-link" href="#gallery">Gallery</a>
       <a id="explore-link" href="#map">Explore</a>
+      <a id="updates-link" href="#updates">Updates</a>
       <button id="sources" aria-label="Research guide"><span>Research </span>Guide</button>
       <button id="about">About</button>
       <a href="https://github.com/bormaxi8080/dow-ufo-archive" target="_blank" rel="noopener">GitHub ↗</a>
@@ -37,7 +42,7 @@
     <section class="intro" aria-labelledby="title">
       <div class="intro-copy">
         <div class="overline"><i></i> US government records</div>
-        <h1 id="title"><b class="list-only">UFO <span>/</span> UAP Archive</b><b class="gallery-only">Media gallery</b><b class="explore-only">Explore the archive</b></h1>
+        <h1 id="title"><b class="list-only">UFO <span>/</span> UAP Archive</b><b class="gallery-only">Media gallery</b><b class="explore-only">Explore the archive</b><b class="updates-only">Archive updates</b></h1>
         <p id="summary" class="list-only"></p>
         <p class="gallery-only">Browse source footage, audio, photographs and documents. Select one or more formats to narrow your search.</p>
         <div class="actions">
@@ -65,6 +70,10 @@
         <a href="#timeline">Timeline</a>
         <a href="#statistics">Statistics</a>
       </div>
+      <div class="updates-only subscribe">
+        <a class="open" href="feed.xml">Subscribe via Atom ↗</a>
+        <a href="https://github.com/bormaxi8080/dow-ufo-archive/actions/workflows/monitor.yml" target="_blank" rel="noopener noreferrer">Check history ↗</a>
+      </div>
       <div class="breakdown">
         <svg id="chart" viewBox="0 0 200 200" role="img" aria-label="Records by format"></svg>
         <div class="legend">
@@ -74,6 +83,7 @@
       </div>
     </section>
     <p id="route-status" class="route-status" role="status" hidden></p>
+    <section id="updates-panel" aria-label="Archive updates" hidden></section>
     <section id="catalogue" aria-label="Catalogue">
       <div class="tools">
         <div class="search">

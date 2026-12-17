@@ -59,7 +59,7 @@ const explore = require("../web/explore.js");
 const sample = snapshots.find(s => s.info.date === "2026-06-05");
 
 test("analysis views survive shared results and record links", () => {
-  for (const view of ["map","timeline","statistics"]) {
+  for (const view of ["map","timeline","statistics","updates"]) {
     const state = readSelection(base + "?location=Syria&sort=newest&page=2#" + view);
     assert.equal(state.view,view);
     const url = selectionURL(base,sample.info.date,state);
@@ -109,6 +109,16 @@ test("selection totals deduplicate file bytes without losing either source recor
   assert.deepEqual(summarize([]),{files:0,bytes:0,missing:0,dated:0,linked:0});
   assert.equal(summarize([{id:"other",download_path:"other.pdf",download_bytes:null}]).missing,1);
 });
+test("reviewed comparisons take precedence over the initial release badges",()=>{
+  const {labels}=require("../web/updates.js");
+  const initial=labels(sample.rows,undefined,"5/22/26");
+  assert.equal(initial.size,64);
+  assert.ok([...initial.values()].every(v=>v==="NEW"));
+  assert.equal(labels(sample.rows,[],"5/22/26").size,0);
+  const badges=labels(sample.rows,[{id:"A",status:"Added"},{id:"B",status:"Modified"},{id:"C",status:"Removed"}]);
+  assert.deepEqual([...badges],[["A","NEW"],["B","UPDATED"]]);
+});
+
 test("bad page numbers use the first page", () => {
   for (const page of ["-1","NaN","0","2.5","1e100"]) assert.equal(readSelection(base+"?page="+page).page,1);
 });

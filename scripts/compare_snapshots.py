@@ -1,9 +1,12 @@
 """Compare two public captures by record ID, with optional mirror evidence."""
 import argparse
+import csv
+import io
 import json
 from collections import defaultdict
 from pathlib import Path
 
+from export_csv import cell
 from validate_snapshot import read, validate
 
 # Ignore crawl timing, pagination and run-state differences.
@@ -91,12 +94,44 @@ def compare(before, after, old_files=None, new_files=None):
     return report
 
 
+def change_rows(report, before, after):
+    """One row per affected ID, including confirmed attachment changes."""
+    left, right = ({r["id"]: r for r in s["documents"]} for s in (before, after))
+    changed = {row["id"]: list(row["fields"]) for row in report["changed_records"]}
+    hashes = set((report["file_comparison"] or {}).get("different_hashes", []))
+    for key in sorted(left.keys() & right.keys()):
+        name = Path(right[key]["download_path"]).name
+        if name in hashes and name == Path(left[key]["download_path"]).name:
+            changed.setdefault(key, []).append("mirror.sha256")
+    for status, keys in [("Added", report["added_ids"]), ("Modified", sorted(changed)),
+                         ("Removed", report["removed_ids"])]:
+        for key in keys:
+            record = (left if status == "Removed" else right)[key]
+            yield {"status": status, "id": key, "title": record["title"],
+                   "fields": changed.get(key, [])}
+
+
+def change_csv(report, before, after):
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(["from", "to", "status", "id", "title", "fields"])
+    for row in change_rows(report, before, after):
+        writer.writerow(cell(v) for v in (report["from"], report["to"], row["status"],
+                                         row["id"], row["title"], ", ".join(row["fields"])))
+    return output.getvalue()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("--mirrors", type=Path, nargs=2, metavar=("OLD", "NEW"))
+    parser.add_argument("--format", choices=["json", "csv"], default="json")
     args = parser.parse_args()
     mirrors = [read(p)["files"] for p in args.mirrors] if args.mirrors else []
-    report = compare(read(args.before), read(args.after), *mirrors)
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    before, after = read(args.before), read(args.after)
+    report = compare(before, after, *mirrors)
+    if args.format == "csv":
+        print(change_csv(report, before, after), end="")
+    else:
+        print(json.dumps(report, ensure_ascii=False, indent=2))

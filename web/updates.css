@@ -1,0 +1,50 @@
+body:not(.updating) .updates-only,.updating .list-only,.updating #chart,.updating .legend h2{display:none}
+.updating .intro{grid-template-areas:"copy subscribe" "copy breakdown";grid-template-columns:1fr auto;align-items:center;gap:12px;padding:28px 0}
+.updating h1{font-size:clamp(32px,4vw,50px);margin:10px 0}
+.updating .actions{margin-top:16px}
+.subscribe{grid-area:subscribe;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.updating .legend{max-width:none}
+.updating #types{display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between}
+.updating #types button{width:auto;padding:6px 4px;gap:6px;font-size:13px}
+#updates-panel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
+#updates-panel>div{padding:22px 24px;border-radius:12px;background:var(--panel);border:1px solid #344548;font-size:14px;overflow-wrap:anywhere;min-width:0}
+#updates-panel h2{font-size:21px}
+#updates-panel h3{font-size:16px;border-top:1px solid #344548;padding-top:15px;margin:18px 0 8px}
+.update-note{font-size:14px;line-height:1.5;color:var(--mute);margin:6px 0 12px}
+.release-choice{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:15px;margin:10px 0;border:1px solid #425457;border-radius:8px;background:#10191c;text-align:left}
+.release-choice strong{font:14px var(--mono);color:var(--lime)}
+.release-choice:hover,.release-choice[aria-pressed=true]{border-color:var(--lime);background:#233528}
+.availability{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:14px}
+.availability strong{font:14px var(--mono)}
+.availability progress{width:100%;height:8px;display:block;grid-column:1/-1;accent-color:#80c6fe;border:0;background:#344548;border-radius:4px}
+.availability progress::-webkit-progress-bar{background:#344548;border-radius:4px}
+.availability progress::-webkit-progress-value{background:#80c6fe;border-radius:4px}
+.review .update-note:last-child{margin-bottom:0}
+.release-panel select{background:#10191c;border:1px solid #425457;padding:8px;border-radius:6px}
+.release-panel details{margin-top:8px}
+.release-panel summary{cursor:pointer;color:var(--lime)}
+.release-panel details a{display:block;color:var(--text);margin:8px 0}
+.release-panel .exports{margin:12px 0}
+.change-badge{display:inline-block;padding:3px 5px;background:#314a33;color:var(--lime);font:600 10px var(--mono);border-radius:4px;margin-right:7px;vertical-align:2px}
+@media(max-width:1150px){
+  nav{gap:13px}
+  .brand small,.brand span{display:none}
+}
+@media(max-width:945px){
+  .top{flex-wrap:wrap;min-height:62px;padding:10px 0;gap:4px}
+  nav{order:1;width:100%;justify-content:space-between;gap:7px}
+  .updating .intro{display:block;padding:20px 0}
+  .subscribe{margin:18px 0 10px}
+  .updating .breakdown{margin-top:8px}
+}
+@media(max-width:780px){
+  #updates-panel:not([hidden]){grid-template-columns:1fr;gap:12px}
+  #updates-panel>div{padding:16px}
+  .updating #types button{padding:6px 1px;gap:4px;font-size:12px}
+}
+@media(max-width:565px){
+  nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;gap:4px}
+  nav a,nav button{font-size:12px}
+  #sources span{display:none}
+  .subscribe,.subscribe .open{font-size:12px}
+}

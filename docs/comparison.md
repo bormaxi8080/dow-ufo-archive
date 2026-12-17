@@ -8,6 +8,7 @@ Use the following once you have a second portable schema 2 JSON. Both inputs mus
 
 ```sh
 python3 scripts/compare_snapshots.py data/2026-06-05.json newer.json > changes.json
+python3 scripts/compare_snapshots.py data/2026-06-05.json newer.json --format csv > changes.csv
 python3 scripts/compare_snapshots.py data/2026-06-05.json newer.json \
   --mirrors data/mirror/2026-06-05.json newer-mirror.json > changes-with-files.json
 ```
@@ -17,5 +18,9 @@ python3 scripts/compare_snapshots.py data/2026-06-05.json newer.json \
 - **Changed records** list metadata fields, source links and original columns that differ. Timing, download status and ordering are ignored. Look up the same ID in both files to inspect the values.
 - **Added and removed paths** count stored filenames, independent of how many catalogue entries refer to them.
 - **File comparison** is null unless you supply both mirror inventories. Hashes are compared only for matching paths in both inventories. Differences in coverage are reported separately. A different hash establishes a byte change, even if the size is unchanged. Investigate the cause separately.
+
+The default JSON report retains the full ID, path, rename and file comparison. CSV gives one row per affected record with `from`, `to`, `status`, `id`, `title` and `fields`. When both inventories are supplied, a SHA-256 change on the same path adds `mirror.sha256` to the affected records. Text cells beginning with a spreadsheet formula character are escaped.
+
+The [Updates page](https://bormaxi8080.github.io/dow-ufo-archive/#updates) uses the same comparison for every pair of published snapshots. Pick the newer edition in Snapshot and choose an earlier one under Snapshot comparison. The CSV and JSON downloads cover the entire comparison, independent of catalogue filters. Removed records link to their earlier snapshot. A release date within a snapshot cannot establish that a record was removed.
 
 For an offline control, compare the June 5 file to itself. There should be no record or path changes. Tests simulate a changed summary, URL, record ID, file hash and missing mirror entry without modifying the published archive.
