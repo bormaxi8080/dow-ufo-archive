@@ -91,7 +91,15 @@ You can search and download the archive for free. If it helps your research, a c
 
 ## Related projects
 
-**[UAP Trace](https://uaptrace.org/)** profiles researchers in UAP, antigravity and related fields. Its searchable registry includes source citations and a timeline of documented deaths and disappearances.
+| Preview | Archive or registry |
+|---|---|
+| <a href="https://war-gov-ufo-release-1.vercel.app/"><img src="img/related/pursue-archive.webp" width="172" alt="Archive folder with redacted pages and a radar sweep"></a> | **[PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/)**<br>Search three 2026 releases from war.gov by agency, location or keyword. The June 12 release extends beyond this archive’s June 5 snapshot. |
+| <a href="http://ufoevidence.org/"><img src="img/related/ufo-evidence.webp" width="172" alt="Film camera and photographs of a night sky"></a> | **[UFO Evidence](http://ufoevidence.org/)** · HTTP<br>Browse historical UFO photographs, case summaries and eyewitness reports, with articles organized by topic. |
+| <a href="https://uaptrace.org/"><img src="img/related/uap-trace.webp" width="172" alt="Researcher profile card with a timeline"></a> | **[UAP Trace](https://uaptrace.org/)**<br>Explore profiles of researchers in UAP, antigravity and related fields, with citations and a timeline of documented deaths and disappearances. |
+
+*The three preview images are AI-generated illustrations. Each project maintains its own collection.*
+
+### Other visualizations
 
 | [![ʻOumuamua among star trails](img/eso1737b.jpg)](https://github.com/bormaxi8080/ouamuamua) | [![Stylized observation map](img/sightings.svg)](https://github.com/wlouie1/UFO-Sightings) |
 |---|---|
@@ -99,6 +107,6 @@ You can search and download the archive for free. If it helps your research, a c
 
 Photograph © [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Illustration credits](img/CREDITS.md)
 
-These projects maintain separate collections. The government snapshot uses only the Department of War catalogue. [Browse related archives, studies and reporting systems](docs/sources.md).
+The government snapshot uses only the Department of War catalogue. [Browse related archives, studies and reporting systems](docs/sources.md).
 
 [Project history](https://github.com/bormaxi8080/bormaxi8080/blob/main/CHANGELOG.md#jun-2026--ufo-archive-structured-research-dataset) · [OSINT tools and datasets](https://osintech.substack.com/) · [Technical walkthrough](https://www.linkedin.com/in/osintech/)

@@ -285,7 +285,7 @@ function guide() {
     lastGroup = s.group;
     content.append(link(s.name,s.url),node("p",s.note));
   }
-  content.append(node("h3","Related projects"), $("related").querySelector("p").cloneNode(true));
+  content.append(node("h3","Related projects"), $("related").querySelector(".related-cards").cloneNode(true));
   for (const [name,url,image] of [
     ["1I/ʻOumuamua Investigations","bormaxi8080/ouamuamua","eso1737b.jpg"],
     ["UFO Sightings · interactive map","wlouie1/UFO-Sightings","sightings.svg"]]) {

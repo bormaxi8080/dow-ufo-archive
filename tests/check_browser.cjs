@@ -38,14 +38,28 @@ async function check() {
       assert.equal(await page.locator(".record").count(),12);
       assert.match(await page.locator("#coverage").textContent(),/221 of 221/);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"horizontal overflow at "+width);
-      const trace = 'a[href="https://uaptrace.org/"]';
-      const related = page.locator("#related p");
-      assert.ok(await related.locator(trace).isVisible());
-      assert.match(await related.textContent(), /UAP Trace.*researchers/);
+      const projects = [
+        ["PURSUE Archive", "https://war-gov-ufo-release-1.vercel.app/"],
+        ["UFO Evidence", "http://ufoevidence.org/"],
+        ["UAP Trace", "https://uaptrace.org/"]
+      ];
+      async function checkProjects(container) {
+        const cards = page.locator(container + " .related-cards");
+        assert.equal(await cards.locator("a").count(), projects.length);
+        for (const [name, url] of projects) {
+          const card = cards.locator('a[href="' + url + '"]');
+          assert.ok(await card.isVisible(), name);
+          assert.ok((await card.textContent()).includes(name));
+          assert.ok((await card.locator("span").last().innerText()).length > 50);
+          assert.equal(await card.getAttribute("target"), "_blank");
+          assert.equal(await card.getAttribute("rel"), "noopener noreferrer");
+          await card.locator("img").evaluate(img => img.decode());
+        }
+        assert.ok(await cards.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+      }
+      await checkProjects("#related");
       await page.locator("#sources").click();
-      const guideEntry = page.locator("#content p").filter({has: page.locator(trace)});
-      assert.ok(await guideEntry.isVisible());
-      assert.equal(await guideEntry.textContent(), await related.textContent());
+      await checkProjects("#content");
       await page.locator("#close").click();
       await page.locator("#detail").waitFor({state:"hidden"});
       // Verify external destinations without contacting the payment service.
