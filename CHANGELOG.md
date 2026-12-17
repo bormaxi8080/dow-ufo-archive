@@ -11,6 +11,7 @@ Dates use UTC. Each release has a matching Git tag. Major versions change the pu
 - Indexed 601 distinct attachments across two Google Drive folders. The new folder adds 381 files, including a replacement for D042. The inventory reuses 220 verified June links.
 - Added 295 PDF first pages, 59 video posters and 16 image previews. Existing image previews can be reused across captures when the record ID and source digest match.
 - Updated the offline catalogue, CSV export, Atom feed and snapshot comparison. Added checks for the archived CSV, both Drive folders and a second independent CSV fallback for monitoring.
+- Bundled the [December 17 availability check](https://github.com/bormaxi8080/dow-ufo-archive/actions/runs/50018825280). All 601 Drive viewers and 155 original MP4 links responded. The 446 original PDF and image requests were restricted.
 
 ## 1.5.0 — 2026-12-17
 
