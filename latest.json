@@ -1,0 +1,20 @@
+{
+  "snapshot": "2026-06-05",
+  "checked": "2026-12-17T07:25:14Z",
+  "run": "50000472746",
+  "source": {
+    "http": 403,
+    "state": "unavailable"
+  },
+  "links": {
+    "original": {
+      "restricted": 136,
+      "reachable": 85
+    },
+    "drive": {
+      "reachable": 221
+    }
+  },
+  "indexed": 221,
+  "files": 221
+}
