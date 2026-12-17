@@ -40,6 +40,10 @@ Keep preview files separate from the attachment inventory. For a new video, use 
 
 See the [PDF extraction guide](docs/pdf-search.md) for the macOS toolchain, cache, coverage report and portable TXT archive. Refresh the PDF index after changes to the set of attachments. Review page quality before publishing. Commit the index and report together.
 
+## Preserve a release
+
+Run `python3 scripts/preserve.py catalogue` to validate the combined inventory, dated checksums, flat exports and OCR coverage. Follow the [recovery guide](docs/preservation.md) to create a versioned backup on a separate device. Keep backup storage outside the checkout.
+
 ## Check a release
 
 ```sh

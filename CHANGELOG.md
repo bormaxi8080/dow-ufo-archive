@@ -4,6 +4,13 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.9.0 — 2026-12-17
+
+- Added an offline backup and recovery command for the committed project, dated inventories, original catalogue CSV, OCR bundle and attachments from both snapshots.
+- Store identical files once by SHA-256. Preserve separate versions of changed documents and reconstruct each dated folder with its original filenames.
+- Added checksum verification during backup and restore, a release manifest with a separate receipt, and recovery tests for corrupt data, incomplete inputs and existing destinations.
+- Scheduled weekly repository validation, including CSV regeneration checks, OCR coverage and the cross-snapshot inventory. Offline disks are checked locally.
+
 ## 1.8.0 — 2026-12-17
 
 - Added My research with snapshot-specific bookmarks, named collections, autosaved notes and a history of the last 100 distinct records. History can be paused or cleared.

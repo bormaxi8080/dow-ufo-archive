@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 0'
 
 permissions:
   contents: read
@@ -19,6 +21,7 @@ jobs:
       - name: Verify metadata and checksums
         run: |
           python3 scripts/validate_snapshot.py
+          python3 scripts/preserve.py catalogue
           for manifest in data/mirror/*.sha256; do
             python3 scripts/validate_snapshot.py --require-complete --date "$(basename "$manifest" .sha256)"
           done

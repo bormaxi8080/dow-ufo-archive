@@ -88,6 +88,10 @@ The arrows in the record viewer follow the filtered order across page boundaries
 
 The [video stills, document thumbnails and photographs](img/CREDITS.md#media-gallery) are bundled with the offline edition. Playing a recording, loading an original file or opening a Drive preview requires a connection.
 
+## Backup and recovery
+
+[Create, verify or restore an offline backup](docs/preservation.md). Both snapshots reference **602 distinct attachments** totalling 24,815,598,935 bytes. The backup also includes the site, the archived input CSV and [417 text files with a source hash index](https://drive.google.com/file/d/1C4Az83LHgOzxzmDAtJHMMf5jvOZwan51/view?usp=drivesdk). Personal research data stays in the browser. Use **My research → Download backup** to save it separately.
+
 ## Get the data
 
 The complete **metadata snapshot** is [available as raw JSON](https://raw.githubusercontent.com/bormaxi8080/dow-ufo-archive/main/data/2026-12-17.json). No account or crawler is required. It uses Oriol schema 2. Keep the JSON beside the `war_gov_ufo_asset_archive/` directory to resolve local paths.
@@ -153,7 +157,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.8.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.8.0/data/2026-12-17.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.9.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.9.0/data/2026-12-17.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 
