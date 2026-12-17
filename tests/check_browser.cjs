@@ -158,7 +158,7 @@ async function check() {
       await page.locator("#detail").waitFor({state:"hidden"});
       // Existing filtering, links, and the catalogue remain available.
       await page.locator("#search").fill("Apollo 12");
-      const selection = page.url();
+      const selection = await page.evaluate(() => location.href);
       assert.equal(new URL(selection).searchParams.get("q"), "Apollo 12");
       assert.ok(await page.locator(".record").count()>0);
       const entry=page.locator(".record").first();
@@ -219,7 +219,7 @@ async function check() {
     await june.locator("#linked").check();
     await june.selectOption("#sort","title");
     await june.locator("#pages button").last().click();
-    const sharedURL = june.url();
+    const sharedURL = await june.evaluate(() => location.href);
     const ids = () => june.locator(".record").evaluateAll(links => links.map(a => new URL(a.href).searchParams.get("record")));
     const before = await ids();
     assert.equal(new URL(sharedURL).searchParams.get("page"),"2");
@@ -232,9 +232,9 @@ async function check() {
     assert.equal(await june.locator("#sort").inputValue(),"title");
     assert.ok(await june.locator("#linked").isChecked());
     await june.goto(juneURL + "&q=DOW-UAP-D032#catalogue");
-    const listURL = june.url();
+    const listURL = await june.evaluate(() => location.href);
     await june.locator(".record").first().click();
-    const reportURL = june.url();
+    const reportURL = await june.evaluate(() => location.href);
     await june.getByRole("button",{name:"Related (3) ↓"}).click();
     const related = june.locator(".record-links a");
     assert.equal(await related.count(),3);
@@ -242,7 +242,7 @@ async function check() {
     assert.match(await june.locator("#dialog-title").textContent(),/PR031/);
     assert.equal(await related.count(),3);
     await june.goBack();
-    assert.equal(june.url(),reportURL);
+    assert.equal(await june.evaluate(() => location.href),reportURL);
     await june.goForward();
     await june.keyboard.press("Escape");
     await june.waitForURL(listURL);
@@ -335,7 +335,7 @@ async function check() {
     assert.equal(await media.locator("iframe").count(),0);
     await media.locator('[data-kind=pdf]').click();
     await media.locator('[data-kind=image]').click();
-    const photosURL = media.url();
+    const photosURL = await media.evaluate(() => location.href);
     await cards.last().click();
     await media.getByRole("button",{name:"Full screen"}).click();
     await media.locator("#detail.photo-view").waitFor();
@@ -374,18 +374,18 @@ async function check() {
     await explorer.getByRole("button",{name:"World",exact:true}).click();
     await explorer.locator(".map-pin.cluster").first().click();
     await explorer.locator(".map-places button").first().click();
-    const area = new URL(explorer.url()).searchParams.get("location");
+    const area = new URL(await explorer.evaluate(() => location.href)).searchParams.get("location");
     assert.ok(area);
     assert.ok(await explorer.evaluate(place=>results.length && results.every(r=>r.incident_location===place),area));
     await explorer.goto(juneURL+"#map");
     await explorer.locator("#analysis select").selectOption("Moon");
     assert.equal(await explorer.locator("#count").innerText(),"8 records");
     assert.equal(await mapped(),0);
-    const lunar = explorer.url();
+    const lunar = await explorer.evaluate(() => location.href);
     await explorer.locator(".record").first().click();
-    assert.equal(new URL(explorer.url()).hash,"#map");
+    assert.equal(new URL(await explorer.evaluate(() => location.href)).hash,"#map");
     await explorer.goBack();
-    assert.equal(explorer.url(),lunar);
+    assert.equal(await explorer.evaluate(() => location.href),lunar);
     await explorer.locator(".views a[href='#statistics']").click();
     await explorer.waitForSelector(".metrics");
     assert.equal(await explorer.locator("#count").innerText(),"8 records");
@@ -398,7 +398,7 @@ async function check() {
     await explorer.goto(juneURL+"#timeline");
     assert.match(await explorer.locator(".incident-label").first().textContent(),/1945/);
     await explorer.locator("#analysis select").selectOption("2025");
-    assert.ok(Number(new URL(explorer.url()).searchParams.get("page"))>1);
+    assert.ok(Number(new URL(await explorer.evaluate(() => location.href)).searchParams.get("page"))>1);
     await explorer.locator("[data-decade=Undated]").click();
     assert.equal(await explorer.locator("#count").innerText(),"65 records");
     await explorer.locator("#search").fill("no-matches-zzzz");
