@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from prepare_snapshot import ASSETS, check_private_paths
 
@@ -36,28 +36,71 @@ def valid_url(url):
     return parsed.scheme == "https" and parsed.hostname and not parsed.username
 
 
+def validate_pages(pages, docs):
+    """Compare page membership without relying on the order of the documents array."""
+    numbered = any("catalog_page_number" in row for row in docs)
+    expected = Counter()
+    for row in docs:
+        number = row.get("catalog_page_number")
+        if numbered:
+            require(type(number) is int and 1 <= number <= len(pages), "Invalid record page number")
+        expected[number, row["title"]] += 1
+
+    found = Counter()
+    numbers = set()
+    urls = {row["detail_url"]: row for row in docs}
+    for position, page in enumerate(pages, 1):
+        number = page.get("page_number", position)
+        require(type(number) is int and 1 <= number <= len(pages) and number not in numbers,
+                "Invalid or duplicate catalogue page number")
+        numbers.add(number)
+        links = page["record_links"]
+        require(isinstance(links, list) and type(page["record_count"]) is int
+                and page["record_count"] == len(links), "Inconsistent page length")
+        for link in links:
+            require(isinstance(link, dict), "Invalid catalogue page link")
+            # Oriol captures buttons with null href. Split from the right because
+            # the title itself may include bracketed callsigns.
+            text = link.get("text", "")
+            require(isinstance(text, str), "Invalid catalogue link text")
+            parts = text.rsplit(" [", 5)
+            title = (parts[0] if len(parts) == 6 else text).strip()
+            href = link.get("href")
+            if href is not None and href != "":
+                require(isinstance(href, str), "Invalid catalogue link URL")
+                row = urls.get(urljoin(page.get("source_page_url", ""), href))
+                require(row and (not text or title == row["title"]), "Catalogue link target mismatch")
+                title = row["title"]
+            found[number if numbered else None, title] += 1
+    require(found == expected, "Catalogue page links disagree with records")
+
+
 def validate(data):
     check_private_paths(data)
     require(data["schema_version"] == 2, "Unexpected schema")
     meta, docs = data["metadata"], data["documents"]
     date.fromisoformat(meta["snapshot_date"])
     pages = data["catalog_pages"]
-    require(len(pages) == meta["catalog_pages_count"], "Page count mismatch")
-    require(len(data["archive_page_links"]) == len(docs) == meta["records_count"],
-            "Record count mismatch")
-    require(all(p["record_count"] == len(p["record_links"]) for p in pages),
-            "Inconsistent page length")
-    require(sum(p["record_count"] for p in pages) == len(docs), "Page total mismatch")
+    require(type(meta["catalog_pages_count"]) is int and len(pages) == meta["catalog_pages_count"],
+            "Page count mismatch")
+    require(type(meta["records_count"]) is int and len(data["archive_page_links"]) == len(docs)
+            == meta["records_count"], "Record count mismatch")
     require(len({d["id"] for d in docs}) == len(docs), "Duplicate record ID")
     require(meta.get("archive_download_directory") in (None, ASSETS)
             and meta.get("download_directory") in (None, ASSETS), "Invalid directory")
-    require(set(data["archive_page_links"]) == {r["detail_url"] for r in docs},
+    require(Counter(data["archive_page_links"]) == Counter(r["detail_url"] for r in docs),
             "Catalogue links disagree with records")
     assets = {}
     for row in docs:
         for key in ("id", "title", "agency", "release_date"):
             require(isinstance(row[key], str) and row[key].strip(), f"Empty {key}")
-        require(re.fullmatch(r"\d{1,2}/\d{1,2}/(?:\d{2}|\d{4})", row["release_date"]), "Unexpected release date")
+        require(re.fullmatch(r"[0-9]{1,2}/[0-9]{1,2}/(?:[0-9]{2}|[0-9]{4})", row["release_date"]),
+                "Unexpected release date")
+        month, day, year = row["release_date"].split("/")
+        try:
+            date(int(year) + (2000 if len(year) == 2 else 0), int(month), int(day))
+        except ValueError as exc:
+            raise ValueError(f"Invalid release date for {row['id']}: {row['release_date']}") from exc
         require(row["document_kind"] in {"pdf", "video", "image", "audio"}, "Unknown type")
         require(isinstance(row["raw_record"], dict), "Expected original row")
         require(all(isinstance(row[k], str) for k in ("incident_date", "incident_location")),
@@ -72,9 +115,10 @@ def validate(data):
         info["ids"].append(row["id"])
         size = row.get("download_bytes")
         if size is not None:
-            require(isinstance(size, int) and size >= 0 and info["bytes"] in (None, size),
+            require(type(size) is int and size >= 0 and info["bytes"] in (None, size),
                     f"Conflicting file sizes for {name}")
             info["bytes"] = size
+    validate_pages(pages, docs)
     return assets
 
 
@@ -93,7 +137,7 @@ def inventory(path):
                 and when.utcoffset().total_seconds() == 0, "Expected UTC mirror timestamp")
     drive_ids = set()
     for name, item in mirror["files"].items():
-        require(name in assets and item["bytes"] == assets[name]["bytes"],
+        require(name in assets and type(item["bytes"]) is int and item["bytes"] == assets[name]["bytes"],
                 f"Unexpected mirror file or size for {name}")
         require(re.fullmatch("[0-9a-f]{64}", item["sha256"]), f"Invalid SHA-256 for {name}")
         require(valid_url(item["url"]) and urlsplit(item["url"]).hostname == "drive.google.com",

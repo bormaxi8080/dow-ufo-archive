@@ -52,10 +52,14 @@ class MirrorTests(unittest.TestCase):
         self.assertEqual(reconcile(self.snapshot, self.evidence, self.mirror), self.mirror)
 
     def test_checksum_list(self):
-        manifest = DATA / "mirror" / f"{STAMP}.sha256"
-        expected = drive_checksums(DATA / f"{STAMP}.json", DATA / "mirror" / f"{STAMP}.json")
-        self.assertEqual(manifest.read_text(encoding="utf-8"), expected)
-        self.assertEqual(len(expected.splitlines()), 223)
+        manifests = sorted((DATA / "mirror").glob("*.sha256"))
+        self.assertIn(DATA / "mirror" / f"{STAMP}.sha256", manifests)
+        for manifest in manifests:
+            with self.subTest(snapshot=manifest.stem):
+                snapshot = DATA / f"{manifest.stem}.json"
+                expected = drive_checksums(snapshot, manifest.with_suffix(".json"))
+                self.assertEqual(manifest.read_text(encoding="utf-8"), expected)
+                self.assertEqual(len(expected.splitlines()), len(validate(read(snapshot))) + 2)
 
     def test_follow_empty_page(self):
         session = Session([{"files": [{"id": "a"}], "nextPageToken": "one"},

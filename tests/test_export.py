@@ -16,6 +16,15 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(path.with_suffix(".csv").read_bytes(), text.encode("utf-8"))
             self.assertEqual(len(list(csv.DictReader(text.splitlines()))), len(rows))
 
+    def test_all_terms_can_match_different_columns(self):
+        data = read(DATA / "2026-06-05.json")
+        hits = list(select(data, query=" NASA   Apollo "))
+        self.assertEqual(len(hits), 13)
+        self.assertEqual(hits, list(select(data, query="apollo NASA")))
+        self.assertEqual(len(list(select(data, query="Apollo 17"))), 6)
+        self.assertEqual(len(list(select(data, query="  "))), len(data["documents"]))
+        self.assertFalse(list(select(data, query="NASA nonexistentword")))
+
     def test_summary_search(self):
         data = read(DATA / "2026-06-05.json")
         self.assertEqual(len(list(select(data, "NASA", "image"))), 6)

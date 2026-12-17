@@ -65,5 +65,70 @@
       "width": 1148,
       "height": 1200
     }
+  ],
+  "record_previews": [
+    {
+      "snapshot": "2026-06-05",
+      "record_id": "FBI-Photo-A001",
+      "preview": "img/featured/fbi-photo-a001.webp",
+      "source_sha256": "6e05171abaf2e9652035f276b683dab78bf8d0964d66bbed5022be7425bacee3",
+      "preview_sha256": "2fe77d87102304b6418fb5c7cee18d7760559603c13626a715b653b759ad97dc",
+      "width": 544,
+      "height": 368
+    },
+    {
+      "snapshot": "2026-06-05",
+      "record_id": "FBI-Photo-A002",
+      "preview": "img/featured/fbi-photo-a002.webp",
+      "source_sha256": "7f7133940153eee809eb6389316bbd1b17bcb29059685c3f2d0e2ef67c4e33b8",
+      "preview_sha256": "5830452158e29a02229e62b6ed6601ed15e434a738facdd32325a710255f425a",
+      "width": 538,
+      "height": 321
+    },
+    {
+      "snapshot": "2026-06-05",
+      "record_id": "FBI-Photo-A004",
+      "preview": "img/featured/fbi-photo-a004.webp",
+      "source_sha256": "211a0cf5a12935c616541d2536237ca50e23a00e52d035eef4d50343dc997f69",
+      "preview_sha256": "e0653fe7da5153352055367d73c68c148ce8c6118d2963c4b7fa3bd0be525f56",
+      "width": 637,
+      "height": 307
+    },
+    {
+      "snapshot": "2026-06-05",
+      "record_id": "FBI-Photo-A005",
+      "preview": "img/featured/fbi-photo-a005.webp",
+      "source_sha256": "66b9b9de53f1dc02577773bb9ddc5ca3e8519c9429c1158f6a1519e516d5a0e2",
+      "preview_sha256": "ebeed02d29732ee915eb19becb40b64f1769c4fdd35c36a5c70474b8e4547aab",
+      "width": 434,
+      "height": 322
+    },
+    {
+      "snapshot": "2026-06-05",
+      "record_id": "FBI-Photo-A008",
+      "preview": "img/featured/fbi-photo-a008.webp",
+      "source_sha256": "8554d8c9285918762503bc164a820b9a3731397c3814943e74ae5e1d98bf9c80",
+      "preview_sha256": "4aa85e02dec1ca2f87aca5a5d7481c98eb7d288af41458f6a12786fdb1285959",
+      "width": 412,
+      "height": 306
+    },
+    {
+      "snapshot": "2026-06-05",
+      "record_id": "NASA-UAP-VM002-Apollo-12-1969",
+      "preview": "img/featured/nasa-uap-vm002-apollo-12-1969.webp",
+      "source_sha256": "acaa311b10923b3a575041b3d62ea6e698d7694fdd6b91ceb4689984f7354c48",
+      "preview_sha256": "3d79796e796450625cf46153b83836d2bb911a0c9d233465a8cbecfd68164181",
+      "width": 1148,
+      "height": 1200
+    },
+    {
+      "snapshot": "2026-06-05",
+      "record_id": "NASA-UAP-VM004-Apollo-12-1969",
+      "preview": "img/featured/nasa-uap-vm004-apollo-12-1969.webp",
+      "source_sha256": "92ae47295e427519e9189d241db01823223b6c232125ea8015a603100f80b6c2",
+      "preview_sha256": "c0a359502504efc5bcb898bbaed64b5574f6d5bbd0ff32819935f0677d7fc44b",
+      "width": 1148,
+      "height": 1200
+    }
   ]
 }

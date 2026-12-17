@@ -4,11 +4,13 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
-## Unreleased
+## 1.1.1 — 2026-12-17
 
-- Replaced the generated artwork and schematic map in Related projects with FBI Photo A6, the 1952 Salem photograph, a UAP Trace screenshot and a frame from the UFO Sightings demo. Added [image credits](img/CREDITS.md#related-project-previews).
-
-- Added illustrated links to [PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/), [UFO Evidence](http://ufoevidence.org/) and [UAP Trace](https://uaptrace.org/) in the README, below the catalogue and in the research guide.
+- Aligned multi-word searches in the catalogue and Python CSV exporter. Both match all terms across fields in any order, ignoring case.
+- Fixed validation of calendar dates, page numbers, catalogue links and file sizes. CI now checks every published checksum list and its mirror coverage.
+- Flagged likely record ID changes in snapshot comparisons when a unique attachment matches. The report keeps the original added and removed IDs for review.
+- Extended offline previews to all 14 image records in the June 5 snapshot. The seven-slide gallery is unchanged. Failed original image requests now offer a direct link to the Drive copy when available.
+- Added [PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/), [UFO Evidence](http://ufoevidence.org/) and [UAP Trace](https://uaptrace.org/) to Related projects in the README, catalogue and research guide. Replaced generated artwork and the schematic map with [credited photographs and site captures](img/CREDITS.md#related-project-previews).
 
 ## 1.1.0 — 2026-12-16
 

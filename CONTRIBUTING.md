@@ -32,9 +32,14 @@ Use Python 3.10+ from the repository root. Keep raw inputs and unpublished attac
 
 ```sh
 python3 scripts/validate_snapshot.py
+for manifest in data/mirror/*.sha256; do
+  python3 scripts/validate_snapshot.py --require-complete --date "$(basename "$manifest" .sha256)"
+done
 python3 scripts/build_site.py --check
 python3 -m unittest discover -s tests
+node --test tests/test_navigation.cjs
 node --check web/archive.js
+node --check tests/check_browser.cjs
 ```
 
 On macOS with Swift, run the optional [WebKit checks](tests/check_ui.swift) from the root at desktop and phone sizes.

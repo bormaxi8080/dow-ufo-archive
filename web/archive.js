@@ -250,7 +250,8 @@ function showRecord(r) {
   if (copy) actions.append(link("Drive copy",copy.url,"open"));
   content.append(attrs,actions);
   if (r.document_kind === "image") {
-    const slide = featured?.slides.find(s => s.snapshot === capture.info.date && s.record_id === r.id);
+    const slide = featured.slides.concat(featured.record_previews || []).find(
+      s => s.snapshot === capture.info.date && s.record_id === r.id);
     if (slide) {
       const img = node("img");
       img.alt = slide.alt;
@@ -264,7 +265,11 @@ function showRecord(r) {
       const img = node("img");
       img.alt = r.title;
       img.referrerPolicy = "no-referrer";
-      img.onerror = () => img.replaceWith(node("p","The source image could not load. Try opening the file separately."));
+      img.onerror = () => {
+        const error = node("p","The original image could not load. ");
+        error.append(copy ? link("Open the Drive copy",copy.url) : link("Open the source entry",r.detail_url));
+        img.replaceWith(error);
+      };
       img.src = r.download_url;
       preview.replaceWith(img);
     },"open");

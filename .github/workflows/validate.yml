@@ -17,7 +17,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify metadata and checksums
-        run: python3 scripts/validate_snapshot.py --require-complete --date 2026-06-05
+        run: |
+          python3 scripts/validate_snapshot.py
+          for manifest in data/mirror/*.sha256; do
+            python3 scripts/validate_snapshot.py --require-complete --date "$(basename "$manifest" .sha256)"
+          done
       - name: Check offline index and JavaScript
         run: |
           python3 scripts/build_site.py --check

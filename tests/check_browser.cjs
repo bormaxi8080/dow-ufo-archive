@@ -1,6 +1,7 @@
 /* Run with: node tests/check_browser.cjs (Playwright is a test-only dependency). */
 const assert = require("node:assert/strict");
 const http = require("node:http");
+const { execFileSync } = require("node:child_process");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { chromium } = require("playwright");
@@ -35,8 +36,15 @@ async function check() {
       const status=()=>page.locator("#featured-status").textContent();
       assert.equal(await status(),"1 / 7");
       assert.equal(await page.locator("#featured-play").getAttribute("aria-label"),"Play slideshow");
-      assert.equal(await page.locator(".record").count(),12);
-      assert.match(await page.locator("#coverage").textContent(),/221 of 221/);
+      const captures = await page.evaluate(() => window.ARCHIVE.snapshots.map(s => s.info));
+      assert.equal(await page.locator("#snapshot option").count(), captures.length);
+      for (const [index, info] of captures.entries()) {
+        if (captures.length > 1) await page.selectOption("#snapshot", String(index));
+        assert.equal(await page.locator(".record").count(), Math.min(12, info.records));
+        const coverage = await page.locator("#coverage").textContent();
+        assert.ok(coverage.includes(info.mirror_files + " of " + info.files + " distinct files"));
+      }
+      if (captures.length > 1) await page.goto(base);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"horizontal overflow at "+width);
       const projects = [
         ["PURSUE Archive", "https://war-gov-ufo-release-1.vercel.app/"],
@@ -164,6 +172,32 @@ async function check() {
       console.log("PASS browser UI",width,"px: 7 slide links, previews, history, direct links, filters");
       await page.close();
     }
+
+    const june = await browser.newPage({reducedMotion:"reduce"});
+    const juneURL = base + "?snapshot=2026-06-05";
+    await june.goto(juneURL);
+    for (const query of ["NASA Apollo", "Apollo 17", "  apollo   NASA ", "Kazakhstan"]) {
+      await june.locator("#search").fill(query);
+      const expected = execFileSync("python3", ["scripts/export_csv.py", "data/2026-06-05.json", "--query", query],
+        {cwd:root, encoding:"utf8"});
+      assert.equal(await june.evaluate(() => serialize(results, "csv")), expected, query);
+    }
+    // Serve only local previews, then simulate a failed request for one original.
+    await june.route("https://www.war.gov/**", route => route.abort());
+    const images = await june.evaluate(() => capture.rows.filter(r => r.document_kind === "image").map(r => r.id));
+    for (const id of images) {
+      await june.goto(juneURL + "&record=" + encodeURIComponent(id));
+      const preview = june.locator("#content img");
+      await preview.evaluate(img => img.decode());
+      assert.ok(await preview.evaluate(img => img.naturalWidth === Number(img.getAttribute("width")) &&
+        img.naturalHeight === Number(img.getAttribute("height"))));
+    }
+    await june.getByRole("button", {name:"Load image from the source"}).click();
+    const fallback = june.getByRole("link", {name:"Open the Drive copy ↗"});
+    await fallback.waitFor({state:"visible"});
+    assert.equal(await fallback.getAttribute("href"), await june.getByRole("link", {name:"Drive copy ↗",exact:true}).getAttribute("href"));
+    await june.close();
+    console.log("PASS multi-word search, local image previews and Drive fallback");
 
     // Run the 8-second timers using Playwright's controlled clock.
     const auto = await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"no-preference"});

@@ -35,9 +35,11 @@ def featured(entries, config=None, root=ROOT):
     require(type(transition) is int and 0 <= transition <= 1000, "Invalid featured transition")
     slides = cfg.get("slides")
     require(isinstance(slides, list) and 5 <= len(slides) <= 10, "Expected 5–10 featured slides")
+    extra = cfg.get("record_previews", [])
+    require(isinstance(extra, list), "Invalid record previews")
     captures = {entry["info"]["date"]: entry for entry in entries}
     seen_records, seen_paths, enriched = set(), set(), []
-    for slide in slides:
+    for slide in slides + extra:
         require(isinstance(slide, dict), "Invalid featured slide")
         date, record_id, preview = (slide.get(k) for k in ("snapshot", "record_id", "preview"))
         require(all(isinstance(v, str) and v for v in (date, record_id, preview)), "Missing featured fields")
@@ -65,7 +67,8 @@ def featured(entries, config=None, root=ROOT):
                 "Invalid featured preview dimensions")
         enriched.append({**slide, "title": row["title"], "agency": row["agency"],
                          "alt": row["title"] + " — archive image"})
-    return {"interval_ms": interval, "transition_ms": transition, "slides": enriched}
+    return {"interval_ms": interval, "transition_ms": transition,
+            "slides": enriched[:len(slides)], "record_previews": enriched[len(slides):]}
 
 
 def build():

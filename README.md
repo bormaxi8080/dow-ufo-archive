@@ -18,9 +18,9 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 
 ## Search the catalogue
 
-[Open the interactive archive](https://bormaxi8080.github.io/dow-ufo-archive/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. External documents and image previews require a connection.
+[Open the interactive archive](https://bormaxi8080.github.io/dow-ufo-archive/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. All 14 image records have local previews. Opening original attachments and Drive copies requires a connection.
 
-- Press `/` to search. Try `Kazakhstan` or `Apollo 17`. Select one or more formats in the chart legend.
+- Press `/` to search. Try `Kazakhstan` or `Apollo 17`. The site and the Python `--query` option match every word, in any order, across the exported fields. Select one or more formats in the chart legend.
 - Filter by agency, release date, incident decade or availability on Drive. Ranges use the first year. Two-digit years use the 100 years ending in the capture year. Sixty-five entries have no usable incident date.
 - Open a row to see its original summary and file references. Export the filtered rows across all pages as CSV or flat JSON. The full snapshot below includes the original columns and collection metadata.
 
@@ -77,7 +77,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.1.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.1.0/data/2026-06-05.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.1.1. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.1.1/data/2026-06-05.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 

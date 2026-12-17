@@ -38,4 +38,4 @@ The [verified Drive checksum list](mirror/2026-06-05.sha256) is relative to the 
 
 ## Featured images
 
-[featured.json](featured.json) selects seven catalogue image records by snapshot and source ID. The local WebP previews are presentation derivatives, not additional source files. Every source SHA-256 must match the dated mirror inventory; every preview has a separate SHA-256 and dimensions. Regenerate `web/data.js` with `python3 scripts/build_site.py`; the builder rejects unknown records, duplicate slides, inconsistent hashes and invalid paths.
+[featured.json](featured.json) lists seven slideshow images in `slides` and seven additional images in `record_previews`. Together they provide offline previews for all 14 June image records. Each preview links to a record ID and snapshot, and has separate dimensions and SHA-256. The source hash must match the dated mirror. Regenerate `web/data.js` with `python3 scripts/build_site.py`. The builder rejects unknown records, duplicate previews, inconsistent hashes and invalid paths.

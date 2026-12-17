@@ -37,13 +37,15 @@ def export(rows):
 
 def select(data, agency=None, kind=None, query=""):
     validate(data)
+    terms = query.lower().split()
     for record in data["documents"]:
         row = project(record)
         if agency and row["agency"] != agency:
             continue
         if kind and row["document_kind"] != kind:
             continue
-        if query.casefold() in " ".join(str(v) for v in row.values()).casefold():
+        text = " ".join(str(v) for v in row.values() if v is not None).lower()
+        if all(term in text for term in terms):
             yield row
 
 

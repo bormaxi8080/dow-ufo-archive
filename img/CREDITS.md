@@ -20,6 +20,6 @@ These previews identify related projects. Only FBI Photo A6 is part of this arch
 
 ## Featured archive previews
 
-The seven WebP files in [featured configuration](../data/featured.json) are display derivatives of the indexed Drive copies, not new archive attachments. Before encoding, each original was checked against its indexed byte size and SHA-256. Preview hashes and dimensions are recorded separately. Images are proportionally resized to at most 1200 pixels and encoded as WebP (lossless for the FBI PNGs, quality 90 for the NASA JPEGs); no annotations are removed and no objects are retouched. The original Apollo 12 JPEG remains available unchanged above.
+The 14 WebP files in the [preview configuration](../data/featured.json) are display copies of the indexed Drive attachments. Seven also appear in the slideshow. Each source file was checked against its indexed size and SHA-256. Preview hashes and dimensions are recorded separately. FBI images use lossless WebP at their original dimensions. NASA images were scaled proportionally to 1,200 pixels on the longer side and encoded at quality 90. All original annotations and redactions remain visible.
 
 The configuration stores the record IDs and snapshot date; the [catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) links each preview to its source record, original file and Drive copy.

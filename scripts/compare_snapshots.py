@@ -1,6 +1,7 @@
 """Compare two public captures by record ID, with optional mirror evidence."""
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from validate_snapshot import read, validate
@@ -10,6 +11,43 @@ FIELDS = ("title", "agency", "document_kind", "release_date", "incident_date",
           "incident_location", "description", "raw_record", "detail_url",
           "download_url", "download_path", "media_page_url", "dvids_video_id",
           "related_document_url", "download_bytes")
+
+
+def rename_candidates(left, right, old_files, new_files):
+    """Flag possible ID changes. Never merge records that share an attachment."""
+    def index(records, files):
+        matches = defaultdict(list)
+        hashes = {}
+        for key, row in records.items():
+            name = Path(row["download_path"]).name
+            digest = (files or {}).get(name, {}).get("sha256")
+            if digest:
+                hashes[key] = digest
+                matches["sha256", digest].append(key)
+            matches["download_url", row["download_url"]].append(key)
+        return matches, hashes
+
+    old, old_hashes = index(left, old_files)
+    new, new_hashes = index(right, new_files)
+    candidates = []
+    for identity, old_ids in old.items():
+        new_ids = new.get(identity, [])
+        if len(old_ids) != 1 or len(new_ids) != 1:
+            continue
+        a, b = old_ids[0], new_ids[0]
+        if a in right or b in left or left[a]["document_kind"] != right[b]["document_kind"]:
+            continue
+        # A URL cannot override conflicting hashes or claim a record already
+        # accounted for by its hash elsewhere in a partially indexed mirror.
+        if identity[0] == "download_url":
+            if (a in old_hashes and b in new_hashes
+                    or ("sha256", old_hashes.get(a)) in new
+                    or ("sha256", new_hashes.get(b)) in old):
+                continue
+        sizes = {r["download_bytes"] for r in (left[a], right[b]) if r.get("download_bytes") is not None}
+        if len(sizes) <= 1:
+            candidates.append({"old_id": a, "new_id": b, "matched_by": identity[0]})
+    return sorted(candidates, key=lambda item: item["old_id"])
 
 
 def compare(before, after, old_files=None, new_files=None):
@@ -33,6 +71,7 @@ def compare(before, after, old_files=None, new_files=None):
         "added_ids": sorted(right.keys() - left.keys()),
         "removed_ids": sorted(left.keys() - right.keys()),
         "changed_records": changes,
+        "rename_candidates": rename_candidates(left, right, old_files, new_files),
         "added_paths": sorted(right_assets.keys() - left_assets.keys()),
         "removed_paths": sorted(left_assets.keys() - right_assets.keys()),
         "file_comparison": None,

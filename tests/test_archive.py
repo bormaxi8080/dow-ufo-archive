@@ -36,6 +36,52 @@ class CatalogueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(self.data)
 
+    def test_calendar_dates(self):
+        row = self.data["documents"][0]
+        for value in ("13/40/26", "0/1/26", "2/29/2025", "4/31/26", "12/1/0000"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "release date"):
+                row["release_date"] = value
+                validate(self.data)
+        for value in ("2/29/24", "02/29/2024"):
+            row["release_date"] = value
+            validate(self.data)
+
+    def test_invalid_page_numbers(self):
+        for number in (0, 999, True, "1", 2):
+            with self.subTest(number=number), self.assertRaisesRegex(ValueError, "page"):
+                self.data["documents"][0]["catalog_page_number"] = number
+                validate(self.data)
+
+    def test_duplicate_page_number(self):
+        self.data["catalog_pages"][1]["page_number"] = 1
+        with self.assertRaisesRegex(ValueError, "page number"):
+            validate(self.data)
+
+    def test_replaced_page_link_with_same_total(self):
+        links = self.data["catalog_pages"][0]["record_links"]
+        links[0] = links[1]
+        with self.assertRaisesRegex(ValueError, "page links"):
+            validate(self.data)
+
+    def test_page_link_target(self):
+        link = self.data["catalog_pages"][0]["record_links"][0]
+        link["href"] = self.data["documents"][0]["detail_url"]
+        validate(self.data)
+        link["href"] = self.data["documents"][1]["detail_url"]
+        with self.assertRaisesRegex(ValueError, "target mismatch"):
+            validate(self.data)
+
+    def test_duplicate_archive_link(self):
+        links = self.data["archive_page_links"]
+        links[0] = links[1]
+        with self.assertRaisesRegex(ValueError, "Catalogue links"):
+            validate(self.data)
+
+    def test_boolean_is_not_a_file_size(self):
+        self.data["documents"][0]["download_bytes"] = True
+        with self.assertRaisesRegex(ValueError, "file sizes"):
+            validate(self.data)
+
     def test_corrupt_download(self):
         with tempfile.TemporaryDirectory() as name:
             path = Path(name) / "sample"

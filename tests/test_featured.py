@@ -25,6 +25,18 @@ class FeaturedTests(unittest.TestCase):
         total = sum((ROOT / s["preview"]).stat().st_size for s in self.config["slides"])
         self.assertLess(total, 1_000_000)
 
+    def test_full_image_coverage_for_june(self):
+        date = "2026-06-05"
+        capture = next(s for s in self.entries if s["info"]["date"] == date)
+        expected = {r["id"] for r in capture["rows"] if r["document_kind"] == "image"}
+        previews = self.output["slides"] + self.output["record_previews"]
+        self.assertEqual({p["record_id"] for p in previews if p["snapshot"] == date}, expected)
+        self.assertEqual(len(expected), 14)
+
+    def test_record_previews_are_checked_like_slides(self):
+        self.reject(lambda c: c["record_previews"][0].update(source_sha256="0" * 64))
+        self.reject(lambda c: c["record_previews"].append(c["slides"][0]))
+
     def test_initial_html_uses_first_preview(self):
         first = self.config["slides"][0]
         html = (ROOT / "index.html").read_text()
