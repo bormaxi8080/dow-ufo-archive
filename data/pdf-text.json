@@ -1,0 +1,4314 @@
+{
+  "index_sha256": "508e37edceb690016ad4814a439be4392602905b3e1dc0191f7f1f3a6c3c1e7e",
+  "coverage": {
+    "2026-06-05": {
+      "documents": 122,
+      "pages": 4277,
+      "embedded": 3162,
+      "ocr": 1081,
+      "empty": 34,
+      "review": 918
+    },
+    "2026-12-17": {
+      "documents": 416,
+      "pages": 14744,
+      "embedded": 11370,
+      "ocr": 3308,
+      "empty": 66,
+      "review": 1761
+    }
+  },
+  "documents": {
+    "00afb60938d05101a62d0af41fdfc6749612fcea806d90d5a1035a9dc874afb5": {
+      "editions": {
+        "2026-12-17": "dow-uap-d12-mission-report-iraq-may-2022.pdf",
+        "2026-06-05": "dow-uap-d12-mission-report-iraq-may-2022.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "00d35350e4f29b915f8279b0c4fcbef7a29147df67a52b8a4fc37a16fd53787f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D184-AAWSAP_Talking_Paper_for_Senator_Reid_Engagement_May-2009.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "01ef9cd3d51ada517008acc3d7103db801e601b7b3516f770bf75488ca032ec8": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D209_Unresolved_UAP_Report_California-1955.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "0219dad0c0d3e75bd31e638d9e5d0d670040b96cf72236ff24c925105e9e311e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D271-US-Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "02e06cf63809e557eeb2b93072f5ab415f578e01d62d5b0d8d38d4fb88db4bc1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D218-Air_Intelligence_Information_Report_Maryland-1952.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "03b730443d7be1c67478fc26da8ed664cb48b97acdb817caca3b04fd9b9b82a8": {
+      "editions": {
+        "2026-12-17": "dow-uap-d54-mission-report-mediterranean-sea-na.pdf",
+        "2026-06-05": "dow-uap-d54-mission-report-mediterranean-sea-na.pdf"
+      },
+      "pages": 7,
+      "embedded": 1,
+      "ocr": 6,
+      "empty": 0,
+      "review": 6
+    },
+    "04195d918cf49bc4d32b050060f12dbd16bac2cb79b83e2d70b63543a1b68630": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D012_Newark-Field-Office_1952-1967.pdf"
+      },
+      "pages": 66,
+      "embedded": 32,
+      "ocr": 34,
+      "empty": 0,
+      "review": 1
+    },
+    "04684f8e8e0d9292e273b8e3152be6a22e195ce25f9c4a92b21c25b1813bd1e1": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D032_FD-302_Slow-moving-Objects_2026.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "07ab7c9a8dc590ddf2f97be9cdbaebfb9ea536e48ed11d4f2f7d550de011d029": {
+      "editions": {
+        "2026-12-17": "LLE-UAP-D002_Transcript-of-an-Unresolved-UAP-Report-Colorado-October-2023.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "087bbb392b8396590724d5eb7d39f15cac23924f8fb411723b807b2665ea9241": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D126_AAWSAP-DIRD-Advanced-Nuclear-Propulsion-for-Manned-Deep-Space-Missions-March-11-2010.pdf"
+      },
+      "pages": 37,
+      "embedded": 37,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "093ba11b5ee9beb5427afc025308bed80fef87b94ee95fe36c36e9073df0ab5d": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D252-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf"
+      },
+      "pages": 2,
+      "embedded": 0,
+      "ocr": 2,
+      "empty": 0,
+      "review": 1
+    },
+    "0a8548a845c3b45f90ee512bdfd8eac1af073072228e7e4d24e779d12025886c": {
+      "editions": {
+        "2026-12-17": "dow-uap-d8-mission-report-djibouti-2025.pdf",
+        "2026-06-05": "dow-uap-d8-mission-report-djibouti-2025.pdf"
+      },
+      "pages": 7,
+      "embedded": 1,
+      "ocr": 6,
+      "empty": 0,
+      "review": 6
+    },
+    "0a8abba4c15346fbdcd79b1a0ca8077b3d1bf79f189b0626499a5697fc524bfd": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D217-Air_Intelligence_Information_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "0c1c5adfd3ca9cebcc7e5183dbff32538376ce62f075b51756f9b822f8de9e55": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D154_Transcript-of-a-Presentation-by-Captain-Edward-J-Ruppelt-1952.pdf"
+      },
+      "pages": 19,
+      "embedded": 19,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "0c7430d1f1da11cecbcf476c4cdaf16c8ed5bceb4fce6e56b51ed93b4d386298": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D043-FD_302_Unidentified_Aerial_Object_Observation_Report-2026.pdf"
+      },
+      "pages": 11,
+      "embedded": 11,
+      "ocr": 0,
+      "empty": 0,
+      "review": 9
+    },
+    "0d53232bd0d23672c053bbdac4241e5693eae4d156b8c709e109de31191da117": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D088_US-AirForce_Analysis-of-Flying-Objects-in-the-US_101-172.pdf"
+      },
+      "pages": 210,
+      "embedded": 181,
+      "ocr": 29,
+      "empty": 0,
+      "review": 12
+    },
+    "0dc72877cdf9cc3a1645c3c9d282928922b00e8fd9ffd7b1daf66f46c72b2071": {
+      "editions": {
+        "2026-12-17": "dow-uap-d48-report-september-1996.pdf",
+        "2026-06-05": "dow-uap-d48-report-september-1996.pdf"
+      },
+      "pages": 181,
+      "embedded": 171,
+      "ocr": 10,
+      "empty": 0,
+      "review": 0
+    },
+    "0dd7855ac3c69e39a9752c53fe6ba3e851d617e28adfcbf07c3ec93907877cf7": {
+      "editions": {
+        "2026-12-17": "dow-uap-d49-launch-summary-february-2000.pdf",
+        "2026-06-05": "dow-uap-d49-launch-summary-february-2000.pdf"
+      },
+      "pages": 113,
+      "embedded": 107,
+      "ocr": 6,
+      "empty": 0,
+      "review": 1
+    },
+    "0df8c23b9c7710c849ebffc9d17edf3299e3f2876554ac8aa64bc5822e97150c": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_serial_153.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_serial_153.pdf"
+      },
+      "pages": 9,
+      "embedded": 7,
+      "ocr": 1,
+      "empty": 1,
+      "review": 6
+    },
+    "0e0f19177915bde0d6bd71630fe413a5457bdfc735c3642183e3967c61aa600f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D250-Project_Blue_Book_Case_File_Virginia-1952.pdf"
+      },
+      "pages": 19,
+      "embedded": 15,
+      "ocr": 4,
+      "empty": 0,
+      "review": 4
+    },
+    "0f898352417d0447b3720c6eda131ac0cbe7e4cf90b8d1ceab60a431fa835457": {
+      "editions": {
+        "2026-12-17": "dow-uap-d6-mission-report-arabian-gulf-2020.pdf",
+        "2026-06-05": "dow-uap-d6-mission-report-arabian-gulf-2020.pdf"
+      },
+      "pages": 7,
+      "embedded": 1,
+      "ocr": 6,
+      "empty": 0,
+      "review": 6
+    },
+    "10c11e9bf4d6686159da48e3d9388e7d3afe4ae8b1e79725ec6c63ccc491e537": {
+      "editions": {
+        "2026-12-17": "dow-uap-d50-email-correspondence-indopacom-april-2025.pdf",
+        "2026-06-05": "dow-uap-d50-email-correspondence-indopacom-april-2025.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "10e3ba274b83d7733c2f7fac755656cc427930b647f003b7a367b58f520cb078": {
+      "editions": {
+        "2026-12-17": "341_110677_numerical_file_5-2500.pdf",
+        "2026-06-05": "341_110677_numerical_file_5-2500.pdf"
+      },
+      "pages": 10,
+      "embedded": 0,
+      "ocr": 10,
+      "empty": 0,
+      "review": 1
+    },
+    "11e232f70bf9544372420107c603bf86cd3ad5d58d09bd6e5e56d6479c068d45": {
+      "editions": {
+        "2026-12-17": "EOP-UAP-D002-Memo_on_Interagency_Coordination_for_the_Recovery_of_Foreign_Materiel-May_1963.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "122ea541032e427492ba1bc11e569a3f667cdc8654fdbe08d4f52cc04039842a": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D145_AAWSAP-DIRD-Aneutronic-Fusion-Propulsion-I-November-1-2010.pdf"
+      },
+      "pages": 50,
+      "embedded": 49,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "1259083d422e420b63cfe864fa75abd6c883193d12d605ac1880d2093d8d7335": {
+      "editions": {
+        "2026-12-17": "DOS-UAP-D001_Diplomatic-Cable_Brazil_November-14-1963.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "168f927d0a316059e5548adb5903e2f3304657868c59a9e9fc7d6d1d6983bd15": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D275-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "1822564fbae08f152ad4541c8d067a6ec3b6014c4b4eb8209604e1facb5e1bb3": {
+      "editions": {
+        "2026-12-17": "dow-uap-d14-mission-report-iraq-may-2022.pdf",
+        "2026-06-05": "dow-uap-d14-mission-report-iraq-may-2022.pdf"
+      },
+      "pages": 9,
+      "embedded": 9,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "18ee158476f1203b0ce45bc1eb9b209c225e30b4181ec0fb98b338b2cc0b7591": {
+      "editions": {
+        "2026-12-17": "nasa-uap-d2-apollo-17-transcript-1972.pdf",
+        "2026-06-05": "nasa-uap-d2-apollo-17-transcript-1972.pdf"
+      },
+      "pages": 16,
+      "embedded": 16,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "1a3c2675997f3b701e14c623b33b2741c3d8764f52fd9309e1928a85e11e8ac0": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D120_AAWSAP-DIRD-Materials-for-Advanced-Aerospace-Platforms-January-12-2010.pdf"
+      },
+      "pages": 27,
+      "embedded": 27,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "1ac0068c5a4f77c1bb2029971fc5e768d84ea921e3ac3122701746e548b12f06": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D030_FD-302_Large-Triangle-with-Red-Lights_2023.pdf"
+      },
+      "pages": 3,
+      "embedded": 2,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "1ae5f177db6ecca39f3960b7f6f65cc2e97bbbba0a7bca2a0091a6902908c515": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D010-SkyWatch_Incident_Report_California-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "1bd82107a638e44f4f6011aaf6fb323bcdd36334a59980a5c19a5aad9ff69b52": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D090_Range-Fouler-Debrief_Eastern-US_2019.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "1c47e3578396b739c99755972c81de70f06d3166bd3e937b70a09a383ffb06b3": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D011-SkyWatch_Incident_Report_Florida-2024.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "1c4afdbae5c62023ed0c3cdf1272d864d851b5e178a2565ec8b744927c58c7ac": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b12.pdf",
+        "2026-06-05": "fbi-photo-b12.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "1cc91540e551bbe59900317a48457b80911869bee39abcefad45d92d01a8ac3c": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf"
+      },
+      "pages": 17,
+      "embedded": 2,
+      "ocr": 15,
+      "empty": 0,
+      "review": 3
+    },
+    "1ddd6264f57e0e606d78a8b6717bfe66599e9a729538726d9afdf94c420ac940": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D111_AAWSAP-Solicitation-and-Original-Order-September-22-2008.pdf"
+      },
+      "pages": 59,
+      "embedded": 59,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "1f6d1a95647dbd14d34534db4c71654e4b437c61a160df24fc142ef60790b730": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-018_Report_of_Unusual_Flying_Object_Sightings_and_Attendant_Scientific_Activity.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "1fe6258aa15843c8b5fba5dfc7da7b1939113201ab6710a183209c942790a6e0": {
+      "editions": {
+        "2026-12-17": "255_t_763_r1b_transcripts.pdf",
+        "2026-06-05": "255_t_763_r1b_transcripts.pdf"
+      },
+      "pages": 4,
+      "embedded": 3,
+      "ocr": 1,
+      "empty": 0,
+      "review": 2
+    },
+    "207f31090a4f187a365c552d45b1e0f3eb2aa47541dd9a8b0d1f7b5769c5d0ab": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D027_Digital-Rendering_Dark-Translucent-Triangle_2023.pdf"
+      },
+      "pages": 5,
+      "embedded": 0,
+      "ocr": 0,
+      "empty": 5,
+      "review": 5
+    },
+    "21f1dfda6f9e1e8e605eb44254052d7ae7446becea06347f2350b1a9bf4bc8a3": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D125_AAWSA-DIRD-Inertial-Electrostatic-Confinement-Fusion-March-10-2010.pdf"
+      },
+      "pages": 72,
+      "embedded": 72,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "21fa15c3f23e131d4998947f6cdba50e6d014b35a8242abddc6e1869a797c86d": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D132_AAWSAP-DIRD-Advanced-Space-Propulsion-Based-on-Vacuum-Spacetime Metric-Engineering-March-29-2010.pdf"
+      },
+      "pages": 17,
+      "embedded": 17,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "224275259e7e168019c69abd955f80ee6417649a47c5036e4783e0969e863c43": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D131_AAWSAP-DIRD-The-Role-of-Superconductors-in-Gravity-Research-March-23-2010.pdf"
+      },
+      "pages": 16,
+      "embedded": 16,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "22528109268e1ed19d3a10f35d91b66077b674315c283e3ba6e3714743c41f4f": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D001_FD-302_Unresolved-UAP-Report_ColoradoSprings_2022.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "23482936d9dbf8dee014f3b0e1e12462731e617894c724aca6bcb688a01e277c": {
+      "editions": {
+        "2026-12-17": "38_143685_box7_incident_summaries_101-172.pdf",
+        "2026-06-05": "38_143685_box7_incident_summaries_101-172.pdf"
+      },
+      "pages": 178,
+      "embedded": 37,
+      "ocr": 141,
+      "empty": 0,
+      "review": 18
+    },
+    "23c76f92be6a04417373771a12229c0a6857b9769086989c1b5e459afb5c3e52": {
+      "editions": {
+        "2026-12-17": "nasa-uap-d5-apollo-17-crew-debriefing-for-science-1973.pdf",
+        "2026-06-05": "nasa-uap-d5-apollo-17-crew-debriefing-for-science-1973.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "24438d15d989c8b1dc90087c6babd258981a3a1bc16d8fd17e0e44d366561da7": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D004_FD-1057-02_Northeastern-US_2024.pdf"
+      },
+      "pages": 3,
+      "embedded": 2,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "249cd9f5b85c4a92dc819d65e1dad180744479d1c8a68ebbc202ade66facbcbb": {
+      "editions": {
+        "2026-12-17": "DOE-UAP-D005_Pantex-Unidentified-Object-Incident-Report_2015.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "2513f749fba8ed9d4110e16f60f1d44e9135e62207a606a6339799192362b382": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D258-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 0
+    },
+    "25347be573c26bce89d41140bb4b03a7ac5a3972b5097bd1f96ab50688e8b6c6": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D216- Air_Intelligence_Information_Report_Washington_ DC-1952.pdf"
+      },
+      "pages": 7,
+      "embedded": 2,
+      "ocr": 5,
+      "empty": 0,
+      "review": 0
+    },
+    "2539850305227baf0b3bb487cbf41f5834eca2b188dc2d65849fdb06b683bd13": {
+      "editions": {
+        "2026-12-17": "59_64634_711.5612_7-2852.pdf",
+        "2026-06-05": "59_64634_711.5612_7-2852.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "2565433b0ac938d6123c611be75b30ec6cf99c192e71dbf4ef53c40a6852ca00": {
+      "editions": {
+        "2026-12-17": "dow-uap-d57-mission-report-gulf-of-aden-september-2020.pdf",
+        "2026-06-05": "dow-uap-d57-mission-report-gulf-of-aden-september-2020.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "257e2388f838975fcee0b00a381059e903e64018b7aafb7a12e5392437154f5f": {
+      "editions": {
+        "2026-12-17": "059uap00013.pdf",
+        "2026-06-05": "059uap00013.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "2591290fb5d0d89adc126b967246a9261ac85b627d0c1b348ab8190fba00abf3": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D136_AAWSAP-DIRD-Biosensors-and-BioMEMS-A-Survey-of-the-Present-Field-March-31-2010.pdf"
+      },
+      "pages": 45,
+      "embedded": 45,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "259b451d1355deb3c7f63a640641231859fe482ee7929b243727adf78716b64d": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b13.pdf",
+        "2026-06-05": "fbi-photo-b13.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "26a9191f7438d2600515a5ec02f6841f5aaf8896711b3a97ad4dd399b5e755ed": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D115_AAWSAP-Contract-Modification-P00004-May-18-2010.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "284e470d213a798271fd7ade00d345cd17d4d5fca154db1e3ca5a04f34cc3bbe": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D078_Notional-Map_Western-United-States-Event.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "28a26b391e981ad2ee347548b7fd7cc51eba5ba1a97faa0ff80e2b22f814febe": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D190-Air_Intelligence_Information_Report_Massachusetts-1957.pdf"
+      },
+      "pages": 8,
+      "embedded": 7,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "293e533abd44248390fbd0c91ad8f15c5ad78016378682ffb05d37b7688b63e6": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D194-Air_Intelligence_Information_Report_New_Mexico-1957.pdf"
+      },
+      "pages": 10,
+      "embedded": 9,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "29ed0fb7cbe0be3c23965212bb83c58d3890a0de9253938ee4e9c9bb2349d5fe": {
+      "editions": {
+        "2026-12-17": "serial-4-redacted_redacted.pdf",
+        "2026-06-05": "serial-4-redacted_redacted.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "2aa001266e45f4f22686d6ad137fc655898bc3ac94524ee899ef9dbee0b49358": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D247-Project_Blue_Book_Case_File_Virginia-1952.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "2ace705eb17fd8ba2c46020cc53b43ee2df16c14a8816e5a720002dae1e92320": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D188-Review_of_AAWSAP_Contract_Deliverables_October-2009.pdf"
+      },
+      "pages": 8,
+      "embedded": 3,
+      "ocr": 5,
+      "empty": 0,
+      "review": 0
+    },
+    "2aec9f780c7990fd0cab4aa082b7fa50405b536858f4fe88c81dd28239c612f0": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D219- Air_Intelligence_Information_Report_Virginia-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 0
+    },
+    "2b011f25bb6fed4870766506b5799374cb3589d747c29e4227bab99ee779665b": {
+      "editions": {
+        "2026-12-17": "DoW-UAP-D080_Narrative-2_Western-US-Event.pdf"
+      },
+      "pages": 8,
+      "embedded": 5,
+      "ocr": 3,
+      "empty": 0,
+      "review": 3
+    },
+    "2b895fa7bf2d714e09964595f0977f622002f442c7f5365dbaad579343d9dcfb": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D173-BAASS_Monthly_Report_November_2009.pdf"
+      },
+      "pages": 155,
+      "embedded": 133,
+      "ocr": 22,
+      "empty": 0,
+      "review": 24
+    },
+    "2be20f887d364078d11c7340380c21800348ac84beb5722c5932ef0be3e57c57": {
+      "editions": {
+        "2026-12-17": "NASA-UAP-D017_Preliminary-Gemini-4-Crew-Debriefing_Part2_1965.pdf"
+      },
+      "pages": 290,
+      "embedded": 289,
+      "ocr": 1,
+      "empty": 0,
+      "review": 4
+    },
+    "2c64dc1cd88ac9717cad81ecee9518af9310bebf5fc51596b85737374e2bf4cf": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D096_Correspondence-Relating-to-Project-Blue-Book_1955.pdf"
+      },
+      "pages": 220,
+      "embedded": 59,
+      "ocr": 161,
+      "empty": 0,
+      "review": 66
+    },
+    "2c874c40c55505f2348177ddde77c9fd015bf971e6e059c43508a92bc9ee6b30": {
+      "editions": {
+        "2026-12-17": "nasa-uap-d6-apollo-17-technical-crew-debriefing-1973.pdf",
+        "2026-06-05": "nasa-uap-d6-apollo-17-technical-crew-debriefing-1973.pdf"
+      },
+      "pages": 2,
+      "embedded": 0,
+      "ocr": 2,
+      "empty": 0,
+      "review": 0
+    },
+    "2ca8cede91d8fd7964cda2338decd999a5bbff19a662b35352f0d965a46a3999": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_serial_449.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_serial_449.pdf"
+      },
+      "pages": 18,
+      "embedded": 17,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "2e88690520b8175d657e18b9ba3de5b9e07c9be21b304a044e2e1d48f5cb9193": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D143_AAWSAP-DIRD-Laser-Lightcraft-Nanosatellites-November-1-2010.pdf"
+      },
+      "pages": 77,
+      "embedded": 76,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "30163aa0db350a0216a9662573af4ccf8fe1c130cac3f01b0ed8769c8d71186e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D178_Unresolved_UAP_Report_Catalina_Island-1953.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "30708df4aa8484c668d3c3694560f5b57d5a10b6b3da1cfb826a925d9cc806e1": {
+      "editions": {
+        "2026-12-17": "dow-uap-d74-mission-report-syria-november-2023.pdf",
+        "2026-06-05": "dow-uap-d74-mission-report-syria-november-2023.pdf"
+      },
+      "pages": 10,
+      "embedded": 10,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "30fd5188df68040f333924d04f9734b788bbc582aaac44ef984e5c31fa17d785": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D229-Flying_Object_Report_Virginia-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 1,
+      "ocr": 4,
+      "empty": 0,
+      "review": 2
+    },
+    "31c9299629c77d05de4acd549edfd548841baacc8460fd1fec9c683082f5239d": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b14.pdf",
+        "2026-06-05": "fbi-photo-b14.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "324a9795356cc793ede04a2494fa2eb18be10847baa490f605a22572c75f51ec": {
+      "editions": {
+        "2026-12-17": "DOE-UAP-D002_JamesTuck_Correspondence.pdf",
+        "2026-06-05": "DOE-UAP-D002_JamesTuck_Correspondence.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "3393d62c92d9a5ad76155535caddf39cf9e76f5f19716ebfc851ba2b86b0ae3a": {
+      "editions": {
+        "2026-12-17": "USG-UAP-D001_Congress-WhiteHouse-UFO-Correspondence_1998.pdf"
+      },
+      "pages": 86,
+      "embedded": 82,
+      "ocr": 4,
+      "empty": 0,
+      "review": 3
+    },
+    "350806816e58095e0a8f89808fc1af246d6c9a005e63e49e28829b040963a5c2": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_7.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_7.pdf"
+      },
+      "pages": 205,
+      "embedded": 155,
+      "ocr": 48,
+      "empty": 2,
+      "review": 59
+    },
+    "358b0d2e45ff0320f4e4ad689f0c918362d6c5d36be765d386018d279d835b01": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D022_Unidentified-Flying-Object-Reported-near-Puerto-Rico_1965.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "35e904ddb6652ca72281ff13cf00f71d9563aab3672e399273335215bebb5184": {
+      "editions": {
+        "2026-12-17": "NASA-UAP-D015_Astronaut-Scientific-Debriefings_1962-1963.pdf"
+      },
+      "pages": 216,
+      "embedded": 179,
+      "ocr": 37,
+      "empty": 0,
+      "review": 4
+    },
+    "361fda5c1e66a49141e1dedd1e20d4362b2d91a603e38bb2efc8877b2a74f1b1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D161-Air_Intelligence_Information_Report_Alaska-1953.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "36708d3c6121b00c55394ac4a648fbcbe5411c8b2c00ea8f42f9ca0e502c6b13": {
+      "editions": {
+        "2026-12-17": "dow-uap-d62-mission-report-strait-of-hormuz-september-2020.pdf",
+        "2026-06-05": "dow-uap-d62-mission-report-strait-of-hormuz-september-2020.pdf"
+      },
+      "pages": 9,
+      "embedded": 9,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "36b00fdf99e456dff9a507db7fd90fadb995db235650966f14b77279095fcc6a": {
+      "editions": {
+        "2026-12-17": "65_hs1-101634279_100-de-18221_serial_844.pdf",
+        "2026-06-05": "65_hs1-101634279_100-de-18221_serial_844.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "372ce27196ee34604096282d74c5ce5cbcaec8c63a56fdb6fcc934f3db215eff": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D118_AAWSAP-DIRD-Aerospace-Applications-of-Programmable-Matter-December-14-2009.pdf"
+      },
+      "pages": 20,
+      "embedded": 20,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "373070ab867b592e5d76cd063f50887a00b7653d2ae4b86a6d988155ecd7c993": {
+      "editions": {
+        "2026-12-17": "18_100754__general_1946-7_vol_2.pdf",
+        "2026-06-05": "18_100754__general_1946-7_vol_2.pdf"
+      },
+      "pages": 28,
+      "embedded": 28,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "39126406547c89dbc81112c5638612858fcfe7e38179dd89e6d725dc6cee13b1": {
+      "editions": {
+        "2026-12-17": "dow-uap-d60-mission-report-persian-gulf-august-2020.pdf",
+        "2026-06-05": "dow-uap-d60-mission-report-persian-gulf-august-2020.pdf"
+      },
+      "pages": 6,
+      "embedded": 0,
+      "ocr": 6,
+      "empty": 0,
+      "review": 0
+    },
+    "392953c63f37a220c87ec96d251bca3f708bccf35588dbbeb6c3e85a83dcfc93": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D226-Air_Intelligence_Information_Report_Virginia-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 0,
+      "ocr": 5,
+      "empty": 0,
+      "review": 0
+    },
+    "3a11822b45f559acc6063304bdbf16977a21dc86ca3a7a743c1a60e40f98b8d1": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-003-THE_CENTRAL_INTELLIGENCE_AGENCY_AND_OVERHEAD_RECONNAISSANCE-THE_U-2_AND_OXCART_PROGRAMS_1954-1974.pdf"
+      },
+      "pages": 406,
+      "embedded": 383,
+      "ocr": 23,
+      "empty": 0,
+      "review": 23
+    },
+    "3a895b66d9edbb015de59ec5ed7e1e5b6a49e596b20b6ab2d22414b7b86d4b45": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D203-Air_Intelligence_Information_Report_California-1957.pdf"
+      },
+      "pages": 10,
+      "embedded": 7,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "3abdbd131944fb847ec6eda8bf7f3f12684812bec71ea27c22ab5c3bb2ed4eb9": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-010_REPORT_ON_CONVERSATIONS_WITH_SOVIET_SCIENTISTS_ON_SUBJECT_OF_UNIDENTIFIED_FLYING_OBJECTS_IS_THE_USSR.pdf"
+      },
+      "pages": 2,
+      "embedded": 0,
+      "ocr": 2,
+      "empty": 0,
+      "review": 0
+    },
+    "3ad2058e00a44e2bb5453648be0eac0dd1a2ff40deeeb2707a19cc59b11ee685": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D089_Range-Fouler-Debrief_Eastern-US_2020.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "3c369f9660a3528455b6140d03dfef6bc94b1cf430b85ce26938e5adf1dd1e9d": {
+      "editions": {
+        "2026-12-17": "DoW-UAP-D081_Narrative-3_Western-US-Event.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "3c9e5cf5f15c62e89826b482af3820ebe9914f9d3442f0d652f2ff1019c8f4c4": {
+      "editions": {
+        "2026-12-17": "DOS-UAP-D002_Diplomatic-Cable_Brazil_November-20-1963.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "3cea20ac9d66cb0432220c74e65825781fbca6733d8950efb0425c26d8d8ffbf": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D207-Unresolved_UAP_Report_California-1956.pdf"
+      },
+      "pages": 5,
+      "embedded": 2,
+      "ocr": 3,
+      "empty": 0,
+      "review": 4
+    },
+    "3e03f61e60ce007256731bcb7119d15829cee3d532b21336c7c06177c19414c8": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-004-CASE_17708_CLOSED_AND_DR_LEON_DAVIDSON.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "3e8ee13c5fa8d61a646144adcf3469b728339c11d6303a1f1b98f1ef1827799e": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-008_SPECULATIVE_PAPER_BY_N_KARDASHEV_AND_A_SAKHAROV.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "3ed1d55124c1bd0063ebd62c47ed29719636402247bcd97a4c066201239ee012": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D165-Unresolved_Radar_Detection_North_America-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "3fb6a932507382c052bb4c1413ff27d9fa423d1e05676557700e85fd7455d977": {
+      "editions": {
+        "2026-12-17": "LLE-UAP-D003_Transcript-of-an-Unresolved-UAP-Report-Colorado-October-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "3fc7a74876b36b328bca96953fd73049b063cc0b50ad412c7a32900c83539d89": {
+      "editions": {
+        "2026-12-17": "65_hs1-101634279_100-de-26505.pdf",
+        "2026-06-05": "65_hs1-101634279_100-de-26505.pdf"
+      },
+      "pages": 15,
+      "embedded": 10,
+      "ocr": 5,
+      "empty": 0,
+      "review": 4
+    },
+    "4052303ee0d521c15656b65fed3075734c83332ec5db319c744f0dbe53b8ec90": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D100_Air-Materiel-Command-Report-on-UFOs_1947-1948.pdf"
+      },
+      "pages": 245,
+      "embedded": 187,
+      "ocr": 58,
+      "empty": 0,
+      "review": 43
+    },
+    "4332ebe48c3fcb1ef53e9186d90f38142e8465f553388a5d8dff277c87a92b16": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-017_Placement_on_High_Alert_Due_to_Perceived_Aggressive_Foreign_Posturing.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "43f3553b900cf8cceab5575edc33e14e6b6e980764ae78f979be664829efb089": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D085_Transmission-of-CIA-Scientific-Advisory-Panel-Rept_1953.pdf"
+      },
+      "pages": 7,
+      "embedded": 0,
+      "ocr": 7,
+      "empty": 0,
+      "review": 2
+    },
+    "43fc008a99501f57a114be1246ba3cae6004b734d2609c2f7eb6611b9209e509": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b19.pdf",
+        "2026-06-05": "fbi-photo-b19.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "444c4feba08658822441ed484d0ea542fbd7a87db213eac3424596438d7d0023": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D197-Air_Intelligence_Information_Report_Michigan-1957.pdf"
+      },
+      "pages": 7,
+      "embedded": 6,
+      "ocr": 1,
+      "empty": 0,
+      "review": 3
+    },
+    "44bd83c40d387d97c8e30134cd0a7cec92896881df5b6f5452d3929b59b6e8f3": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D224-Air_Intelligence_Information_Report_ Virginia-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "458d5cf945dfcb12b9e9181426a35e6449834cf8809e0999d4f3b602d4032bc9": {
+      "editions": {
+        "2026-12-17": "LLE-UAP-D004_Transcript-of-an-Unresolved-UAP-Report-Colorado-January-2024.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "46701a48cefa62a834941f073aa47234bcd5358b1ecc53bfa58cfc7cb5aeec41": {
+      "editions": {
+        "2026-12-17": "dow-uap-d19-mission-report-syria-february-21-2023.pdf",
+        "2026-06-05": "dow-uap-d19-mission-report-syria-february-21-2023.pdf"
+      },
+      "pages": 10,
+      "embedded": 10,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "4752dd830144b21c3055a2fea8b44c551445b41622c27db64fb0fa07c2dcd93d": {
+      "editions": {
+        "2026-12-17": "dow-uap-d18-mission-report-iraq-december-2022.pdf",
+        "2026-06-05": "dow-uap-d18-mission-report-iraq-december-2022.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "490841ebe7487b3e7386ca5fa22c256b678fafa58aa79fae925bf9fe72771c28": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-012-Combatting_Fatigue_in_Crewmembers.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "491d158803934b9c4e5de46ee51388cd9eff8a8aba2cf17dfcc9d957a8952ebd": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D039_Digital-Rendering-2_Multiple-Red-Lights_2026.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 3
+    },
+    "4a0bbbf4191db06f27ba87babe157dde21c67300ac239b639f81115303361fc3": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D193-Air_Intelligence_Information_Report_New_Mexico-1957.pdf"
+      },
+      "pages": 8,
+      "embedded": 7,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "4a362e425aa0af4924087569da777cfb7989435ff1b45f001554a11f87a3d45d": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D242-Flying_Object_Report_Virginia-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 0,
+      "ocr": 5,
+      "empty": 0,
+      "review": 2
+    },
+    "4c007724fa7325d211123c153e1ed3eb989635302a6d2cd8757319d7f69358de": {
+      "editions": {
+        "2026-12-17": "DOE-UAP-D001_PANTEX_Image.pdf",
+        "2026-06-05": "DOE-UAP-D001_PANTEX_Image.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "4ce20fc566edf4a3dcb8a8abd7a5dcd91046069f9e35f83912ad757c8c8be1b9": {
+      "editions": {
+        "2026-12-17": "dow-uap-d61-mission-report-persian-gulf-august-2020.pdf",
+        "2026-06-05": "dow-uap-d61-mission-report-persian-gulf-august-2020.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "4d62e3a39324aac8e72f0727d32e03d068d9b4e9be3e24961a200635ce3478bf": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D248-Project_Blue_Book_Case_File_Maryland-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 3,
+      "ocr": 2,
+      "empty": 0,
+      "review": 3
+    },
+    "4d999697347279bdc4738d2e5b2d56d8730eb1afed798d2a6ca3d6bf0ff9fc40": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D180_Final-Personnel-Record-for-McCoy-Howard-M-US-Air-Force-1954.pdf"
+      },
+      "pages": 298,
+      "embedded": 264,
+      "ocr": 34,
+      "empty": 0,
+      "review": 14
+    },
+    "4e191615a53faf81a49721ec594aee5f8c909026348a830025329d847a857e60": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D097_Project-Sign-Progress-Report_1948.pdf"
+      },
+      "pages": 45,
+      "embedded": 42,
+      "ocr": 3,
+      "empty": 0,
+      "review": 4
+    },
+    "4f597da9196813b852baa502bb3fdd002f5aeca84db868caba2e8c5aa23dda9c": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D138_AAWSAP-DIRD-Warp-Drive-Dark-Energy-and-the-Manipulation-of-Extra-Dimensions-April-2-2010.pdf"
+      },
+      "pages": 33,
+      "embedded": 33,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "50f1e4af35a5c630f283e10be33e17935ee9e61672506571267248ed2f4583ce": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D013_WA-UFO-Investigation_1952-1960.pdf"
+      },
+      "pages": 55,
+      "embedded": 28,
+      "ocr": 27,
+      "empty": 0,
+      "review": 4
+    },
+    "51d174e00df3ac5b62c86bed61b7a22b487a39f777f081093ed1db83b614473f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D179_Unresolved_UAP_Report_Catalina_Island-1952.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "52b81ee21a3bfc5ecce1777d6e91d85aabe8bb905dab1963a793dd4787005214": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b21.pdf",
+        "2026-06-05": "fbi-photo-b21.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 0,
+      "empty": 1,
+      "review": 1
+    },
+    "52e47ca04c0de85d1c6f8ee86103e69803785fddd0ec19daa20b38cb190e0309": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D134_AAWSAP-DIRD-Maverick-Inventor-Versus-Corporate-Inventor-Where-Will-the-Next-Major-Innovations-Arise-March-30-2010.pdf"
+      },
+      "pages": 19,
+      "embedded": 19,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "535c4e3cb92b7519c109da7d3ba173bae036463e5661ff6040ae37f8c9f8ce31": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D119_AAWSAP-DIRD-Biomaterials-January-7-2010.pdf"
+      },
+      "pages": 32,
+      "embedded": 32,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "536a5ecadf244767f3943be53ae1fa09fe2ce65aaf83c737cff270562aee56ea": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D264-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf"
+      },
+      "pages": 10,
+      "embedded": 0,
+      "ocr": 10,
+      "empty": 0,
+      "review": 0
+    },
+    "53e69e5d6dbe46fc435574c3f0246fcdfbbd537928a8a6c46c3f35752f68133e": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D038_Digital-Rendering-1_Multiple-Red-Lights_2026.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "5479dd8f1138ef43c8bcf51481fe83df06d1704bdc54244d893c21cf0aad926f": {
+      "editions": {
+        "2026-12-17": "18_6369445_general_1948_vol_1.pdf",
+        "2026-06-05": "18_6369445_general_1948_vol_1.pdf"
+      },
+      "pages": 28,
+      "embedded": 25,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "54875a9017040b50fe42e4869e5d6ceefd4e78d88edd5a70c7aa5c75066d6fdf": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D164-Flying_Object_Report_Indiana-1954.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 2
+    },
+    "5586486eaafe104a32a83964ae2f1849432838e01b59308200b5b6f48aeeb490": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D148_AAWSAP-DIRD-Detection-and-High-Resolution-Tracking-of-Vehicles-at-Hypersonic-Velocities-November-20-2010.pdf"
+      },
+      "pages": 46,
+      "embedded": 45,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "566894d9cb31e15818e87d54e848a634ddd711aa7fb9ed72402d4a759e3a3bf8": {
+      "editions": {
+        "2026-12-17": "dos-uap-d1-cable-1-papua-new-guinea-january-1985.pdf",
+        "2026-06-05": "dos-uap-d1-cable-1-papua-new-guinea-january-1985.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "57a508ffada8103a2a00c5525d8ed56866e550636d05fb667aeb138d9e1eab7e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D162-Air_Intelligence_Information_Report_Alaska-1953.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "57bf9bf27581e0df8f21a438da3cb2e2b9639497c2f227a33ee3b896641fc603": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D260-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
+      },
+      "pages": 6,
+      "embedded": 0,
+      "ocr": 6,
+      "empty": 0,
+      "review": 1
+    },
+    "58219b8000454aa27424ead9530bf80420365a587b95d4c770a5dce916783b45": {
+      "editions": {
+        "2026-12-17": "dow-uap-d3-mission-report-arabian-gulf-2020.pdf",
+        "2026-06-05": "dow-uap-d3-mission-report-arabian-gulf-2020.pdf"
+      },
+      "pages": 7,
+      "embedded": 6,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "588f60dbb0cda122196a30e8fb9e52bfd4b1e77ef038d75042ee5e38df0e4656": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D245-Flying_Object_Report_Maryland-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 2
+    },
+    "595957b4d0be80043217d2e2e1836a799fde708da8ee569a22fc23779590fa8f": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D026-Summary_Assessment_of_Flying_Saucers-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 1
+    },
+    "59a30983288868000d7c82bf863a2af475834ad14b984fbe9e4b8bd521aaa1cb": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D094_Analysis-of-Flying-Object-Incidents-in-the-US_1949.pdf"
+      },
+      "pages": 34,
+      "embedded": 30,
+      "ocr": 3,
+      "empty": 1,
+      "review": 8
+    },
+    "59bdcb1406b50d7dab7f13dbce940eb247a0724c744100d34f9a53ea3209e2f4": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D099_Intelligence-Review-of-Ghost-Rocket-Incidents_1947.pdf"
+      },
+      "pages": 8,
+      "embedded": 8,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "5e57da39e316e669a69472125dd7f88c27beed1cbf73c302783ce82b1473431e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D189-Air_Intelligence_Information_Report_Virginia-1957.pdf"
+      },
+      "pages": 5,
+      "embedded": 4,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "5eb571dbfd4faa81c2b52266e0e0ea933cde481325f8548aefac5b9b09eb42d1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D077_Unresolved-Case-Analysis-Update_Western-United-States-Event.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "5f073d6c4ae822a8213d56fbccef9d14a82e6b75bc318dbe2ccfe9c5945ddeee": {
+      "editions": {
+        "2026-12-17": "NASA-UAP-D018_Gemini-4_Experiment-Debriefing_1967.pdf"
+      },
+      "pages": 224,
+      "embedded": 182,
+      "ocr": 40,
+      "empty": 2,
+      "review": 70
+    },
+    "5fbe4d7d9b71cc847cfcc916b7bf95fed6c27880379917c60ed530713d239dce": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "6004fb66d76ccf50c3f0729bd218efcd4485395e8491e88b1bf257fc2ea36733": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-013-Report_of_Unusual_Flying_Object_Sightings_and_Attendant_Scientific_Activity.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "60c1239f7a6bad9655cb66e7b3a82c7e582762f8b4248bc1b614cca9a82d6e37": {
+      "editions": {
+        "2026-12-17": "usper-statement-redacted.pdf",
+        "2026-06-05": "usper-statement-redacted.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "60e640a9d1bf40d8b9f4eaccbb22a1b3a8b16bda278f52b7bc4047b612931faa": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D012-SkyWatch_Incident_Report_California-2024.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "6102f70bd6b13a75d43a428753e977ab0aef9e9a57b8dd4da37ae41dc3eaf35a": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D227-Air_Intelligence_Information_Report_Virginia-1952.pdf"
+      },
+      "pages": 19,
+      "embedded": 3,
+      "ocr": 16,
+      "empty": 0,
+      "review": 2
+    },
+    "61a1b0df6a23f419231043265b7a2c91fe25e9e6c9a6bd68a848784dfc8a15f6": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D236-Flying_Object_Report_Virginia-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "61f7e6594e7ab6959503214c73a2a591dc231a14ba92df8e36d0bb0a0fbd6691": {
+      "editions": {
+        "2026-12-17": "nasa-uap-d7-skylab-technical-crew-debriefing-1973.pdf",
+        "2026-06-05": "nasa-uap-d7-skylab-technical-crew-debriefing-1973.pdf"
+      },
+      "pages": 11,
+      "embedded": 11,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "621735603f8d9b1362eec40e10b52680b1eaf1f3320f76b75143b3c01fd78e46": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D200-Air_Intelligence_Information_Report_Peru-1957.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "631ddcfaf6c4933df5e8ecd8186b668d8c581ad38422f164927bd8cd4f8aa1f8": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D257-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
+      },
+      "pages": 8,
+      "embedded": 1,
+      "ocr": 7,
+      "empty": 0,
+      "review": 0
+    },
+    "63654bcd90c0515f30e31ed511a12a05f170ff4470e3d8a6f40fca12012a1adb": {
+      "editions": {
+        "2026-12-17": "EOP-UAP-D001_NASC-Inquiry-into-Bahia-Brazil-Incident_November-13-1963.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "640912a325f5c611ebecfe8f969a28689c32ea40031ad30bd6b9fd47c2abece7": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D104_Final-Personnel-Record-for-Newhouse-Delbert-C-US-Navy-1957.pdf"
+      },
+      "pages": 585,
+      "embedded": 547,
+      "ocr": 38,
+      "empty": 0,
+      "review": 7
+    },
+    "646a8dfe1f0ef28a488243c2f098c18648b2583e699c6b7386fd1a3e8358a1a9": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D241-Flying_Object_Report_Maryland-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "64c4b8d8df93af933cc16efc183c27a4262284d0dffe2ca5f6479a32fa536eb0": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b18.pdf",
+        "2026-06-05": "fbi-photo-b18.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "64f70db72f3747cfdc512f78f16b0ac33a0876b39dbf7dddf07ab870ba1b1a47": {
+      "editions": {
+        "2026-12-17": "DOE-UAP-D004_Los-Alamos-Conference-on-Aerial-Phenomena_1949.pdf"
+      },
+      "pages": 25,
+      "embedded": 25,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "66b1ad17754bb67875831a87826cfba04ca3633ca740b3c0e232dbb9f052bb81": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D140_AAWSAP-DIRD-High-Frequency-Gravitational-Wave-Communications-April-6-2010.pdf"
+      },
+      "pages": 57,
+      "embedded": 57,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "670dbdbe40e70fa5f46485273d8f2c0eef7e604a7487416343ebec8bfc5f30c1": {
+      "editions": {
+        "2026-12-17": "DoW-UAP-D079_Narrative-1_Western-US-Event.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "672b79390fe6595828c71e1f3df8cb0a2290f0658c36ed724e17ea167233b771": {
+      "editions": {
+        "2026-12-17": "dow-uap-d75-mission-report-gulf-of-aden-july-2024.pdf",
+        "2026-06-05": "dow-uap-d75-mission-report-gulf-of-aden-july-2024.pdf"
+      },
+      "pages": 8,
+      "embedded": 8,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "6768eb6e15f7566057b77aad159767ca87e2846493a645e015ad8e06fdb759be": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_1.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_1.pdf"
+      },
+      "pages": 185,
+      "embedded": 138,
+      "ocr": 42,
+      "empty": 5,
+      "review": 85
+    },
+    "68862d656d7fab849e34e64a38588b06231829bfa1f40d4220e5afe326db1dec": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D269-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 0
+    },
+    "689fc36c5b9497ac7940a9253134e37c626847bdf5bf864210109b8d616c7d8d": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D196-Air_Intelligence_Information_Report_Washington-1957.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "695cd30d0925365d06e065210d2b94e2684839e8d1ea9a0c0a8773d160aadab5": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D167-Project_Capella-December-2008.pdf"
+      },
+      "pages": 42,
+      "embedded": 39,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "6998e57cacab3b6e53950843c67ac165c9f0cfd49972edf4dafd822eed804eb0": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D114_AAWSAP-Contract-Modification-P00003-May-18- 2010.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "6a1c229de51ed47cff5de843b0cc4592e1ff691f1ed20254ada15d267e0942bb": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D028_FD-302_Dark-Triangle-with-Lights_2011.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "6a456b9add3f4f6d87e39fa26698261bd86c654fd9d812d3a6cbd869d2b4de85": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b1.pdf",
+        "2026-06-05": "fbi-photo-b1.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "6a94a4548eac7933948fad4706e161c6a251bf5eaa9d05d70981b40cb1e80745": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D093_Analysis-of-Flying-Object-Incidents-in-the-US_1948.pdf"
+      },
+      "pages": 67,
+      "embedded": 51,
+      "ocr": 16,
+      "empty": 0,
+      "review": 30
+    },
+    "6d97a1f5dcc182eab126e32f022bc49ac77b33c74f716ee04d33e2def9677ede": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D251-Project_Blue_Book_Case_File_Virginia-1952.pdf"
+      },
+      "pages": 9,
+      "embedded": 1,
+      "ocr": 8,
+      "empty": 0,
+      "review": 0
+    },
+    "6df90d61b653620ef55ca9ccaefad11a227079a8b20c94b038a1ef819b92bb07": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D130_AAWSAP-DIRD-Technological-Approaches-to-Controlling-External-Devices-March-23-2010.pdf"
+      },
+      "pages": 36,
+      "embedded": 36,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "6e23a6708ccd51886659401014d2dd1595f065e3957c1d68f7d9339cf9bcfe5a": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D259-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "7078d96f334dbf396e0e0a141f943009fe2191cd20842e16ee381bcbc2776c43": {
+      "editions": {
+        "2026-12-17": "dow-uap-d33-mission-report-greece-october-2023.pdf",
+        "2026-06-05": "dow-uap-d33-mission-report-greece-october-2023.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "70c42e63e165f1c82f9a0ae19930c7ba261080ad39806cde56f21e030e751004": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D212-Unresolved_UAP_Report_California-1966.pdf"
+      },
+      "pages": 34,
+      "embedded": 3,
+      "ocr": 31,
+      "empty": 0,
+      "review": 2
+    },
+    "7143a38cc6c53316cd0b9bb5df8c8e17aec24b5c1a78751323cede85bac3abdb": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D106_Mission-Report-Iraq-2022.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "71ca8826db94d61583083ef8465a6902564532dcab7d49d0d2db3e86aaf85b2f": {
+      "editions": {
+        "2026-12-17": "dow-uap-d20-mission-report-iraq-2023.pdf",
+        "2026-06-05": "dow-uap-d20-mission-report-iraq-2023.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "731d38a850d1293fde776a864270602b2191b0348915800785d131abae96bc4c": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D107_Mission-Report-Middle-East-2025.pdf"
+      },
+      "pages": 8,
+      "embedded": 8,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "7416fff9cc1cb0e19e5d1f5b6efc2b031ea986403a049e3d6fa38d7965fa79e9": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D041_Digital-Rendering-1_Multiple-Red-Lights_2026.pdf"
+      },
+      "pages": 6,
+      "embedded": 3,
+      "ocr": 3,
+      "empty": 0,
+      "review": 6
+    },
+    "74dc1a19ef09d093ceba4a0ab082bf3729cb19218c0c3481d8b71f814740c9b3": {
+      "editions": {
+        "2026-12-17": "nasa-uap-d1-apollo-12-transcript-1969.pdf",
+        "2026-06-05": "nasa-uap-d1-apollo-12-transcript-1969.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "7535e88d474d47ec980b7e35a394f532b297aafb1e32170e044bcc1a7b016402": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D151_AAWSAP-DIRD-Cognitive-Limits-on-Simultaneous-Control-of-Multiple-Unmanned-Spacecraft-December-15-2010.pdf"
+      },
+      "pages": 31,
+      "embedded": 31,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "753962c11478655fa71591a656d9f7e1c7f33fe799a0401dedad879a03ce3499": {
+      "editions": {
+        "2026-12-17": "NARA-UAP-D001-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_UFO_Recovery_2006.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "7620094802463bc97ea365b0e15438dd236739db15f0edc689aebd83a9f6a938": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_6.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_6.pdf"
+      },
+      "pages": 271,
+      "embedded": 206,
+      "ocr": 63,
+      "empty": 2,
+      "review": 66
+    },
+    "77043137eec2494bbeeb945c2cf8674ce343617e3c4d14ab17a69806c58dae6a": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_serial_130.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_serial_130.pdf"
+      },
+      "pages": 126,
+      "embedded": 112,
+      "ocr": 14,
+      "empty": 0,
+      "review": 10
+    },
+    "771e64fee31722953ce9038100499d0d81d199e3249b43d656d3734aebb1a45f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D128_AAWSAP-DIRD-Anomalous-Acute-and-Subacute-Field-Effects-on-Human-Biological-Tissues-March-11-2010.pdf"
+      },
+      "pages": 38,
+      "embedded": 38,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "775883456a385e1e8635c384e908e4ec31bcf0a26c7b3c7f16e21d42e335d7b5": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D223-Air_Intelligence_Information_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "7871aadc94fd87fa3ee486168d1e9bc4d85cc96a0af5e0dea9483ff487f6b0e7": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D147_AAWSAP-DIRD-Ultracapacitors-as-Energy-and-Power-Storage-Devices-November-1-2010.pdf"
+      },
+      "pages": 34,
+      "embedded": 34,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "788be6ef914b583a94b183ef2cc5e87a31400d7e68217e123045117f79641c52": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D160-Air_Intelligence_Information_Report_Morocco-1953.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "78f1b9b7fb7fb967f6b3e5f05bb03e26dff864b32b8d4d5ce12e02da12e8378b": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D121_AAWSAP-DIRD-Pulsed-High-Power-Microwave-Source-Technology-January-28-2010.pdf"
+      },
+      "pages": 37,
+      "embedded": 37,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "79f08d66a981199c32f4f2595fd1c2d31925cb01f19b9fb43b8c54d873fce0ea": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D202-Air_Intelligence_Information_Report_Peru-1957.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "7a26707375e7d1021e463830114444f372d7d22994c81ce3d36cb01dab10825d": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D228-Air_Intelligence_Information_Report_Virginia-1952.pdf"
+      },
+      "pages": 6,
+      "embedded": 0,
+      "ocr": 6,
+      "empty": 0,
+      "review": 3
+    },
+    "7aa1679737651ec3fdcdf8b7883c3e8ea73ee100214318ad6812b6c0a3b621fc": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D244-Flying_Object_Report_Virginia-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "7ae61c0cb7793b05f4a51ff36a2c93f1b0e5d3d6c80abcdc8883138f549ecaf3": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D156-Air_Intelligence_Information_Report_Guam-1956.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "7bc569a26129217a43e068fee909baaaae4f7e88a0dc2509b08bafc9688bcd0f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D157-Air-Intelligence_Information-Report-Italy-1953.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "7c313718bcb8445fb17e84fbc79c5f8822cfea96b0cc15ccb07817b912462ca9": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D025-Proposal_to_Consider_Psychological_Warfare_Implications_of_UFO_Related_Issues-1952.pdf"
+      },
+      "pages": 16,
+      "embedded": 1,
+      "ocr": 15,
+      "empty": 0,
+      "review": 0
+    },
+    "7c9e21468deac99eb40ed13d64615c4a3977cc56e4653b89ba13750ac32131f1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D239-Flying_Object_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "7ca0c7a9d675597ff66d228df7318c7de5106d612122f668491691e7abbb2db7": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf"
+      },
+      "pages": 29,
+      "embedded": 29,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "7cad36cd5860f42d04e786d3960dfb593ea1b9e5c705163adcc2b2121c23ae2e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D186-DIA_Information_Memorandum_on_AATIP_AAWSAP_December-2010.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "7dd0383cbad8373ee454e0a8142138439b7c337db71aab7494d60804ffb405d6": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D253-Project_Blue_Book_Case_File_Virginia-1952.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "8004ab172820cb1e35c195b32badf6ede8b5cf12d27c474e54c8788bc14815a9": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D087_US-AirForce_Analysis-of-Flying-Objects-in-the-US_1-100.pdf"
+      },
+      "pages": 253,
+      "embedded": 189,
+      "ocr": 64,
+      "empty": 0,
+      "review": 33
+    },
+    "8195bb3076df73633e568307823bd2ff2ab53c50e8a427122e41db0c26e0cf53": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b10.pdf",
+        "2026-06-05": "fbi-photo-b10.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "829f0a7381883c14261023832fedb51259a06d50eae7ba13ca21b9b9c5b45713": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b7.pdf",
+        "2026-06-05": "fbi-photo-b7.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "82e20719abce348ceccaac0d313e2fd314d09582e7f1fdb4638b3997190ee0d9": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D127_AAWSAP-DIRD-An-Introduction-to-the-Statistical-Drake-Equation-March-11-2010.pdf"
+      },
+      "pages": 55,
+      "embedded": 54,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "83be26d5e24c8b0e4d6015754c1bfcdfef404efa382fc1839996be9879ea7da7": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D001-SkyWatch_Incident_Report_Atlantic_Ocean-2015.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "8422fceb10b2eafcab525690cc9aff6827fc78d5ae5e34b44174d9cc78abbb7c": {
+      "editions": {
+        "2026-12-17": "dow-uap-d64-mission-report-iran-november-2020.pdf",
+        "2026-06-05": "dow-uap-d64-mission-report-iran-november-2020.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "855a0d73d1e9c0fc1b8999aee6fd4186f1539c1b7f7f3d60c4ed60ea35dd35f8": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-007_Current_Status_of_Unidentified_Flying_Objects_UFO_Project.pdf"
+      },
+      "pages": 3,
+      "embedded": 1,
+      "ocr": 2,
+      "empty": 0,
+      "review": 0
+    },
+    "8565c159b82f50a6e9038987f0b71541aa38f07737a91b08af1a5cf224b6a2f3": {
+      "editions": {
+        "2026-12-17": "western_us_event_slides_5.08.2026.pdf",
+        "2026-06-05": "western_us_event_slides_5.08.2026.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "857deb5a9363aad6e7604c828574d1f44caa0128b3ee0cb5a69204cbcd95d269": {
+      "editions": {
+        "2026-12-17": "dow-uap-d4-mission-report-arabian-gulf-2020.pdf",
+        "2026-06-05": "dow-uap-d4-mission-report-arabian-gulf-2020.pdf"
+      },
+      "pages": 5,
+      "embedded": 1,
+      "ocr": 4,
+      "empty": 0,
+      "review": 4
+    },
+    "85e84eb491e2331aebecb0ea021eb64d67795dc4c25197ca293ddfcffc81dee9": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-005-GERMAN_SCIENTISTS_ ARTICLE_ON_FLYING_DISCS.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 0
+    },
+    "86017c6972e7e6e110d86be0667a324d28b8d6c3e37d9fdb8acedddf3fd9dd02": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b9.pdf",
+        "2026-06-05": "fbi-photo-b9.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "861270e395ef20b92991c8dc65d5ad5a05f21b62507d358225b66210e6ac4fff": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D124_AAWSAP-DIRD-Space Access-Where-Weve-Been-and-Where-We-Could-Go-March-8-2010.pdf"
+      },
+      "pages": 56,
+      "embedded": 56,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "861e37148d76359fb10e52eb7c2f17760f60ca0977ef0ad1079c5cda11b19530": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b2.pdf",
+        "2026-06-05": "fbi-photo-b2.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "86275421f64583566fcc32b7422c5d991b35dd7d3700e01d3fcf24b279fff243": {
+      "editions": {
+        "2026-12-17": "dow-uap-d27-mission-report-united-arab-emirates-october-2023.pdf",
+        "2026-06-05": "dow-uap-d27-mission-report-united-arab-emirates-october-2023.pdf"
+      },
+      "pages": 8,
+      "embedded": 8,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "877bcdb6f06da55a30f44ab302b1717daab9ae6cbcc9cee053a5b5e048467e06": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D002-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "88c6b1c82931a1ddcb25c9c8797d8631bb31588f02e7a98717362556335274fc": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_serial_438.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_serial_438.pdf"
+      },
+      "pages": 40,
+      "embedded": 39,
+      "ocr": 1,
+      "empty": 0,
+      "review": 3
+    },
+    "893088398eb09c0cfcfc923ca2f65f5862ac5c67f3903be84ebdad63a7b7bce2": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D256-Project_Blue_Book_Case_File_Washington_DC-1952.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "89ecb1163e42d3e8a215033b88e87ae3befe82a8dad1db112fae7e760bb756f4": {
+      "editions": {
+        "2026-12-17": "DOE-UAP-D003_Pajarito_Astronomers.pdf",
+        "2026-06-05": "DOE-UAP-D003_Pajarito_Astronomers.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "8a36a0e644e7651c2f759d791050f5a22c7b3912d3714388989ac8bbb9604e79": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D262-Project_Blue_Book_Case_File_Virginia-1952.pdf"
+      },
+      "pages": 2,
+      "embedded": 0,
+      "ocr": 2,
+      "empty": 0,
+      "review": 2
+    },
+    "8a58dbdbe84dc4f29f131c9c471354ac9a4cac9276bc2503eb09a6b9eb215f09": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b3.pdf",
+        "2026-06-05": "fbi-photo-b3.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "8af86cd09af935b39d650d4db78adac5802600abc427f1683cc58cc44cf4bb42": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b24.pdf",
+        "2026-06-05": "fbi-photo-b24.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "8b062703c65ac4f4707cea2a050e91dd72ff5e4123dcc94cf04b92f417e2bb57": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D235-Flying_Object_Report_Virginia_and_West_Virginia-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "8ccb25fd8f47cdec75cc384bcf7db137c842931428472664fecfd04db69f6a2f": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D042_Digital-Rendering-2_Multiple-Red-Lights_2026.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "8d7f2dc4826d74ab7b83a19a44e458311a006055d278a716293073c4aee96b80": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf"
+      },
+      "pages": 11,
+      "embedded": 0,
+      "ocr": 11,
+      "empty": 0,
+      "review": 0
+    },
+    "8dd6f06197acb06f90d60387ecb21367c23b4f67c1011641a5be6e43f842a922": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b22.pdf",
+        "2026-06-05": "fbi-photo-b22.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "903abb5ac33b943d514a2f92ef625c87e7907136e4109c06d4d97284ee0805e1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D272- US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf"
+      },
+      "pages": 5,
+      "embedded": 0,
+      "ocr": 5,
+      "empty": 0,
+      "review": 0
+    },
+    "9048f6d63441caa23ca385c07340399b34a3c70cd9d21da4f79fd73da57aafac": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b5.pdf",
+        "2026-06-05": "fbi-photo-b5.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "90570293e61c9b228e557b2e83f6e32821f5cf13879b0c5b83c1b8b58153f510": {
+      "editions": {
+        "2026-12-17": "dow-uap-d52-email-correspondance-na-august-2024.pdf",
+        "2026-06-05": "dow-uap-d52-email-correspondance-na-august-2024.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "909566d201f1613d9ad5fc338aff4668a0331ca740670904f24eeb9175bef7bf": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D144_AAWSAP-DIRD-Cockpits-in-the-Era-of-Breakthrough-Flight-November-1-2010.pdf"
+      },
+      "pages": 57,
+      "embedded": 57,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "90b353682ba2181149054d0911b7553e58e959438dd4de531a06fc387a332f85": {
+      "editions": {
+        "2026-12-17": "dow-uap-d38-range-fouler-debrief-middle-east-may-2020.pdf",
+        "2026-06-05": "dow-uap-d38-range-fouler-debrief-middle-east-may-2020.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "90e05e77fc088c29758c2ddda514c0c12f317e5686ee213d348db2f9da152ee3": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-015-Project_Blue_Book_Special_Report_No_14.pdf"
+      },
+      "pages": 312,
+      "embedded": 312,
+      "ocr": 0,
+      "empty": 0,
+      "review": 11
+    },
+    "9127fb5a81efacf030df4dc6290d02bcdf4c8512cf1809b6eccfe6cf16a77f31": {
+      "editions": {
+        "2026-12-17": "dow-uap-d56-range-fouler-debrief-arabian-sea-august-2020.pdf",
+        "2026-06-05": "dow-uap-d56-range-fouler-debrief-arabian-sea-august-2020.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "921e5ea0a0b4264d6aabfecee036fc924bf11dd9c6212873122c0fa457de194a": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b23.pdf",
+        "2026-06-05": "fbi-photo-b23.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "9247249ff6bc55c63df41484f72c4475939c9ce179918b9f665cea827a60cd23": {
+      "editions": {
+        "2026-12-17": "NARA-UAP-D002-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_a_Flying_Disk_Observation_2004.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "926f4cf9a852d77bca34e8e7370c4a9da386610a6ba799e060de71c2339b0e92": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D101_IIR_Unresolved-UAP-Report-Gulf-of-Oman_2021.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "92e6279262cc580978f5fd2bf9a0d1f1eb0e22326e6c2354fec861f174c7d611": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b15.pdf",
+        "2026-06-05": "fbi-photo-b15.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "941f95a0ae621f3dbba1ff63dbaea54ed6396dbcc5f434cd5341e833d15f923a": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D102_Project-Blue-Book-File-on-Tremonton-Film-Utah-1952.pdf"
+      },
+      "pages": 156,
+      "embedded": 115,
+      "ocr": 40,
+      "empty": 1,
+      "review": 37
+    },
+    "949c9dc80fb247c6ea12d6750cebe629f00c37930f9572a9d0ef43365d5d4489": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D024_FD-302_Airborne-Lights-and-Triangle_2002_2023-2024.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "9503509c9a195915f58d6510c0d58f568eb871a00482be688db7ed92fe4f6ade": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D277-Flying_Sacuers_March_1948_to_July_1952.pdf"
+      },
+      "pages": 407,
+      "embedded": 351,
+      "ocr": 35,
+      "empty": 21,
+      "review": 71
+    },
+    "950cc1f3d5a9b4f74c1342784a846a2cd2d2dae95f825b89839ac229292e6fa1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D103_Project-Blue-Book-Photo-File-Relating-to-Tremonton-Film-Utah-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 3,
+      "ocr": 2,
+      "empty": 0,
+      "review": 3
+    },
+    "953c2aa10c0e560ea11b131cc64ef6962671649eec743cf3ab0f24698c0fc1b7": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D006_FD-1057-05_Northeastern-US_2024.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "96294b90e769ff43e4153438331153aa62fb01bc4345af61647fa06503801b82": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D123_AAWSAP-DIRD-Positron-Aerospace-Propulsion-March-2-2010.pdf"
+      },
+      "pages": 35,
+      "embedded": 35,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "968c266f780e1f69abf1bca70aa0edcb094bc61c38d6743e01de335775af347c": {
+      "editions": {
+        "2026-12-17": "059uap00011.pdf",
+        "2026-06-05": "059uap00011.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "97112a6fe175f0458412961285976b9384b31eceb540fe00abbe1bd28e51ceaa": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b20.pdf",
+        "2026-06-05": "fbi-photo-b20.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "971d604c8a91acb14a05b818e07f1c6530faf73845dd98f3cdbe0ede6d85c4b8": {
+      "editions": {
+        "2026-12-17": "NASA-UAP-D022_Gemini-9-Debriefing_1966.pdf"
+      },
+      "pages": 78,
+      "embedded": 46,
+      "ocr": 32,
+      "empty": 0,
+      "review": 11
+    },
+    "973be877f06b55373da6c7a1022ca25345fdeb7864414fe4ae29d83ef963b7e9": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D020_Memorandum-on-Unconventional-Aircraft-Sightings_1955.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "978ac7226c7ec06f4561c3986732183e3bf2aa4f07c03430daa9111a20eec77e": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D040_FD-302_Multiple-Red-Lights_2026.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "98ae5282f5f2e44aa0237278099a99495b30108d049718dd68a4e27d0b3d96b6": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D116_AAWSAP-Contract-Modification-P00005-September-28-2010.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "98e041ef2859863db2ef83b8eb21d562604177a81e0162e8e4feabbf060fb35d": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D270-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf"
+      },
+      "pages": 5,
+      "embedded": 0,
+      "ocr": 5,
+      "empty": 0,
+      "review": 0
+    },
+    "9a71cca06d58214853d74a106b36bfefc412750219266bd0521771391543e4f1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D199-Air_Intelligence_Information_Report_Iran-1957.pdf"
+      },
+      "pages": 3,
+      "embedded": 2,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "9bcc0e7ce16424969228bd5b03ef545829e03bcc5406d028418bdfc675bc55dc": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D266- Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf"
+      },
+      "pages": 182,
+      "embedded": 18,
+      "ocr": 164,
+      "empty": 0,
+      "review": 7
+    },
+    "9c093e0985018e197b6c92c43d9c7a83455d4a2e7bc2365cc641774d32e48c31": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D176-Triangular_UAP_AARO_MFR_2026.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "9c7629703ed55608b29000e490ac91be260e6088587f9048d7412593233878f9": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D095_Joint-US-Canadian-Aviation-Projects-and-UFO-Sighting-Reports_1954-1955.pdf"
+      },
+      "pages": 57,
+      "embedded": 11,
+      "ocr": 46,
+      "empty": 0,
+      "review": 5
+    },
+    "9c774fcb34ca56cf1b8da8bfe0413f42c6014c096215966c0fd919be5d77ec52": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D092_DAF-Committee-to-Review-Project-Bluebook_1966-1967.pdf"
+      },
+      "pages": 85,
+      "embedded": 61,
+      "ocr": 24,
+      "empty": 0,
+      "review": 5
+    },
+    "9d159600731338100b6b9c8565971b68aac644476fd766ade9d6bf126cfd3c7b": {
+      "editions": {
+        "2026-12-17": "342_hs1-416511228_box186_319.1-flying-discs-1949.pdf",
+        "2026-06-05": "342_hs1-416511228_box186_319.1-flying-discs-1949.pdf"
+      },
+      "pages": 143,
+      "embedded": 85,
+      "ocr": 57,
+      "empty": 1,
+      "review": 41
+    },
+    "9e6d09b5b5559a11119f8e69634ccaeb02b62d079a3f294686dded2da8b56523": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D170-BAASS_Montly_Report_April_2009.pdf"
+      },
+      "pages": 50,
+      "embedded": 49,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "9f9638c1666cf27d059ff25912502da9cfc570512ba16112f80a0eb61a4137db": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D234-Flying_Object_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 2,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "9ffec164725f15d4a1d75c680fceae367b6813119d183f52df33a91c23ee116c": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D108_Mission-Report-Middle-East-2025.pdf"
+      },
+      "pages": 8,
+      "embedded": 8,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "a0b5377c1f0832709c28d96a1b5e509d2dab71abdf0612b11fd951145a5d20de": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D263-Project_Blue_Book_Case_File_Virginia-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 1
+    },
+    "a1eefc277c9c98450d4d5cf6dde3e191184a38db541b82a767804ab503926a6c": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-014_British_Activity_in_the_Field_of_Unidentified_Flying_Objects.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "a23d5887aefe89e9e29b1e220234828dffc83eb2cf4ca6eae188d860fa0367c0": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D273-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 0
+    },
+    "a3523ac3e2dd1b457feeb2309b005e2088dcc4efb8c2738b1e822c54308658ea": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D105_US-Air-Force-Flying-Discs-File-September-December-1952.pdf"
+      },
+      "pages": 253,
+      "embedded": 233,
+      "ocr": 20,
+      "empty": 0,
+      "review": 11
+    },
+    "a54a4d12ac77b4f7ef5bbfc6ccd81f06c91168746c7bb176c554d23f6eb859b2": {
+      "editions": {
+        "2026-12-17": "NASA-UAP-D020_Gemini-5-Technical-Debriefing_Part2_1965.pdf"
+      },
+      "pages": 325,
+      "embedded": 324,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "a56e49ed5dd5fbb00b70101762b3eb9bb6148aeb380163ece648d377dfa5e5c7": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-002_Scientific-Advisory-Panel-on-Unidentified-Flying-Objects_Report_1952-1953.pdf"
+      },
+      "pages": 42,
+      "embedded": 41,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "a61357a986698132d1704002b5eea63f687be0ef214013941fe670da1a9d3914": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_serial_220.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_serial_220.pdf"
+      },
+      "pages": 15,
+      "embedded": 7,
+      "ocr": 8,
+      "empty": 0,
+      "review": 6
+    },
+    "a659c5a968138e6165f0fb8274dc948dd35cc09d80298f792714207341336aa5": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D133_AAWSAP-DIRD-The-Space-Communication-Implications-of-Quantum-Entanglement-and-Nonlocality-March-30-2010.pdf"
+      },
+      "pages": 32,
+      "embedded": 32,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "a6eb053699dcf7c2fdfe2d37bd4be8ef980c58e3f5595c7bee41ab1f7450bfe0": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D026_FD-302_Dark-Translucent-Triangle_2023.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "a7d8a5e4264e71dd97f39d5ed3e77ab6f70dec3e45545a5f4f3b948a60a756eb": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D255-Project_Blue_Book_Case_File_Washington_ DC-1952.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "a7f6c2359afbb5c63a040e6e86915ec7a90c9aea878b148fcb22be36637c6d49": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D024-Approval_in_Principle_Research_Concerned_with_UFOs-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "a885a20dcb94555eb91adaddb3461313f8a79a6289de3fe1aa9530cc0aaa6aca": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D149_AAWSAP-DIRD-MHD-Air-Breathing-Propulsion-and-Power-for-Aerospace-Applications-November-21-2010.pdf"
+      },
+      "pages": 32,
+      "embedded": 32,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "a8f271bb7bae396631eb3e35070fab285eb0d3258041b042b1a5a6b3e0d9c4f1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D098_Film-Analysis-of-Unidentified-Objects_1953.pdf"
+      },
+      "pages": 23,
+      "embedded": 20,
+      "ocr": 3,
+      "empty": 0,
+      "review": 10
+    },
+    "a91a8665371816b5463dff7de2f1c4c02ac449ba122d088b2898592c82dba9dc": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-019-Australian_Dept_of_Defense_Scientific_and_Intel_Aspects_of_the_UFO_Problem.pdf"
+      },
+      "pages": 19,
+      "embedded": 17,
+      "ocr": 2,
+      "empty": 0,
+      "review": 1
+    },
+    "a97c6847c520fdf7455bfd0d8829df910ac5aeaf6f0f7fb4186c66935ce45a33": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D135_ AAWSAP-DIRD-Antigravity-for-Aerospace-Applications-March-30-2010-V2.pdf"
+      },
+      "pages": 44,
+      "embedded": 44,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "a9abc1e6d69201bd0954a34170c2e70407b377b1791497666c13b580c7ac7a8f": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b16.pdf",
+        "2026-06-05": "fbi-photo-b16.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "aa08a3d2c6af81767d9a01ee4b278b347932739caf1611c2425c03fe5ded4300": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D198-Air_Intelligence_Information_Report_Japan-1957.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 0
+    },
+    "aacc41814dd16583bbeabe068026bf286cd9b0e464ff097c5c7b97b00d308443": {
+      "editions": {
+        "2026-12-17": "nasa-uap-d4-apollo-11-technical-crew-debriefing-1969.pdf",
+        "2026-06-05": "nasa-uap-d4-apollo-11-technical-crew-debriefing-1969.pdf"
+      },
+      "pages": 11,
+      "embedded": 0,
+      "ocr": 11,
+      "empty": 0,
+      "review": 0
+    },
+    "aad2a8d88ab6e1dae78467b1b8d4226424ecf19ec3f67eb9e9fc56a0dd38bda9": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b11.pdf",
+        "2026-06-05": "fbi-photo-b11.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "aaf14409fe2a6b8577345394b399e8ccfa36a0571c6205eb6b5da82b53e6876b": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D011_DFBI-Correspondence-Referral_1949.pdf"
+      },
+      "pages": 4,
+      "embedded": 2,
+      "ocr": 2,
+      "empty": 0,
+      "review": 0
+    },
+    "aba51f51191bbcd37dc1f591171b6edc78c9bfb9632cfed8fae6a8bf1d61ca40": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D023_Briefing-Notes-for-Mr-Walter-Elder.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "abcbc0042ec0f228c81cff200fb59f82f8b8b1374e8c4e5d0e8b2f32160bef8b": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D008_FD-1057-07_Northeastern-US_2024.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "abe02815d6331854374cee46db6b1f948f83d9115d2121ac86f5836fef1b65a0": {
+      "editions": {
+        "2026-12-17": "serial-3_redacted.pdf",
+        "2026-06-05": "serial-3_redacted.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "ac7ee03104afa6db5f2a247c35896f21b4a496cdcdd5b1c8604e4a58e8eeaacb": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D175-BAASS_Self-Assessment_of_UAP_Analysis_Capabilities_November_2010.pdf"
+      },
+      "pages": 141,
+      "embedded": 139,
+      "ocr": 2,
+      "empty": 0,
+      "review": 2
+    },
+    "ad2fd32949337143a56a9089a193e22f953edb28b1ee07a9ad8c5330bb1b9aa1": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_8.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_8.pdf"
+      },
+      "pages": 217,
+      "embedded": 162,
+      "ocr": 54,
+      "empty": 1,
+      "review": 65
+    },
+    "ad325f2d883eb02b60b85ecd32ff9ee94bc4fd0bc4dac569ba61d7952323c6d0": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D240-Flying_Object_Report_Maryland-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "ad3b37eb9fbd20e6dc75152e486514e58ff8a1edde3d32615887ea0d19727884": {
+      "editions": {
+        "2026-12-17": "dow-uap-d63-mission-report-strait-of-hormuz-october-2020.pdf",
+        "2026-06-05": "dow-uap-d63-mission-report-strait-of-hormuz-october-2020.pdf"
+      },
+      "pages": 8,
+      "embedded": 0,
+      "ocr": 8,
+      "empty": 0,
+      "review": 0
+    },
+    "ad70e6d8f9091d432dd89d9cd803734c0a297f16cb211311feb609fb435ff360": {
+      "editions": {
+        "2026-12-17": "DoW-UAP-D083_Narrative-5_Western-US-Event.pdf"
+      },
+      "pages": 5,
+      "embedded": 4,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "adc524f76d0752104b7de33f00818bbc4d5859866751d1e356e15ac0910eda0c": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D006-SkyWatch_Incident_Report_Pacific_Ocean-2022.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "af150a6b5139abc632446c9d5999fd5abc4f3c476c6245f173faabb6e2132d10": {
+      "editions": {
+        "2026-12-17": "dow-uap-d5-mission-report-arabian-gulf-2020.pdf",
+        "2026-06-05": "dow-uap-d5-mission-report-arabian-gulf-2020.pdf"
+      },
+      "pages": 6,
+      "embedded": 2,
+      "ocr": 4,
+      "empty": 0,
+      "review": 4
+    },
+    "b0957ab5c2df409e3370811ee5bbbcc8ccbb1595ec6e3291a3b3c2f48b0f1756": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D206_Unresolved_UAP_Report_California-1953.pdf"
+      },
+      "pages": 15,
+      "embedded": 2,
+      "ocr": 13,
+      "empty": 0,
+      "review": 2
+    },
+    "b0c89c841cc35b2882660c6be912b5d4284042c83a3537596273ae33fa2dd430": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D007-SkyWatch_Incident_Report_Virginia-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "b13552c6b558408ef1e28a46158e6a45a62d74c3aac6074f74abb23bcab76fbe": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_10.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_10.pdf"
+      },
+      "pages": 184,
+      "embedded": 152,
+      "ocr": 32,
+      "empty": 0,
+      "review": 56
+    },
+    "b18179d90564ecae48fbca58e945894633ac9c37f49f5781a9406a389b457663": {
+      "editions": {
+        "2026-12-17": "2024-04-30-composite-sketch.pdf",
+        "2026-06-05": "2024-04-30-composite-sketch.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 0,
+      "empty": 1,
+      "review": 1
+    },
+    "b24365329f506d92acfae313f0ed3aef2060de17d72bf61b6c91bc035bf7dd95": {
+      "editions": {
+        "2026-12-17": "38_143685_box7_incident_summaries_173-233.pdf",
+        "2026-06-05": "38_143685_box7_incident_summaries_173-233.pdf"
+      },
+      "pages": 144,
+      "embedded": 92,
+      "ocr": 52,
+      "empty": 0,
+      "review": 7
+    },
+    "b2e4554e261e980c10251e927942300342081109a50b4ef61dc37946deade80f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D084_USArmy-Flying-Saucer-Study_1949.pdf"
+      },
+      "pages": 25,
+      "embedded": 7,
+      "ocr": 18,
+      "empty": 0,
+      "review": 6
+    },
+    "b3b3f023d70bcce3178de9fe6a019ea6db5e5145bc7e28a49308442e190ef817": {
+      "editions": {
+        "2026-12-17": "dow-uap-d16-mission-report-syria-july-2022.pdf",
+        "2026-06-05": "dow-uap-d16-mission-report-syria-july-2022.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "b41c3592aaf9e333394cedc72af497496524856126360400f54e385836f482b0": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D159-Air_Intelligence_Information_Report_Germany-1953.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "b4a933eea0c29a1c3e0f5cb6c0478bbc053911fc0f5c88158fc8fd1b0aadd10e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D221-Air_Intelligence_Information_Report_Virginia-1952.pdf"
+      },
+      "pages": 7,
+      "embedded": 6,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "b4f4f4ce6dc7687a543905990671f999cd6c5a9e579159bfda501bf6d04f4445": {
+      "editions": {
+        "2026-12-17": "dow-uap-d35-mission-report-greece-october-2023.pdf",
+        "2026-06-05": "dow-uap-d35-mission-report-greece-october-2023.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "b5513dea063f469efff564cf92a72e088e325e03211f2fd85fbaee5d6ed7f4c4": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D009_FD-302-67_Northeastern-Orb-Sighting_2026.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "b557b29df1c6f2c5ff8fa51e5cafb9ef9b61672a38ec0522658a1a13efb8bcae": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_serial_403.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_serial_403.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "b5a4f68efde9027964d44f4b6f1d0c83a57d44a842c3030f2fd8a58e5f115baf": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-011-The_Sary_Shagan_Weapons_Testing_Range.pdf"
+      },
+      "pages": 3,
+      "embedded": 1,
+      "ocr": 2,
+      "empty": 0,
+      "review": 0
+    },
+    "b612cbe81c33546e3cea6f047ada247df054cbb294a84977d4600a0c72ffeb4d": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D010_FD-302-71_Northeastern-Orb-Sighting_2026.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "b6a51b4cd1c09ff6ab811422d1af98173d1a2ba9193ee426b9b060e4cb9eea30": {
+      "editions": {
+        "2026-12-17": "255_413270_ufo_s_and_defense_what_should_we_prepare_for.pdf",
+        "2026-06-05": "255_413270_ufo_s_and_defense_what_should_we_prepare_for.pdf"
+      },
+      "pages": 94,
+      "embedded": 93,
+      "ocr": 1,
+      "empty": 0,
+      "review": 2
+    },
+    "b6cf5228f8978e6bf2482aec642c6bf0e30729b255fce5bd9646c159d28f89f5": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D158-Flying_Object_Report_Canada-1953.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "b79812908c2835d7ee838a9713885fda67f610233d4eb030d637ff99f5b7f0e5": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-PR130_Unresolved-UAP-Report-Iraq-2022.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "b79da2d091ae8e1637f58d91602758feef2341aba3c90addd9c1487cdef58109": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_2.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_2.pdf"
+      },
+      "pages": 194,
+      "embedded": 151,
+      "ocr": 42,
+      "empty": 1,
+      "review": 75
+    },
+    "b84d5ba1a5c2d0b4d052387b193d47088eaf3d1c7be87e33b382c34fe1e86f01": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D268-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf"
+      },
+      "pages": 5,
+      "embedded": 2,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "b98b58a326ea413b5fd332ba56e81869bf83e2606a744335882d0115f8d77158": {
+      "editions": {
+        "2026-12-17": "ICA-UAP-D001_Analysis_Colorado-Springs-UAP-Incident.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "b9b413c19731ce7d48c503c45cc8d00fd1be08154e0321cbf18b9a3613e31c7d": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b4.pdf",
+        "2026-06-05": "fbi-photo-b4.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "ba72ac1879acea2f3c87f6bf40983f3b5f39f03038e1b59f907d136b0f02eab4": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_3.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_3.pdf"
+      },
+      "pages": 190,
+      "embedded": 147,
+      "ocr": 41,
+      "empty": 2,
+      "review": 47
+    },
+    "bad1c2ea8514352d74468a4ca6fdaf8db2db15d64d30c46856720d0a1be3abc0": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D005-SkyWatch_Incident_Report_Atlantic_Ocean-2020.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "bb60e830904c747b7a2a7f43b655d2c02534894529b74f36447d1a4b8f537701": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b8.pdf",
+        "2026-06-05": "fbi-photo-b8.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "bc2dc83edc60634dd69e8cb0dd2acdc3e1e1bfe598a70bcd6feb462a7422183e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D153_AAWSAP-DIRD-Quantum-Tomography-of-Negative-Energy-States-in-the-Vacuum-January-11-2011.pdf"
+      },
+      "pages": 51,
+      "embedded": 51,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "bcb2dc4da3380db92c5f0a234087f0bda0f29d1d14421c42ef3d29d5461dfa92": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D109_Mission-Report-Middle-East-2022.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "bd5478d2e420f6ff46fb06014e39027e1caa415f55efdc9bd70a849ff6990356": {
+      "editions": {
+        "2026-12-17": "dow-uap-d25-mission-report-greece-january-2024.pdf",
+        "2026-06-05": "dow-uap-d25-mission-report-greece-january-2024.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "be6de5db6f32b63619af9c5c1e444d04cc6787c004bb061131cbeb8076521d68": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D230-Flying_Object_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 1,
+      "ocr": 4,
+      "empty": 0,
+      "review": 2
+    },
+    "bea21a52d0bfcf82ca2845628f39aeaaeccb447a924babfd448ab89a57f5eb02": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D033_FD-302_Thermally-Elevated-Aerial-Object_2026.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "bef126d8702b94e760041d065bf4d6611443815a0e1ea671809bfd64319dbffb": {
+      "editions": {
+        "2026-12-17": "ODNI-UAP-D001_USPER_Narrative_Senior_USIC.pdf",
+        "2026-06-05": "ODNI-UAP-D001_USPER_Narrative_Senior_USIC.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "bfbc281190a14c522d854c0cf2699f82de419e8f8a455949871ccdc9175bf423": {
+      "editions": {
+        "2026-12-17": "dow-uap-d65-mission-report-persian-gulf-july-2020.pdf",
+        "2026-06-05": "dow-uap-d65-mission-report-persian-gulf-july-2020.pdf"
+      },
+      "pages": 8,
+      "embedded": 0,
+      "ocr": 8,
+      "empty": 0,
+      "review": 0
+    },
+    "c01f37b81070119cf91077888eff34b5f7c85ea717694422edb90a2306f8f76f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D213-Unresolved_UAP_Report_California-1949.pdf"
+      },
+      "pages": 17,
+      "embedded": 3,
+      "ocr": 14,
+      "empty": 0,
+      "review": 3
+    },
+    "c0a300d594792a2b2cd136255f29f77ca6bfefd20d5c9ee22befaea9de1d9a4d": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D211_Unresolved_UAP_Report_California-1956.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "c0a322f3544e3ba6c95257b89b2fd3aec3249c7a5d8f419e3f1826facea40a08": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_9.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_9.pdf"
+      },
+      "pages": 290,
+      "embedded": 232,
+      "ocr": 54,
+      "empty": 4,
+      "review": 89
+    },
+    "c16239abc63bf145befc043e768e6b63231dfe73b944ee64a0f2de498ff80c0f": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D029-Official_Diary_Entry_on_Flying_Saucers-1952.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "c1829e999532e5239362f9d1a96527157240fddeb7bfb87310e3c522d9a6eb17": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D142_AAWSAP-DIRD-Concepts-for-Extracting-Energy-from-the-Quantum-Vacuum-April-6-2010.pdf"
+      },
+      "pages": 57,
+      "embedded": 57,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "c1c48d35943e6522fc285592453136526b6e41fed23b61a0e81ac61b68d8bde6": {
+      "editions": {
+        "2026-12-17": "38_143685_box7_incident_summaries_1-100.pdf",
+        "2026-06-05": "38_143685_box7_incident_summaries_1-100.pdf"
+      },
+      "pages": 209,
+      "embedded": 25,
+      "ocr": 183,
+      "empty": 1,
+      "review": 39
+    },
+    "c2bd370cdadc2f17649830713d55731aa22ceb76940fd64ae7ffc86fc0559261": {
+      "editions": {
+        "2026-12-17": "dow-uap-d58-range-fouler-debrief-na-october-2020.pdf",
+        "2026-06-05": "dow-uap-d58-range-fouler-debrief-na-october-2020.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "c33b63109ce1e9d53f700c00d05728cb53bd17d863b1e2e81a40486ceb9f978e": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D005_FD-1057-04_Northeastern-US_2024.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "c38d267441b19350df557d9f3bfbd689fb5ba0619366373a7b9e6f8dce84bb8c": {
+      "editions": {
+        "2026-12-17": "serial_5_redacted_redacted.pdf",
+        "2026-06-05": "serial_5_redacted_redacted.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "c3a722892229c6da31db714aabfbe19ad86b82732258114a596cc076ea69d526": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_4.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_4.pdf"
+      },
+      "pages": 214,
+      "embedded": 173,
+      "ocr": 39,
+      "empty": 2,
+      "review": 62
+    },
+    "c4cae44b6ac7b4f4916ddff140d47b1e2a6ddc80ed72985877c07401d17fd76a": {
+      "editions": {
+        "2026-12-17": "dow-uap-d7-mission-report-arabian-gulf-2020.pdf",
+        "2026-06-05": "dow-uap-d7-mission-report-arabian-gulf-2020.pdf"
+      },
+      "pages": 6,
+      "embedded": 1,
+      "ocr": 5,
+      "empty": 0,
+      "review": 5
+    },
+    "c5cfbc8bacca29db64346aaa03846a6e36eab01ac09e1e93d8d50028593cf3f9": {
+      "editions": {
+        "2026-12-17": "dow-uap-d44-range-fouler-arabian-sea-october-2020.pdf",
+        "2026-06-05": "dow-uap-d44-range-fouler-arabian-sea-october-2020.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "c624c30edbb0ea09976246e21b63b23b411009a57903ef2d3c2e33088a919674": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D195-Air_Intelligence_Information_Report_New_Mexico-1957.pdf"
+      },
+      "pages": 7,
+      "embedded": 7,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "c6c33cf9f578f24210e3d6454139f20279d025f6d25b4bc6bf3cc3d27865e7fe": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-016-Sightings_of_Unidentified_Flying_Ojbects_in_Ladakh_Nepal_Sikkim_and_Bhutan.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "c70c7334e7b8f38701fc9951e356cc702c194caaeae12f6e5a41c1bf0c2463e9": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b6.pdf",
+        "2026-06-05": "fbi-photo-b6.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "c7263ab15946e6b5407db19dc4e2abda7e11a670adb83c722a2f78d4c6650675": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D166-MUFON-Reports_Prepared_for_BAASS-November_2008.pdf"
+      },
+      "pages": 26,
+      "embedded": 24,
+      "ocr": 2,
+      "empty": 0,
+      "review": 2
+    },
+    "c7b784b889f0b4597445a8a134ca5ce11c4a142cae74ae15c45e3e4042bbc9fc": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D155-Air_Intelligence_Information_Report_Saudi_Arabia-1957.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "c806cf137625c535a0f8afe6e9c013594abe1fcb37e7b11ac490e012533e50c2": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D008-SkyWatch_Incident_Report_Vermont-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "c811e22e4fe1a2abc55570a6199b6c2eb0349e2f29323457c3ca9f58b21a66fb": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D233-Excerpt_from_USAF_UFO_Report_Virginia-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 3,
+      "ocr": 1,
+      "empty": 0,
+      "review": 2
+    },
+    "c92a15a1927db0248dba6b6485d96f21d9fae82bad36c99e9ec2f3fd16737c98": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D141_AAWSAP-DIRD-Metamaterials-for-Aerospace-Applications-April-6-2010.pdf"
+      },
+      "pages": 38,
+      "embedded": 38,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "ca596a44820b275f3e3ba41ddabd9ed8f124b68f8c3207d4c34d8afb1a48a94c": {
+      "editions": {
+        "2026-12-17": "NASA-UAP-D016_Preliminary-Gemini-4-Crew-Debriefing_Part1_1965.pdf"
+      },
+      "pages": 340,
+      "embedded": 337,
+      "ocr": 3,
+      "empty": 0,
+      "review": 5
+    },
+    "ca9563779824e306f11393612fe6503f39877c6d5be03e77c875e928ee116b54": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D042-Range-Fouler-Debrief-Arabian-Gulf-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "cacc091d94b893c88a59f3bcc8c828bf83f21ec995fe2bddfce1a52b204a7534": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D163-Air_Intelligence_Information_Report_Sweden-1953.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "cb235060b437ac82b6f0c16da1b99c8ce1b572aabcc0cd298087922df5f74a0c": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D243-Flying_Object_Report_Maryland-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 1
+    },
+    "cc0858e8869c329a26c690088f1204b36e54b10f162ee2ba36ee99828131df38": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D113_AAWSAP-Contract-Modification-P00002-February-2-2010.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "cc709f89f3f3de832ee3979817a3c716727dd03c2f4fe26a545f1904b29fd467": {
+      "editions": {
+        "2026-12-17": "331_120752_numeric_files_1944_1945_37153_german_armament_equipment_documents.pdf",
+        "2026-06-05": "331_120752_numeric_files_1944_1945_37153_german_armament_equipment_documents.pdf"
+      },
+      "pages": 17,
+      "embedded": 0,
+      "ocr": 17,
+      "empty": 0,
+      "review": 0
+    },
+    "cc7b83c815f91f1a8e1710cff3b287b1c578a69665f56a0140ee755a9f48983a": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D027-Office_of_Scientific_Intelligence_Briefing_on_Flying_Saucers-1952.pdf"
+      },
+      "pages": 11,
+      "embedded": 2,
+      "ocr": 9,
+      "empty": 0,
+      "review": 1
+    },
+    "cddcc196385c373ef7fd55fee4c196bfad531860a05777786cf6d90a2fd7dabd": {
+      "editions": {
+        "2026-12-17": "59_214434_sp_16__7.18.1963_.pdf",
+        "2026-06-05": "59_214434_sp_16__7.18.1963_.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "ce9c0d59d004abc754b8b29ef82a6528e40d0d964f55c3c815da47bf3ac186d5": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D238- Flying_Object_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 1,
+      "ocr": 3,
+      "empty": 0,
+      "review": 2
+    },
+    "cf1c9295e9649c9ac7175fbcbbc0046ad5cb987019a60cc6895e63d826e1a78e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D249-Project_Blue_Book_Case_File_Maryland-1952.pdf"
+      },
+      "pages": 8,
+      "embedded": 0,
+      "ocr": 8,
+      "empty": 0,
+      "review": 2
+    },
+    "d13ab718a436af2d13d1e3060e49239528b174829ba4ea89003f27da3ea3d7be": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D091_Range-Fouler-Debrief_Atlantic-Ocean_2020.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "d2ff89273ce8bf19a5e9962b210e3954d4e0153ac493a5c9d8c2c140af6a5c17": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-009-UNKNOWN-FLYING_OBJECTS_OBERVED_OVER_BUDAPEST.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "d3039ed486d8400be3263c0c438b199abfdb8ac030156baff1536f007349d315": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D001_Intelligence_Information_Report_USSR_1973.pdf",
+        "2026-06-05": "CIA-UAP-D001_Intelligence_Information_Report_USSR_1973.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "d397fc90f994bc6002c98c9ff8de02fb91007c8357076a51eabce30ee2ac5974": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D137_AAWSAP-DIRD-State-of-the-Art-and-Evolution-of-High-Energy-Lasers-March-31-2010.pdf"
+      },
+      "pages": 31,
+      "embedded": 31,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "d522d9a289caaa7b2c9143bc1e80aa37764066791097824ffeb898b500200e1e": {
+      "editions": {
+        "2026-12-17": "DoW-UAP-D082_Narrative-4_Western-US-Event.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "d52431b354af55b1e86cb454e61fd61993af3b023a38f2d9e014a9c9d18d16b4": {
+      "editions": {
+        "2026-06-05": "dow-uap-d42-range-fouler-debrief-japan-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "d6614ddb85556a5ad5476be15798b97f16fc3396e42ceffd993548d1e3201389": {
+      "editions": {
+        "2026-12-17": "dow-uap-pr20.pdf",
+        "2026-06-05": "dow-uap-pr20.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "d89f479465e82fa928366159fca7abfdc70f6d5c2b36b5bb061135a76a71fe89": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D003-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "d97b5fe67f8bc3b1c9eb15e295ebe89264bd0effdd2ec72dbc798db80e0da28c": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D201-Air_Intelligence_Information_Report_Iran-1957.pdf"
+      },
+      "pages": 3,
+      "embedded": 2,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "dbf49c096d63a44c4514179cd8305177dd725978072d598bc50228f1b6b97dd1": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D174-Utah_Ranch_Investigation_Report_April_2010.pdf"
+      },
+      "pages": 60,
+      "embedded": 51,
+      "ocr": 9,
+      "empty": 0,
+      "review": 5
+    },
+    "dc159ac90f0cc0f2e990bac1253840d78584c08bc8fbcf96c777cf30dfcae5f8": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D169-BAASS_Monthly_Report-March_2009.pdf"
+      },
+      "pages": 42,
+      "embedded": 41,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "dcf360c838ba12bb18e064e1eb064aeaa572e6c45dea9dd484970cbc1e07cf87": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D254-Project_Blue_Book_Case_File_Virginia-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 2,
+      "ocr": 1,
+      "empty": 0,
+      "review": 2
+    },
+    "dd4ce28e0489c989660daca87c859ad35376c682ca6efd6d7f71381e918b7846": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D232-Flying_Object_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 9,
+      "embedded": 2,
+      "ocr": 7,
+      "empty": 0,
+      "review": 2
+    },
+    "dde62683bf5957c1c79890d352600c1c56518b6f0092f15b1b7fe56fbd143321": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D177_Unresolved_UAP_Report_Catalina_Island-1955.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "de517f7ce71816704e5f989936587eeade1400f339bc0cb01a14733180b41172": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D152_AAWSAP-DIRD-Negative-Mass-Propulsion-January-3-2011.pdf"
+      },
+      "pages": 43,
+      "embedded": 43,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "deaadd136ab547b9978494af6added51fe2e55671111e0de7a078cd286bd518b": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 11,
+      "embedded": 1,
+      "ocr": 10,
+      "empty": 0,
+      "review": 1
+    },
+    "decf55cd5ddbb9dbd437466c7d3557ffc02a4cde5fafdfabc19fca8ce180bc28": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D150_AAWSAP-DIRD-Quantum-Computing-and-Utilizing-Organic-Molecules-in-Automation-Technology-December-10-2010.pdf"
+      },
+      "pages": 54,
+      "embedded": 53,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "df279eb59d1a57e62dd8817b748371768b50f3290a34bd245b6e3149da4baa7f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D274-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2019.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "df8741ec7bee9778646142e3c2c55c050e3c58d067fa1049683ccd1126f0110a": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D037_FD-302_Multiple-Red-Lights_2026.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e067ec3753f24fbe26501a3932bce900124efea19ce5f949368f1b74d95fb53d": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D003_Digital-Rendering_Unresolved-UAP-Report_ColoradoSprings_2022.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 0,
+      "empty": 1,
+      "review": 1
+    },
+    "e0cb6838bbdc1b8b1ebde201c51ffa5d8681a037661d0d9207d63745f9c71611": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D139_AAWSAP-DIRD-Traversable-Wormholes-Stargates-and-Negative-Energy-April-6-2010.pdf"
+      },
+      "pages": 42,
+      "embedded": 42,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e12c00b3e2d64e35eef5623499e6eb23b1bc21d304523c75d28d3f474d91d77e": {
+      "editions": {
+        "2026-12-17": "dow-uap-d28-mission-report-east-china-sea-2024.pdf",
+        "2026-06-05": "dow-uap-d28-mission-report-east-china-sea-2024.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e192e501e6be5c87ead3793856245b07d2749682a211b3bd977d58bb22cd60c7": {
+      "editions": {
+        "2026-12-17": "NASA-UAP-D021_Gemini-7-Technical-Debriefing_1965.pdf"
+      },
+      "pages": 222,
+      "embedded": 221,
+      "ocr": 1,
+      "empty": 0,
+      "review": 5
+    },
+    "e1a178f07e1eb82333fee5bcbcf41fc93f79d2fd38ba0d480ff01fd18bbddd28": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_ Washington_DC-1952.pdf"
+      },
+      "pages": 228,
+      "embedded": 37,
+      "ocr": 191,
+      "empty": 0,
+      "review": 48
+    },
+    "e1b27f7e274549e540de4cf77f9aae131cedcf3847819edd594a9825c4cad819": {
+      "editions": {
+        "2026-12-17": "059uap00012.pdf",
+        "2026-06-05": "059uap00012.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e1d583556594e3e98f0ceea5598760c9d122283c4582f7d5f6c6c9ad96ad76e3": {
+      "editions": {
+        "2026-12-17": "dos-uap-d2-cable-2-kazakhstan-january-1994.pdf",
+        "2026-06-05": "dos-uap-d2-cable-2-kazakhstan-january-1994.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e1eb779d07e32f2ee6e8cc4b17a56f52bd373136a742130d7fae3443adca3853": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-PR131_Unresolved-UAP-Report-Iraq-2022.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "e2640e79f3733d5ed3e8aebd510f130f5601555f306eefee5e1c08a24d002ad0": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D021_Analysis-of-Unconventional-Aircraft-Sightings_1955.pdf"
+      },
+      "pages": 4,
+      "embedded": 2,
+      "ocr": 2,
+      "empty": 0,
+      "review": 1
+    },
+    "e33a87a63b61b72cc688233a736cb482734ff1766e04774d83723aa9a4bf1234": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D210_Unresolved_UAP_Report_California-1957.pdf"
+      },
+      "pages": 17,
+      "embedded": 0,
+      "ocr": 17,
+      "empty": 0,
+      "review": 1
+    },
+    "e37ba50e7e0fc9dc8ee7c6ececc3ee39ef3d3a104763e8bd312ad552a94c750d": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D146_AAWSAP-DIRD-Aneutronic-Fusion-Propulsion-II-November-1-2010.pdf"
+      },
+      "pages": 36,
+      "embedded": 36,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e4f6eff0ec5c6a35e5832d4ae881ddad68c148650df77d447064c7180fafe056": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D110_AAWSAP-Statement-of-Objectives-July-18-2008.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e51a571a8cde60179645face924b6e3467145fe042b76e095d64129579496961": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D192-Air_Intelligence_Information_Report_Nebraska-1957.pdf"
+      },
+      "pages": 10,
+      "embedded": 10,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e603ffbc39458140aadf4610b048d44c2162ca4feb4492b1ea9270b1da8508da": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D122_AAWSAP-DIRD-Invisibility-Cloaking-Theory-and-Experiments-March-2-2010.pdf"
+      },
+      "pages": 29,
+      "embedded": 29,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e6bd0d26ec339371945f751c272cf1a05a6cc3c6db47270290acd87330a8a12e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D205_Air_Intelligence_Information_Report_Japan-1956.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e773fe838b690aab4ce30feb3e431bbeb84e152f4420e8c75a0685f61a9351a2": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D117_AAWSAP-DIRD-Metallic-Glasses-for-Aerospace-Applications-December-14-2009.pdf"
+      },
+      "pages": 30,
+      "embedded": 30,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e77a2ce47520686fe2cacc55ce8fdf7820a7614a4eefe9cc0c75b19dff7f4472": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009.pdf"
+      },
+      "pages": 538,
+      "embedded": 223,
+      "ocr": 315,
+      "empty": 0,
+      "review": 9
+    },
+    "e855036eff934384ffa6fdb044debcae5ef4758788cb318a238ebf6d2e0fe505": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D112_AAWSAP-Contract-Modification-P00001-September-2-2009.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "e91344aaa3cae8760bb695db30416048d94d333d3cf8e616dfd878ef60731379": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D014_Correspondence-Relating-to-UFO-Sightings_1967_1974.pdf"
+      },
+      "pages": 5,
+      "embedded": 5,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "ea1cd5296143f378db533066b524c32c1ecfbfd43d74ec6be7d832c20fa271bb": {
+      "editions": {
+        "2026-12-17": "dow-uap-d23-mission-report-united-arab-emirates-october-2023.pdf",
+        "2026-06-05": "dow-uap-d23-mission-report-united-arab-emirates-october-2023.pdf"
+      },
+      "pages": 9,
+      "embedded": 9,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "eaa9a2e8a96ab61bf2a4e1bac1a68b6a896f2fec16fb2b11a158072d9e9ba58e": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-006_Sighting_of_Unconventional_Aircraft.pdf"
+      },
+      "pages": 2,
+      "embedded": 1,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "eb7c8e63dba1faced3947a1b0500a5b9f9e7ab7c043c740ffd876896b19c967a": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D185-Review_of_AAWSAP_Special_Access_Program_Request_November-2009.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "ebc59234455584cc39dc5ea8d7eff300c1d754afc259466e6b88bdeed32382d6": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D231-Flying_Object_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 3,
+      "ocr": 2,
+      "empty": 0,
+      "review": 2
+    },
+    "ec72132902a2f50d2ab032031386710fef1d1ae1face0226a90243f61d9347b4": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D017_General_Correspondence_Of_Sandia.pdf",
+        "2026-06-05": "DOW-UAP-D017_General_Correspondence_Of_Sandia.pdf"
+      },
+      "pages": 116,
+      "embedded": 101,
+      "ocr": 15,
+      "empty": 0,
+      "review": 19
+    },
+    "ecbf02ef0e984c6f1d12621c261473d102f52d4aa8bf9bc08baf4bfeeb7e821e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D204-Air_Intelligence_Information_Report_Virginia-1957.pdf"
+      },
+      "pages": 10,
+      "embedded": 9,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "ed6e3824974865fe91667f834c2aba6e3f3d503a5913928dfefb62425279d2e4": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_sub_a.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_sub_a.pdf"
+      },
+      "pages": 124,
+      "embedded": 118,
+      "ocr": 6,
+      "empty": 0,
+      "review": 4
+    },
+    "ed97686fb1301e3a12e19d91f833f31da5b97065ef85560fc6d8fce7b7c2265d": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_section_5.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_section_5.pdf"
+      },
+      "pages": 209,
+      "embedded": 163,
+      "ocr": 36,
+      "empty": 10,
+      "review": 73
+    },
+    "ef512270fb5b4141bbd34615d1ce7c7560871f9b25a81ed0444e2f5073db32b7": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 3,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "ef776d6b24b64d878ff3c3d2637e87121bfc1dcc152092ab81fc0f3391be6515": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D181_Unresolved_UAP_Report_Catalina_Island-1949.pdf"
+      },
+      "pages": 3,
+      "embedded": 2,
+      "ocr": 1,
+      "empty": 0,
+      "review": 1
+    },
+    "f06d7e88e5dcb83f8e9b2c7a333209b09a3d24b892f0b273d2e0195b3bca0135": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D237-Flying_Object_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 2
+    },
+    "f17fd0343afa76340d11906f7bcfa92aa05a0bfb06b8da05ad4dee951be4c817": {
+      "editions": {
+        "2026-12-17": "CIA-UAP-D028-Assessment_of_National_Security_Issues_Relating_to_Flying_Saucers-1952.pdf"
+      },
+      "pages": 4,
+      "embedded": 0,
+      "ocr": 4,
+      "empty": 0,
+      "review": 1
+    },
+    "f21f4ae91e51810bfa8a6fce6c422f2bbf99c6277871846c642f987954c042f6": {
+      "editions": {
+        "2026-12-17": "dow-uap-d51-email-correspondence-pacific-time-zone-march-2023.pdf",
+        "2026-06-05": "dow-uap-d51-email-correspondence-pacific-time-zone-march-2023.pdf"
+      },
+      "pages": 6,
+      "embedded": 5,
+      "ocr": 1,
+      "empty": 0,
+      "review": 2
+    },
+    "f2d96af041ac6d451eb716109e2fd606d6071e7504f91e429ad6e8d5ae654745": {
+      "editions": {
+        "2026-12-17": "fbi-photo-b17.pdf",
+        "2026-06-05": "fbi-photo-b17.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "f34e073230ac81d460efcd7f45f04d0b21a81d61cd8e8a9a9b7a89088da88819": {
+      "editions": {
+        "2026-12-17": "USG-UAP-D002-Interagency_Correspondence_Concerning_Space_Fragments-1962_1964.pdf"
+      },
+      "pages": 72,
+      "embedded": 58,
+      "ocr": 14,
+      "empty": 0,
+      "review": 5
+    },
+    "f3a602858ee185380d6d5c985fa1bd8e89350336d8871842029eeacbdd683f20": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D171-BAASS_Monthly_Report_June_2009.pdf"
+      },
+      "pages": 134,
+      "embedded": 133,
+      "ocr": 1,
+      "empty": 0,
+      "review": 2
+    },
+    "f4ca1d6db66a984eff37e7cc00de6aeb6e0965d26259d66a86cc1486ff3f80fe": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D129_AAWSAP-DIRD-Metallic-Spintronics-March-23-2010.pdf"
+      },
+      "pages": 27,
+      "embedded": 27,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "f4e32ad8b05c42585cd8c281e00eb5823e007c4139a62dc3ad0e595477fa5c5e": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D009-SkyWatch_Incident_Report_Arizona-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "f5885b95b57a81c08f0595c02950a07c250db050562520c52fb74f2195787166": {
+      "editions": {
+        "2026-12-17": "dow-uap-d55-mission-report-syria-november-2016.pdf",
+        "2026-06-05": "dow-uap-d55-mission-report-syria-november-2016.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "f5cfb310e3064e34c55c4b1a256285da71050915ff3559ea70529b101f248c5c": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D007_FD-1057-06_Northeastern-US_2024.pdf"
+      },
+      "pages": 4,
+      "embedded": 4,
+      "ocr": 0,
+      "empty": 0,
+      "review": 1
+    },
+    "f68183478c9024c0c14b1042a927e17c362e9dd66d67fcf3189bc29e27773bfb": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D191-Air_Intelligence_Information_Report_Texas-1957.pdf"
+      },
+      "pages": 21,
+      "embedded": 18,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "f72a51b4199db2d1758ac9796a4c1b669ba6013a7fae10a609150eaf0293eefd": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D168-BAASS_Project_Management_Plan-December_2008.pdf"
+      },
+      "pages": 49,
+      "embedded": 48,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "f73ffa1579ecc8916492166021bac801e421f058779127e8bb4bf1ded02cc3a1": {
+      "editions": {
+        "2026-12-17": "FBI-UAP-D002_FD-1057_Unresolved-UAP-Report_ColoradoSprings_2022.pdf"
+      },
+      "pages": 2,
+      "embedded": 2,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "f7dc80a623b92d1e593def383a1aeb7f0e7e8647610c18b66c77350d9d65c663": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D246-Flying_Object_Report_Washington_DC-1952.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 1
+    },
+    "f7dce86c6a5256b0d84a3e4444bd174f487a2cb7e690bb7ca710041179bda915": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D183-Correspondence_from_Senator_Harry_Reid_June_24-2009.pdf"
+      },
+      "pages": 4,
+      "embedded": 2,
+      "ocr": 2,
+      "empty": 0,
+      "review": 0
+    },
+    "f910ee9ef3a49215f30b03cf3b0947ac293f6775e1b4930b237f36383d47aeb7": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D214-US_Air_Force_Flying_Discs_File-1952.pdf"
+      },
+      "pages": 325,
+      "embedded": 77,
+      "ocr": 247,
+      "empty": 1,
+      "review": 81
+    },
+    "f96457d53f3cd65aec3fc539e7138cc42a5ea962654a83c75abbd0f13d54383c": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D086_USNavy-Report-of-Flying-Discs_1948.pdf"
+      },
+      "pages": 3,
+      "embedded": 0,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "f9deed9063306b0c45a5a0f6b754db6967f7dc3a0ed66097f154be4b0f033399": {
+      "editions": {
+        "2026-12-17": "dow-uap-d10-mission-report-middle-east-may-2022.pdf",
+        "2026-06-05": "dow-uap-d10-mission-report-middle-east-may-2022.pdf"
+      },
+      "pages": 6,
+      "embedded": 6,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "f9e2e45ed144741fffd082f6a56183824cc6e97fd117a0a8b4c9797b96e8bddd": {
+      "editions": {
+        "2026-12-17": "FAA-UAP-D004-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "fa4ccf3c5f4845b727d61afbcc910711c1aa4f299d940e7bd846af935ffccf1e": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D187-DIA_Talking_Paper_for_Senator_Reid_Engagement_January-2009.pdf"
+      },
+      "pages": 1,
+      "embedded": 0,
+      "ocr": 1,
+      "empty": 0,
+      "review": 0
+    },
+    "fafb11efae96654a947177809349c9e10d0149d87c23f5f3af18a57e0b5dfae3": {
+      "editions": {
+        "2026-12-17": "65_hs1-834228961_62-hq-83894_serial_164.pdf",
+        "2026-06-05": "65_hs1-834228961_62-hq-83894_serial_164.pdf"
+      },
+      "pages": 137,
+      "embedded": 121,
+      "ocr": 16,
+      "empty": 0,
+      "review": 17
+    },
+    "fba3d122edc3f175d607489cd068c2d6ea803923fb63569c64fd5d371483e02f": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D220-Air_Intelligence_Information_Report_Maryland-1952.pdf"
+      },
+      "pages": 5,
+      "embedded": 0,
+      "ocr": 5,
+      "empty": 0,
+      "review": 0
+    },
+    "fc5b1c8ab566157080d8137cdbbbf7f2c3d74e7e1fae52d49dcd5c44b06237ba": {
+      "editions": {
+        "2026-12-17": "341_110448_records_relating_to_the_collection_and_dissemination_of_intelligence_1948-1955-ts_cont_no.2_2-5300-2-5399.pdf",
+        "2026-06-05": "341_110448_records_relating_to_the_collection_and_dissemination_of_intelligence_1948-1955-ts_cont_no.2_2-5300-2-5399.pdf"
+      },
+      "pages": 7,
+      "embedded": 4,
+      "ocr": 3,
+      "empty": 0,
+      "review": 0
+    },
+    "fc84698755632a7b9f00784d765952f5b81a93acc0fc430287c2dff6d520ccb5": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D182-AAWSAP_Statement_of_Work_August-2008.pdf"
+      },
+      "pages": 7,
+      "embedded": 3,
+      "ocr": 4,
+      "empty": 0,
+      "review": 0
+    },
+    "fd3b139e6b9ad4e3b697561f1712541e54668617fe8be72f9214124e4325c793": {
+      "editions": {
+        "2026-12-17": "NASA-UAP-D019_Gemini-5-Technical-Debriefing_Part1_1965.pdf"
+      },
+      "pages": 223,
+      "embedded": 222,
+      "ocr": 1,
+      "empty": 0,
+      "review": 4
+    },
+    "fd4a81460faf039439a5f5c1eb99087d87db5be7dc0c1b802ca683965b5d3336": {
+      "editions": {
+        "2026-12-17": "LLE-UAP-D001_Transcript-of-an-Unresolved-UAP-Report-Colorado-October-2023.pdf"
+      },
+      "pages": 1,
+      "embedded": 1,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "fd4deb1e48fcfa7fd2370b6459877882e6d6fdd0226ecaa881a45fba690172df": {
+      "editions": {
+        "2026-12-17": "dow-uap-d32-mission-report_-syria-october-2024.pdf",
+        "2026-06-05": "dow-uap-d32-mission-report_-syria-october-2024.pdf"
+      },
+      "pages": 10,
+      "embedded": 10,
+      "ocr": 0,
+      "empty": 0,
+      "review": 0
+    },
+    "fe0bf7fdc0452d7779237fb7d8d5795e2e969cbb245bec113a3e8b59e282448c": {
+      "editions": {
+        "2026-12-17": "DOW-UAP-D208-Unresolved_UAP_Report_California-1965.pdf"
+      },
+      "pages": 14,
+      "embedded": 2,
+      "ocr": 12,
+      "empty": 0,
+      "review": 2
+    }
+  }
+}

@@ -513,6 +513,19 @@ async function check() {
       land.src = "img/land.svg";
       await land.decode();
     });
+    await offline.goto(pathToFileURL(path.join(root,"index.html")).href+"#catalogue");
+    assert.equal(await offline.evaluate(()=>Boolean(window.PDF_PAGES)),false);
+    await offline.locator("#pdf-toggle").click();
+    await offline.locator("#search").fill('"Project Blue Book"');
+    await offline.locator(".pdf-snippet mark").first().waitFor();
+    const result = offline.locator(".record").first();
+    await result.click();
+    await offline.locator(".page-text mark.current").waitFor();
+    assert.match(await offline.locator(".pdf-reader a").getAttribute("href"),/#page=\d+$/);
+    await offline.getByRole("button",{name:"Next match",exact:true}).click();
+    const txt = offline.waitForEvent("download");
+    await offline.getByRole("button",{name:"Download TXT"}).click();
+    assert.match(await fs.readFile(await (await txt).path(),"utf8"),/^Page 1 /);
     await offline.close();
     console.log("PASS offline file:// record navigation");
   } finally { await browser.close(); }

@@ -4,6 +4,14 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.7.0 — 2026-12-17
+
+- Added page-level PDF search for the December and June snapshots. The 416 December PDFs and the earlier version of D042 have separate entries by file hash.
+- Processed 14,744 pages in the December snapshot. OCR supplied 3,308 pages. No text was detected on 66 pages, including four entire image documents.
+- Added a document reader with highlighted passages, match and page navigation, source page links and TXT downloads. Catalogue searches keep their previous behaviour.
+- Added a lazy offline index, incremental PDFKit and Tesseract extraction, page quality flags, a coverage report and a downloadable text bundle.
+- Added tests for text search, PDF editions, cache reuse, integrity and offline browsing. Original snapshots and attachments remain unchanged.
+
 ## 1.6.0 — 2026-12-17
 
 - Added the December 17 catalogue with 602 records from nine releases through December 11. The June 5 edition remains available at its original URLs. The comparison shows 380 additions, 51 modified records and no removals.

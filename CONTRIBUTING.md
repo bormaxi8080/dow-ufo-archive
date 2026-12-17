@@ -36,6 +36,10 @@ Open the [monitoring guide](docs/monitoring.md) before accepting changes. Review
 
 Keep preview files separate from the attachment inventory. For a new video, use the poster referenced by its DVIDS player and add its source URL and JPEG hash to [posters.json](img/video/posters.json). Name the JPEG after the DVIDS video ID. For a PDF, use its public first-page thumbnail or render the first page from a verified mirror copy. Name the WebP after the Drive file ID and record its hash in [pages.json](img/documents/pages.json). Document the sources and conversion in [image credits](img/CREDITS.md#media-gallery). Rebuild the site after changing either index.
 
+## Index PDF text
+
+See the [PDF extraction guide](docs/pdf-search.md) for the macOS toolchain, cache, coverage report and portable TXT archive. Refresh the PDF index after changes to the set of attachments. Review page quality before publishing. Commit the index and report together.
+
 ## Check a release
 
 ```sh
@@ -44,8 +48,9 @@ for manifest in data/mirror/*.sha256; do
   python3 scripts/validate_snapshot.py --require-complete --date "$(basename "$manifest" .sha256)"
 done
 python3 scripts/build_site.py --check
+python3 scripts/pdf_index.py --check
 python3 -m unittest discover -s tests
-node --test tests/test_navigation.cjs
+node --test tests/test_navigation.cjs tests/test_pdf_search.cjs
 node --check web/archive.js
 node --check web/media.js
 node --check web/explore.js

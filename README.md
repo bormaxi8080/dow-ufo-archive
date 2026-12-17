@@ -16,6 +16,14 @@ Explore **602 records across nine releases** in the [Department of War UFO archi
 
 [![Six lunar photographs selected by format, location and date range](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Moon&from=1969-01-01&to=1972-12-31&type=image#catalogue)
 
+## Search inside PDFs
+
+[Find “Project Blue Book” in the December PDFs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&field=text&q=%22Project%20Blue%20Book%22#catalogue) · [Extraction and coverage](docs/pdf-search.md) · [Download all TXT files](https://drive.google.com/file/d/1C4Az83LHgOzxzmDAtJHMMf5jvOZwan51/view?usp=drivesdk)
+
+- Select **Search inside PDFs** to search 416 documents. A result shows the page number and matching passage. Open a result to move between matches, select a page or download the full text.
+- Choose **All fields** to include catalogue metadata and PDF text. **Exact phrase** keeps the words together. **Catalogue** preserves the original metadata search.
+- Text loads on demand and works offline in a complete checkout. Scans, handwriting and redactions can affect recognition. Check the source page before citing a passage.
+
 ## Search the catalogue
 
 [Open the interactive archive](https://bormaxi8080.github.io/dow-ufo-archive/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. All 14 image records have local previews. Opening original attachments and Drive copies requires a connection.
@@ -131,7 +139,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.6.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.6.0/data/2026-12-17.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.7.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.7.0/data/2026-12-17.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 

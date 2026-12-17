@@ -248,11 +248,19 @@ function reset() {
   $("mirrored").checked = $("linked").checked = false;
   render();
 }
-function filterRows() {
+const pdfSearch = window.PdfSearch({node, button, link, normal});
+const pdfDigest = row => row.document_kind === "pdf" ? capture.files[basename(row)]?.sha256 : undefined;
+let searchRevision = 0;
+function filterRows(next, revision) {
   const query = $("search").value.toLowerCase().replace(/[“”]/g, '"');
   const terms = Array.from(query.matchAll(/"([^"]+)"|([^\s"]+)/g), m => normal(m[1] || m[2])).filter(Boolean);
   const field = $("field").value, place = $("location").value;
   const from = $("from").value, to = $("to").value;
+  if (!pdfSearch.prepare(field,query,terms,()=>{
+    if (revision !== searchRevision) return;
+    render(next,false);
+    if (dialogRecord && $("detail").open && currentRecord) showRecord(currentRecord);
+  })) return [];
   const byRelease = $("date-field").value === "release";
   const selected = Object.entries(filters).filter(([,set]) => set.size);
   const rows = capture.rows.filter((r,i) => {
@@ -262,7 +270,7 @@ function filterRows() {
       const range = byRelease ? [released(r.release_date), released(r.release_date)] : capture.incidents[r.id];
       if (!range || (from && range[1] < from) || (to && range[0] > to)) return false;
     }
-    return terms.every(term => searchIndex[i][field].includes(term)) &&
+    return pdfSearch.matches(field, searchIndex[i], pdfDigest(r), terms) &&
       selected.every(([key,set]) => set.has(facet(r,key))) &&
       (!$("mirrored").checked || Object.hasOwn(capture.files,basename(r)));
   });
@@ -281,7 +289,15 @@ function render(next = 1, save = true) {
   $("range-note").textContent = $("date-field").value === "release" ?
     "Both dates are inclusive." : "Approximate dates match if their period overlaps the range.";
   $("to").setAttribute("aria-invalid", String(Boolean(reversed)));
-  results = reversed ? [] : filterRows();
+  const mode = $("field").value;
+  $("pdf-toggle").setAttribute("aria-pressed", String(mode==="text"));
+  $("pdf-help").textContent = mode==="text" ? 'Match all words in one PDF or quote a phrase.' :
+    mode==="full" ? "Catalogue fields and PDF pages" :
+    mode==="phrase" ? "Consecutive words in a catalogue field or on one PDF page" :
+    capture.info.by_kind.pdf+" documents · Text layers and OCR";
+  $("pdf-status").textContent = "";
+  searchRevision++;
+  results = reversed ? [] : filterRows(next, searchRevision);
   const total = results.length;
   const pages = Math.ceil(total/pageSize);
   page = Math.max(1, Math.min(next, pages));
@@ -332,6 +348,10 @@ function render(next = 1, save = true) {
   $("rows").replaceChildren();
   $("pages").replaceChildren();
   $("pages").hidden = !total;
+  if (!total && $("pdf-status").textContent) {
+    $("count").textContent = "Searching…";
+    return;
+  }
   if (!total) {
     const empty = node("p", reversed ? "The start date must be on or before the end date." :
       "No matching records. Try another term or clear your filters.","empty");
@@ -371,6 +391,7 @@ function render(next = 1, save = true) {
     const connections = Object.keys(capture.related[r.id] || {}).length;
     if (connections) meta.push(connections + " related");
     if (meta.length) title.append(node("span",meta.join(" · "),"record-meta"));
+    pdfSearch.snippet(title,pdfDigest(r));
     main.append(pill,title);
     el.append(main, node("span",r.agency,"secondary agency"),
       node("span",dateLabel(released(r.release_date)),"secondary"),node("span","›","arrow"));
@@ -464,6 +485,7 @@ function showRecord(r) {
   actions.append(link("Source entry",r.detail_url,"open"),link("Original file",r.download_url,"open"));
   if (copy) actions.append(link("Drive copy",copy.url,"open"));
   content.append(attrs,actions);
+  if (pdfDigest(r)) pdfSearch.reader(content,r,pdfDigest(r));
   content.append(node("h3","Source summary"), node("p",r.summary || "No summary supplied."));
   appendRelated(content,actions,r);
   content.append(node("h3","Archive reference"),node("p",r.id,"hash"),node("p",r.download_path,"hash"));
@@ -500,7 +522,7 @@ function about() {
   content.append(node("p","OSINTech preserves the US Department of War catalogue. The June 5 snapshot came from Oriol Web Crawler v.1. The December 17 snapshot uses an independent CSV copy from PURSUE UFO Tracker and media links from DVIDS. Inclusion here does not verify the event or its cause."),
     node("p","Each row describes a catalogue entry. Multiple entries may refer to one file. Release dates refer to publication. Incident dates can be incomplete or approximate. The timeline uses the first year of a range. Two-digit years fall within the 100 years ending in the capture year. Undated records include blanks and N/A."),
     node("h3","Search and export"),
-    node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select VIRIN or DVIDS ID to search only that identifier.'),
+    node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select Document text for PDF pages, All fields to include catalogue fields, or Exact phrase for consecutive words. Select VIRIN or DVIDS ID to search only that identifier.'),
     node("p","Select formats above the search box. Choices within a filter use OR. Different filters use AND. Date ranges include both endpoints. Unknown incident dates are excluded from incident ranges. Copy link saves the snapshot, search, filters, order and page."),
     node("h3","Updates"),
     node("p","NEW marks records added since the previous reviewed snapshot, or the newest release in the first snapshot. UPDATED marks changes to an existing record or its indexed file. Monitoring leads stay separate until reviewed."),
@@ -550,6 +572,11 @@ function download(format, rows = results, name = "uap") {
 
 document.querySelector(".skip").onclick = e => {
   e.preventDefault();
+  $("search").focus();
+};
+$("pdf-toggle").onclick = () => {
+  $("field").value = $("field").value === "text" ? "all" : "text";
+  render();
   $("search").focus();
 };
 $("search").oninput = () => render();
