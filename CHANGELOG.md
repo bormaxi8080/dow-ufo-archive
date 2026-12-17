@@ -6,6 +6,8 @@ Dates use UTC. Each release has a matching Git tag. Major versions change the pu
 
 ## Unreleased
 
+- Replaced the generated artwork and schematic map in Related projects with FBI Photo A6, the 1952 Salem photograph, a UAP Trace screenshot and a frame from the UFO Sightings demo. Added [image credits](img/CREDITS.md#related-project-previews).
+
 - Added illustrated links to [PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/), [UFO Evidence](http://ufoevidence.org/) and [UAP Trace](https://uaptrace.org/) in the README, below the catalogue and in the research guide.
 
 ## 1.1.0 — 2026-12-16

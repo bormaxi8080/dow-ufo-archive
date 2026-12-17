@@ -288,7 +288,7 @@ function guide() {
   content.append(node("h3","Related projects"), $("related").querySelector(".related-cards").cloneNode(true));
   for (const [name,url,image] of [
     ["1I/ʻOumuamua Investigations","bormaxi8080/ouamuamua","eso1737b.jpg"],
-    ["UFO Sightings · interactive map","wlouie1/UFO-Sightings","sightings.svg"]]) {
+    ["UFO Sightings · interactive map","wlouie1/UFO-Sightings","related/ufo-sightings-map.webp"]]) {
     const item = link(name,"https://github.com/" + url,"project");
     const img = node("img");
     img.alt = "";
@@ -296,7 +296,7 @@ function guide() {
     item.prepend(img);
     content.append(item);
   }
-  content.append(node("p","Photograph © ESO/K. Meech et al. · CC BY 4.0. Map illustration is schematic."),
+  content.append(node("p","ʻOumuamua © ESO/K. Meech et al. · CC BY 4.0. UFO Sightings frame from wlouie1’s demo. Map © OpenStreetMap contributors and CARTO."),
     link("Image sources and terms","https://github.com/bormaxi8080/dow-ufo-archive/blob/main/img/CREDITS.md"));
 }
 function about() {

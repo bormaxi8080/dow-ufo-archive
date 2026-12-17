@@ -38,17 +38,26 @@ class ReleaseTests(unittest.TestCase):
     def test_related_projects(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8").split("## Related projects")[1]
         page = (ROOT / "index.html").read_text(encoding="utf-8").split('id="related"')[1].split("</section>")[0]
-        for slug, url in (
-            ("pursue-archive", "https://war-gov-ufo-release-1.vercel.app/"),
-            ("ufo-evidence", "http://ufoevidence.org/"),
-            ("uap-trace", "https://uaptrace.org/"),
+        credits = (ROOT / "img/CREDITS.md").read_text(encoding="utf-8")
+        for preview, url in (
+            ("featured/fbi-photo-a006.webp", "https://war-gov-ufo-release-1.vercel.app/"),
+            ("related/salem-1952.jpg", "http://ufoevidence.org/"),
+            ("related/uap-trace-overview.webp", "https://uaptrace.org/"),
         ):
-            asset = f"img/related/{slug}.webp"
             for text in (readme, page):
                 self.assertIn(f'href="{url}"', text)
-                self.assertIn(f'src="{asset}"', text)
+                self.assertIn(f'src="img/{preview}"', text)
             self.assertIn(f"]({url})", readme)
-            self.assertEqual((ROOT / asset).read_bytes()[8:12], b"WEBP")
+            self.assertIn(f"]({preview})", credits)
+            data = (ROOT / "img" / preview).read_bytes()
+            if preview.endswith(".webp"):
+                self.assertEqual(data[8:12], b"WEBP")
+            else:
+                self.assertTrue(data.startswith(b"\xff\xd8\xff"))
+
+        for preview in ("eso1737b.jpg", "related/ufo-sightings-map.webp"):
+            self.assertIn(f"](img/{preview})", readme)
+            self.assertIn(f"]({preview})", credits)
 
     def test_archive_cover(self):
         name = "nasa-uap-vm5-apollo-12-1969.jpg"
@@ -67,7 +76,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn(record["download_url"], credits)
 
     def check_path(self, folder, link):
-        if link.startswith(("https://", "#")) or link == "http://ufoevidence.org/":
+        if link.startswith(("https://", "http://ufoevidence.org/", "#")):
             return
         path = (folder / link.split("#")[0]).resolve()
         self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), link)

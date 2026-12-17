@@ -53,13 +53,27 @@ async function check() {
           assert.ok((await card.locator("span").last().innerText()).length > 50);
           assert.equal(await card.getAttribute("target"), "_blank");
           assert.equal(await card.getAttribute("rel"), "noopener noreferrer");
+          const caption = card.locator("figcaption");
+          assert.ok(await caption.isVisible());
+          assert.ok(await caption.evaluate(el => el.scrollWidth <= el.clientWidth + 1), name);
           await card.locator("img").evaluate(img => img.decode());
+          assert.equal(await card.locator("img").evaluate(img => getComputedStyle(img).objectFit), "contain");
         }
         assert.ok(await cards.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       }
       await checkProjects("#related");
+      if (width === 1440) {
+        await page.setViewportSize({width:800,height:900});
+        await checkProjects("#related");
+        await page.setViewportSize({width,height:900});
+      }
       await page.locator("#sources").click();
       await checkProjects("#content");
+      for (const preview of ["eso1737b.jpg", "related/ufo-sightings-map.webp"]) {
+        const image = page.locator('#content .project img[src="img/' + preview + '"]');
+        assert.ok(await image.isVisible(), preview);
+        await image.evaluate(img => img.decode());
+      }
       await page.locator("#close").click();
       await page.locator("#detail").waitFor({state:"hidden"});
       // Verify external destinations without contacting the payment service.

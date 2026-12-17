@@ -93,19 +93,19 @@ You can search and download the archive for free. If it helps your research, a c
 
 | Preview | Archive or registry |
 |---|---|
-| <a href="https://war-gov-ufo-release-1.vercel.app/"><img src="img/related/pursue-archive.webp" width="172" alt="Archive folder with redacted pages and a radar sweep"></a> | **[PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/)**<br>Search three 2026 releases from war.gov by agency, location or keyword. The June 12 release extends beyond this archive’s June 5 snapshot. |
-| <a href="http://ufoevidence.org/"><img src="img/related/ufo-evidence.webp" width="172" alt="Film camera and photographs of a night sky"></a> | **[UFO Evidence](http://ufoevidence.org/)** · HTTP<br>Browse historical UFO photographs, case summaries and eyewitness reports, with articles organized by topic. |
-| <a href="https://uaptrace.org/"><img src="img/related/uap-trace.webp" width="172" alt="Researcher profile card with a timeline"></a> | **[UAP Trace](https://uaptrace.org/)**<br>Explore profiles of researchers in UAP, antigravity and related fields, with citations and a timeline of documented deaths and disappearances. |
+| <a href="https://war-gov-ufo-release-1.vercel.app/"><img src="img/featured/fbi-photo-a006.webp" width="190" alt="A dark spot near the crosshairs in a redacted monochrome image"></a><br><sub>FBI Photo A6 · Release 01</sub> | **[PURSUE Archive](https://war-gov-ufo-release-1.vercel.app/)**<br>Search three 2026 releases from war.gov by agency, location or keyword. The June 12 release extends beyond this archive’s June 5 snapshot. |
+| <a href="http://ufoevidence.org/"><img src="img/related/salem-1952.jpg" width="190" alt="Four lights above buildings and parked cars in Salem"></a><br><sub>Salem, MA · July 16, 1952</sub> | **[UFO Evidence](http://ufoevidence.org/)** · HTTP<br>Browse historical UFO photographs, case summaries and eyewitness reports, with articles organized by topic. |
+| <a href="https://uaptrace.org/"><img src="img/related/uap-trace-overview.webp" width="190" alt="UAP Trace overview with registry counts and source totals"></a><br><sub>Screenshot · Dec 17, 2026</sub> | **[UAP Trace](https://uaptrace.org/)**<br>Explore profiles of researchers in UAP, antigravity and related fields, with citations and a timeline of documented deaths and disappearances. |
 
-*The three preview images are AI-generated illustrations. Each project maintains its own collection.*
+[Image sources and credits](img/CREDITS.md#related-project-previews)
 
 ### Other visualizations
 
-| [![ʻOumuamua among star trails](img/eso1737b.jpg)](https://github.com/bormaxi8080/ouamuamua) | [![Stylized observation map](img/sightings.svg)](https://github.com/wlouie1/UFO-Sightings) |
+| [![ʻOumuamua among star trails](img/eso1737b.jpg)](https://github.com/bormaxi8080/ouamuamua) | [![UFO Sightings demo showing reports on a world map from 1906 to 2014](img/related/ufo-sightings-map.webp)](https://github.com/wlouie1/UFO-Sightings) |
 |---|---|
 | **[1I/ʻOumuamua Investigations](https://github.com/bormaxi8080/ouamuamua)** · Follow the astrometry and competing explanations for an interstellar object. [Interactive guide](https://bormaxi8080.github.io/ouamuamua/) | **[UFO Sightings](https://github.com/wlouie1/UFO-Sightings)** · Explore over 80,000 civilian reports from 1906–2014. [Interactive map](https://wlouie1.github.io/UFO-Sightings/) · [Author’s demo](https://github.com/wlouie1/UFO-Sightings/blob/master/resources/images/a4ufo_small.gif) |
 
-Photograph © [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Illustration credits](img/CREDITS.md)
+ʻOumuamua © [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Frame from wlouie1’s demo. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), tiles © [CARTO](https://carto.com/attributions).
 
 The government snapshot uses only the Department of War catalogue. [Browse related archives, studies and reporting systems](docs/sources.md).
 
