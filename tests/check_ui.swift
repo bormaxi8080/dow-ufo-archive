@@ -40,6 +40,22 @@ let checks = """
  id('dates').querySelector('input').click();check(results.length===158,'release filter');reset();
  id('sources').click();check(id('detail').open && id('content').querySelectorAll('a').length>=20,'guide');id('close').click();
  id('about').click();check(id('content').querySelectorAll('[download]').length===2,'about');id('close').click();
+ history.replaceState(null,'',resultURL().split('#')[0]+'#gallery');syncRoute();
+ check(id('featured').hidden && document.querySelectorAll('.media-card').length===12,'gallery');
+ check(id('rows').scrollWidth<=id('rows').clientWidth+1,'gallery layout');
+ for(const [kind,selector,count] of [['video','video',78],['audio','audio',8],['pdf','.player img',122],['image','.photo img',14]]){
+   reset();id('types').querySelector('[data-kind='+kind+']').click();
+   check(results.length===count,kind+' count');
+   id('rows').firstChild.click();
+   const preview=id('content').querySelector(selector);
+   check(preview && id('previous-record').disabled && !id('next-record').disabled,kind+' viewer');
+   if(kind==='image') id('content').querySelector('.expand-photo').click();
+   id('next-record').click();
+   check(id('position').textContent==='2 / '+count && !preview.isConnected,kind+' next');
+   if(kind==='image') check(id('detail').classList.contains('photo-view'),'full screen');
+   if(kind==='video'||kind==='audio') check(preview.paused && !preview.hasAttribute('src'),kind+' cleanup');
+   history.replaceState(null,'',clearRecordURL(location.href));id('close').click();
+ }
  return report.concat('all UI checks passed');
 })()
 """

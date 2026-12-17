@@ -4,6 +4,14 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.3.0 — 2026-12-17
+
+- Added a media gallery for all 222 records. Switching between the catalogue and gallery keeps the search, filters, sort order and page. Shared links restore the selected view.
+- Added built-in video and audio players, on-demand PDF previews through Google Drive and full-screen photo viewing. The original and mirror links remain available.
+- Added previous and next controls and arrow-key navigation across pages of matching records. Changing or closing a record stops playback.
+- Included 77 DVIDS stills for 78 video records and first-page thumbnails for all 122 PDFs alongside the 14 existing photo previews. These previews work offline. Full playback and Drive previews require a connection.
+- Added preview checksum checks and browser tests for media controls, navigation and cleanup. The June 5 snapshot, CSV and mirror inventory are unchanged.
+
 ## 1.2.0 — 2026-12-17
 
 - Added two-way links between related records, with the source of each connection. The June 5 capture contains 83 links across 59 records, including reports, photographs and videos.

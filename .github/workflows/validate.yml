@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 scripts/build_site.py --check
           node --check web/archive.js
+          node --check web/media.js
           node --check web/navigation.js
           node --check web/carousel.js
           node --check web/data.js

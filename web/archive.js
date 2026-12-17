@@ -7,6 +7,9 @@ const kinds = {
   image: ["Image", "#ffc38e"], audio: ["Audio", "#cfafff"]
 };
 const pageSize = 12;
+const media = window.ArchiveMedia({node, button, link, featured, dialog:$("detail"),
+  posters:window.ARCHIVE.posters, pages:window.ARCHIVE.pages});
+let galleryMode = false, currentRecord = null;
 const names = { agency: "Agency", title: "Title" };
 const filters = { agency: new Set(), release_date: new Set(), decade: new Set(), document_kind: new Set() };
 const dateLabel = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-US",
@@ -156,6 +159,13 @@ function selectSnapshot() {
   return restoreSelection(readSelection(location.href));
 }
 function restoreSelection(state) {
+  galleryMode = Boolean(state.gallery);
+  document.body.classList.toggle("gallery-view", galleryMode);
+  $("featured").hidden = galleryMode;
+  $("catalogue").setAttribute("aria-label", galleryMode ? "Media gallery" : "Catalogue");
+  $("gallery-link").removeAttribute("aria-current");
+  $("list-link").removeAttribute("aria-current");
+  $(galleryMode ? "gallery-link" : "list-link").setAttribute("aria-current","page");
   const warnings = [];
   for (const [param, id] of Object.entries(controls)) {
     const control = $(id);
@@ -180,7 +190,7 @@ function restoreSelection(state) {
   return warnings.length ? "Ignored unavailable filters: " + [...new Set(warnings)].join(", ") + "." : "";
 }
 function resultURL(base = location.href) {
-  const state = {page, filters, drive:$("mirrored").checked, related:$("linked").checked};
+  const state = {page, filters, gallery:galleryMode, drive:$("mirrored").checked, related:$("linked").checked};
   for (const [param, id] of Object.entries(controls)) state[param] = $(id).value;
   return selectionURL(base, capture.info.date, state);
 }
@@ -281,12 +291,17 @@ function render(next = 1, save = true) {
   }
   const baseURL = resultURL();
   for (const r of results.slice((page-1)*pageSize, page*pageSize)) {
-    const el = node("a", undefined, "columns record");
+    const el = node("a", undefined, galleryMode ? "media-card" : "columns record");
     el.href = recordURL(baseURL, capture.info.date, r.id);
     el.dataset.recordLink = "";
     const [format,color] = kinds[r.document_kind];
     const pill = node("span",format,"pill");
     pill.style.setProperty("--accent",color);
+    if (galleryMode) {
+      media.card(el, r, capture.info.date, capture.files[basename(r)], pill, color);
+      $("rows").append(el);
+      continue;
+    }
     const main = node("span",undefined,"main");
     const title = node("span",r.title,"name");
     const meta = [r.incident_location,r.incident_date].filter(v => known(v) !== "Unknown");
@@ -311,6 +326,8 @@ function render(next = 1, save = true) {
   $("pages").append(prev,node("span","Page " + page + " of " + pages),more);
 }
 function openDialog(category,title) {
+  media.stop();
+  $("media-nav").hidden = true;
   $("category").textContent = category;
   const h = node("h2",title);
   h.id = "dialog-title";
@@ -348,10 +365,27 @@ function appendRelated(content, actions, row) {
   }
   content.append(list);
 }
+function stepRecord(delta) {
+  const target = results[results.indexOf(currentRecord) + delta];
+  if (!target) return;
+  const url = recordURL(resultURL(), capture.info.date, target.id);
+  try { history.replaceState(history.state, "", url); }
+  catch { location.href = url; return; }
+  showRecord(target);
+  const control = $(delta < 0 ? "previous-record" : "next-record");
+  (control.disabled ? $("close") : control).focus({preventScroll:true});
+}
 function showRecord(r) {
   dialogRecord = true;
   const content = openDialog(kinds[r.document_kind][0] + " / " + r.agency,r.title);
+  currentRecord = r;
+  const index = results.indexOf(r);
+  $("media-nav").hidden = index < 0 || results.length < 2;
+  $("position").textContent = (index + 1) + " / " + results.length;
+  $("previous-record").disabled = index <= 0;
+  $("next-record").disabled = index < 0 || index === results.length - 1;
   const copy = capture.files[basename(r)];
+  media.show(content, r, capture.info.date, copy);
   const size = copy?.bytes ?? r.download_bytes;
   const attrs = node("dl");
   for (const [k,v] of [
@@ -368,32 +402,6 @@ function showRecord(r) {
   actions.append(link("Source entry",r.detail_url,"open"),link("Original file",r.download_url,"open"));
   if (copy) actions.append(link("Drive copy",copy.url,"open"));
   content.append(attrs,actions);
-  if (r.document_kind === "image") {
-    const slide = featured.slides.concat(featured.record_previews || []).find(
-      s => s.snapshot === capture.info.date && s.record_id === r.id);
-    if (slide) {
-      const img = node("img");
-      img.alt = slide.alt;
-      img.width = slide.width;
-      img.height = slide.height;
-      img.src = slide.preview;
-      img.onerror = () => img.replaceWith(node("p", "Preview unavailable. Use Original file or Drive copy."));
-      content.append(img);
-    }
-    const preview = button("Load image from the source",() => {
-      const img = node("img");
-      img.alt = r.title;
-      img.referrerPolicy = "no-referrer";
-      img.onerror = () => {
-        const error = node("p","The original image could not load. ");
-        error.append(copy ? link("Open the Drive copy",copy.url) : link("Open the source entry",r.detail_url));
-        img.replaceWith(error);
-      };
-      img.src = r.download_url;
-      preview.replaceWith(img);
-    },"open");
-    content.append(preview);
-  }
   content.append(node("h3","Source summary"), node("p",r.summary || "No summary supplied."));
   appendRelated(content,actions,r);
   content.append(node("h3","Archive reference"),node("p",r.id,"hash"),node("p",r.download_path,"hash"));
@@ -432,6 +440,8 @@ function about() {
     node("h3","Search and export"),
     node("p",'Press / to search. Match all words in any order, or use double quotes for a phrase within one field. Select VIRIN or DVIDS ID to search only that identifier.'),
     node("p","Select formats above the search box. Choices within a filter use OR. Different filters use AND. Date ranges include both endpoints. Unknown incident dates are excluded from incident ranges. Copy link saves the snapshot, search, filters, order and page."),
+    node("h3","Media gallery"),
+    node("p","Gallery uses the same filters and order as Catalogue. Use the arrows to browse matches across pages. Photos and video stills are stored locally. Playback and Drive previews require a connection."),
     node("h3","Related records"),
     node("p","Linked document and Source pairing follow references in the original catalogue in either direction. Same file means two entries point to one attachment. A connection does not establish a common cause."),
     node("p","Export buttons include all matching rows across pages and preserve the current sort. For the full metadata, including original columns and collection details, use the snapshot below."),
@@ -472,6 +482,10 @@ function download(format) {
   setTimeout(() => URL.revokeObjectURL(a.href),30000);
 }
 
+document.querySelector(".skip").onclick = e => {
+  e.preventDefault();
+  $("search").focus();
+};
 $("search").oninput = () => render();
 for (const id of ["sort","mirrored","linked","field","location","date-field","from","to"]) {
   $(id).onchange = () => render();
@@ -520,10 +534,12 @@ function syncRoute() {
   }
   else if (dialogRecord && $("detail").open) {
     dialogRecord = false;
+    media.close();
     $("detail").close();
   }
 }
 function dismissDialog() {
+  media.close();
   const wasRecord = dialogRecord;
   dialogRecord = false;
   $("detail").close();
@@ -559,7 +575,21 @@ document.addEventListener("click", e => {
 });
 window.addEventListener("popstate", syncRoute);
 $("close").onclick = dismissDialog;
-$("detail").addEventListener("cancel", e => { e.preventDefault(); dismissDialog(); });
+$("previous-record").onclick = () => stepRecord(-1);
+$("next-record").onclick = () => stepRecord(1);
+$("detail").addEventListener("keydown", e => {
+  if (!dialogRecord || $("media-nav").hidden || e.defaultPrevented ||
+      e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+      e.target.closest("video,audio,iframe,input,select,textarea")) return;
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    stepRecord(e.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+$("detail").addEventListener("cancel", e => {
+  e.preventDefault();
+  if (!media.exitPhoto()) dismissDialog();
+});
 $("detail").onclick = e => { if (e.target === $("detail")) dismissDialog(); };
 $("csv").onclick = () => download("csv");
 $("json").onclick = () => download("json");
@@ -572,7 +602,7 @@ document.addEventListener("keydown",e => {
 snapshots.forEach((s,i) => $("snapshot").add(new Option(dateLabel(s.info.date), String(i))));
 $("snapshot").disabled = snapshots.length === 1;
 $("snapshot").onchange = () => {
-  const url = selectionURL(location.href, snapshots[Number($("snapshot").value)].info.date, {});
+  const url = selectionURL(location.href, snapshots[Number($("snapshot").value)].info.date, {gallery:galleryMode});
   history.replaceState(null, "", url);
   syncRoute();
 };

@@ -8,18 +8,21 @@
   <title>UFO / UAP Archive · OSINTech</title>
   <link rel="icon" href="img/mark.svg">
   <link rel="stylesheet" href="web/archive.css">
+  <link rel="stylesheet" href="web/media.css">
   <script defer src="web/data.js"></script>
   <script defer src="web/navigation.js"></script>
   <script defer src="web/carousel.js"></script>
+  <script defer src="web/media.js"></script>
   <script defer src="web/archive.js"></script>
 </head>
-<body>
+<body id="gallery">
   <a class="skip" href="#search">Search records</a>
   <header><div class="wrap top">
     <a class="brand" href="./index.html"><img src="img/mark.svg" alt="" width="33" height="33"> OSINTech <span> / </span> <small>Archives</small></a>
     <nav aria-label="Main">
-      <a aria-current="page" href="#catalogue">Catalogue</a>
-      <button id="sources">Research guide</button>
+      <a id="list-link" aria-current="page" href="#catalogue">Catalogue</a>
+      <a id="gallery-link" href="#gallery">Gallery</a>
+      <button id="sources" aria-label="Research guide"><span>Research </span>Guide</button>
       <button id="about">About</button>
       <a href="https://github.com/bormaxi8080/dow-ufo-archive" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
@@ -31,8 +34,9 @@
     <section class="intro" aria-labelledby="title">
       <div class="intro-copy">
         <div class="overline"><i></i> US government records</div>
-        <h1 id="title">UFO <span>/</span> UAP Archive</h1>
-        <p id="summary"></p>
+        <h1 id="title"><b class="list-only">UFO <span>/</span> UAP Archive</b><b class="gallery-only">Media gallery</b></h1>
+        <p id="summary" class="list-only"></p>
+        <p class="gallery-only">Browse source footage, audio, photographs and documents. Select one or more formats to narrow your search.</p>
         <div class="actions">
           <label class="capture">Snapshot <select id="snapshot" aria-label="Snapshot date"></select></label>
           <a class="drive" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing">Google Drive ↗</a>
@@ -55,7 +59,10 @@
       </figure>
       <div class="breakdown">
         <svg id="chart" viewBox="0 0 200 200" role="img" aria-label="Records by format"></svg>
-        <div class="legend"><h2 class="overline">By format</h2><div id="types"></div></div>
+        <div class="legend">
+          <h2 class="overline">By format</h2>
+          <div id="types" role="group" aria-label="Filter by format"></div>
+        </div>
       </div>
     </section>
     <p id="route-status" class="route-status" role="status" hidden></p>
@@ -159,7 +166,15 @@
     </div>
   </footer>
   <dialog id="detail" aria-labelledby="dialog-title">
-    <div class="row dialog-top"><span id="category" class="overline"></span><button id="close" aria-label="Close dialog">✕</button></div>
+    <div class="row dialog-top">
+      <span id="category" class="overline"></span>
+      <div id="media-nav" role="group" aria-label="Browse matching records" hidden>
+        <button id="previous-record" aria-label="Previous record" title="Previous record (←)">←</button>
+        <span id="position" aria-live="polite"></span>
+        <button id="next-record" aria-label="Next record" title="Next record (→)">→</button>
+      </div>
+      <button id="close" aria-label="Close dialog">✕</button>
+    </div>
     <article id="content"></article>
   </dialog>
 </body>

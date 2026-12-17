@@ -5,7 +5,7 @@
     const url = new URL(base);
     url.searchParams.set("snapshot", snapshot);
     url.searchParams.set("record", id);
-    url.hash = "";
+    if (url.hash !== "#gallery") url.hash = "";
     return url.href;
   }
   function clearRecordURL(base) {
@@ -28,8 +28,10 @@
   const facets = {agency:"agency", document_kind:"type", release_date:"release", decade:"decade"};
   const defaults = {q:"", field:"all", location:"", date:"incident", from:"", to:"", sort:"source"};
   function readSelection(base) {
-    const params = new URL(base).searchParams;
+    const url = new URL(base);
+    const params = url.searchParams;
     const state = {filters:{}, drive:params.get("drive")==="1", related:params.get("related")==="1"};
+    if (url.hash === "#gallery") state.gallery = true;
     for (const [key, fallback] of Object.entries(defaults)) state[key] = params.get(key) || fallback;
     for (const [key, param] of Object.entries(facets)) state.filters[key] = params.getAll(param);
     const page = Number(params.get("page"));
@@ -54,7 +56,7 @@
     }
     if (state.page > 1) params.set("page", String(state.page));
     else params.delete("page");
-    url.hash = "catalogue";
+    url.hash = state.gallery ? "gallery" : "catalogue";
     return url.href;
   }
   const api = { recordURL, clearRecordURL, resolveRoute, readSelection, selectionURL };

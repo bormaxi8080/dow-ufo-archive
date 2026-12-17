@@ -1,0 +1,67 @@
+/* Gallery and catalogue share the same search, filters and page. */
+h1 b{font-weight:inherit}
+body:not(.gallery-view) .gallery-only,.gallery-view .list-only,.gallery-view .heading{display:none}
+.gallery-view .intro{grid-template-areas:"copy breakdown";grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.gallery-view h1{font-size:clamp(36px,4vw,56px)}
+.gallery-view .breakdown{justify-content:flex-end}
+.gallery-view #rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.gallery-view .empty{grid-column:1/-1}
+.media-card{overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);overflow-wrap:anywhere}
+.media-card:hover,.media-card:focus-visible{border-color:var(--accent);text-decoration:none;background:#1d292c}
+.media-frame{display:grid;place-items:center;position:relative;background:#080e11;aspect-ratio:16/9;overflow:hidden}
+.media-frame img{position:absolute;width:100%;height:100%;object-fit:contain}
+.media-card[data-format=pdf] .media-frame{background:linear-gradient(110deg,#223033,#182326)}
+.media-card[data-format=image] .media-frame{aspect-ratio:4/3}
+.media-meta{display:flex;align-items:center;gap:9px;padding:12px 14px 0;font-size:12px;line-height:1.35;color:var(--mute)}
+.media-meta span:nth-child(3){margin-left:auto;text-align:right}
+.media-title{display:block;font-size:15px;font-weight:500;line-height:1.4;padding:9px 14px 16px}
+.play-mark{display:grid;place-items:center;position:absolute;width:42px;height:42px;border:1px solid #ffffffa0;border-radius:50%;background:#0b141bc9;color:white}
+.play-mark::before{content:"";border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.media-card:hover .play-mark{color:var(--accent);background:var(--bg)}
+.format-art{color:var(--accent);font:13px var(--mono);text-transform:uppercase;letter-spacing:1px;text-align:center}
+.media-card[data-format=audio] .media-frame{background:linear-gradient(125deg,#1d1c2d,#2e2742)}
+.media-card[data-format=audio] .format-art::before{display:block;content:"";background:currentColor;mask:url(../img/audio.svg) center/contain no-repeat;width:100%;height:48px;margin-bottom:12px}
+.dialog-top{z-index:1;gap:8px}
+#category{overflow-wrap:anywhere}
+#media-nav:not([hidden]){display:flex;align-items:center;gap:8px;margin-left:auto}
+#media-nav button{width:36px;height:36px;border:1px solid #435153;border-radius:7px;font-size:19px}
+#media-nav button:disabled{opacity:.4;cursor:default}
+#position{font:12px var(--mono);white-space:nowrap}
+.player video,.player audio,.player iframe{display:block;width:100%;border:0;border-radius:7px}
+.player video{max-height:55vh;aspect-ratio:16/9;background:#080c0e}
+.player iframe{height:min(62vh,700px);background:#101619}
+.player>img{border-radius:2px;background:white}
+.media-hint{color:var(--mute)}
+.photo .actions{justify-content:center}
+.photo img[hidden]{display:none}
+dialog.photo-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:#070c0e;display:flex;flex-direction:column}
+.photo-view article{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px}
+.photo-view article>:not(.photo,h2){display:none}
+.photo-view article h2{font-size:16px;letter-spacing:0;text-align:center;margin:0 auto 8px;max-height:15vh;overflow:auto}
+.photo-view .photo{flex:1;min-height:0;display:flex;flex-direction:column}
+.photo-view .photo img{flex:1;min-height:0;width:100%;height:0;max-height:none;margin:0;object-fit:contain}
+.photo-view .actions{margin:10px 0 0}
+@media(max-width:1100px){
+  .gallery-view #rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media(max-width:780px){
+  .gallery-view #rows{gap:10px}
+  .gallery-view .breakdown{justify-content:flex-start}
+  .media-meta{gap:6px;flex-wrap:wrap;padding:10px 10px 0}
+  .media-title{padding:8px 10px 12px;font-size:14px}
+}
+@media(max-width:540px){
+  .gallery-view #rows{grid-template-columns:minmax(0,1fr);gap:18px}
+  .dialog-top{flex-wrap:wrap;gap:4px;padding:8px 12px}
+  #media-nav:not([hidden]){gap:4px}
+  #category{font-size:10px;letter-spacing:.5px;flex:1}
+  #position{font-size:11px}
+  #close{padding-inline:6px}
+}
+@media(max-width:410px){
+  #sources span{display:none}
+}
+@media(max-width:380px){
+  nav{gap:5px;font-size:12px;flex-wrap:wrap}
+  #media-nav button{width:30px}
+}

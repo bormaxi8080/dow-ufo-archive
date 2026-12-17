@@ -1,6 +1,6 @@
 # UFO / UAP Archive
 
-**[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [JSON](data/2026-06-05.json) · [CSV](data/2026-06-05.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
+**[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [Media gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [JSON](data/2026-06-05.json) · [CSV](data/2026-06-05.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md)**
 
 Explore 222 records from seven US agencies in the [Department of War UFO archive](https://www.war.gov/UFO/). This independent snapshot preserves catalogue text, release dates and links to the original records as they appeared on **5 June 2026**. Later releases may differ.
 
@@ -25,6 +25,20 @@ Explore 222 records from seven US agencies in the [Department of War UFO archive
 - Open [mission report D032](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&record=DOW-UAP-D032-Mission-Report-Syria-October-2024) and follow **Related** to its three videos. Each link states how the records are connected. Close the dialog to resume your search.
 - **Copy link** saves the selected snapshot, query, filters, sort order and page in a URL. Opening a copied link from the offline edition points to the public catalogue. Search text is visible in shared URLs.
 - Export all filtered rows across pages as CSV or flat JSON. The full snapshot includes original columns and collection metadata.
+
+## Media gallery
+
+[Open Gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) to browse the same results as cards. Switch back to **Catalogue** at any time. Your search, filters, sort order and page carry over. **Copy link** also saves the view.
+
+[![Gallery showing video records from both May releases](img/gallery.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&date=release&from=2026-05-08&to=2026-05-22&type=video#gallery)
+
+- [78 videos](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&type=video#gallery) and [8 audio recordings](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&type=audio#gallery) play from the original host. If playback fails, choose **Use Drive player**.
+- [122 PDFs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&type=pdf#gallery) have local first-page thumbnails. Choose **Preview PDF** to read a document in Google Drive. For files too large to preview, use **Original file** or **Drive copy**.
+- [14 photographs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&type=image#gallery) open locally. Select **Full screen** to enlarge the image, or load the original from its publisher.
+
+The arrows in the record viewer follow the filtered order across page boundaries. The left and right arrow keys also work outside the player controls. Close the viewer to return to your starting page. Playback stops when you leave a record.
+
+The [video stills, document thumbnails and photographs](img/CREDITS.md#media-gallery) are bundled with the offline edition. Playing a recording, loading an original file or opening a Drive preview requires a connection.
 
 ## Get the data
 
@@ -82,7 +96,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.2.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.2.0/data/2026-06-05.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.3.0. [Snapshot captured on 5 June 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.3.0/data/2026-06-05.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 

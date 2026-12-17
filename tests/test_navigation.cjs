@@ -22,6 +22,39 @@ test("a shared result URL round-trips repeated filters, punctuation and sort ord
   assert.deepEqual(readSelection(recordURL(href,"2026-06-05","other")),state);
   assert.deepEqual(readSelection(selectionURL(href,"2026-06-05",{})),readSelection(base));
 });
+test("gallery links preserve view, selection and open record across reloads", () => {
+  const state = readSelection(base + "?type=video&type=pdf&page=2&q=report#gallery");
+  assert.equal(state.gallery,true);
+  const results = selectionURL(base, "2026-06-05", state);
+  const open = recordURL(results, "2026-06-05", "R1");
+  assert.equal(new URL(open).hash, "#gallery");
+  assert.deepEqual(readSelection(open),state);
+  assert.equal(clearRecordURL(open), results);
+  assert.equal(new URL(selectionURL(open,"2026-06-05", {})).hash, "#catalogue");
+});
+
+test("all June media previews resolve to local assets with the right file type", () => {
+  const {posters, pages} = context.window.ARCHIVE;
+  const june = snapshots.find(s => s.info.date === "2026-06-05");
+  const previews = new Set();
+  for (const r of june.rows) {
+    if (r.document_kind === "audio") continue;
+    const file = june.files[r.download_path.split("/").pop()];
+    const id = new URL(file.url).pathname.split("/")[3];
+    let path;
+    if (r.document_kind === "video") path = posters[r.dvids_video_id];
+    if (r.document_kind === "pdf") path = pages[id];
+    if (r.document_kind === "image") path = [...featured.slides,...featured.record_previews]
+      .find(p => p.snapshot === june.info.date && p.record_id === r.id)?.preview;
+    assert.ok(path, r.id);
+    const header = fs.readFileSync(require("node:path").join(__dirname,"..",path)).subarray(0,12);
+    if (r.document_kind === "video") assert.equal(header.readUInt16BE(),0xffd8);
+    else assert.equal(header.toString("ascii",8,12),"WEBP");
+    previews.add(path);
+  }
+  assert.equal(previews.size, 77 + 122 + 14);
+});
+
 test("bad page numbers use the first page", () => {
   for (const page of ["-1","NaN","0","2.5","1e100"]) assert.equal(readSelection(base+"?page="+page).page,1);
 });

@@ -8,6 +8,25 @@
 
 - [nasa-uap-vm5-apollo-12-1969.jpg](nasa-uap-vm5-apollo-12-1969.jpg) · NASA, Apollo 12, 1969; [Department of War UAP archive, NASA-UAP-VM005](https://www.war.gov/UFO/#NASA-UAP-VM005-Apollo-12-1969), VIRIN 260508-O-D0360-1071, released May 8, 2026. The repository preserves the released annotated JPEG without changing its bytes. Its SHA-256 matches the Drive copy indexed in the June 5 snapshot mirror. The publisher’s five callouts are contextual annotations, not analytical findings or determinations about the objects. [Original download](https://www.war.gov/medialink/ufo/release_1/nasa-uap-vm5-apollo-12-1969.jpg).
 
+## Media gallery
+
+[Gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Interface screenshot](gallery.png) · [June 5 records](../data/2026-06-05.json) · [Drive inventory](../data/mirror/2026-06-05.json)
+
+- The 77 JPEGs in the [video poster index](video/posters.json) are unchanged poster images from the Defense Visual Information Distribution Service (DVIDS) players linked in the snapshot. Each filename uses the DVIDS video ID. The index gives the exact source URL and SHA-256 of the JPEG. PR057a and PR057b share a video and poster.
+- The [PDF preview index](documents/pages.json) maps each public Drive file ID to the SHA-256 of its local WebP thumbnail. The Google Drive thumbnail service supplied 116 first pages at a requested width of 420 pixels. Six large files had no thumbnail. Their downloaded PDFs matched the size and SHA-256 in the mirror inventory before Poppler rendered page one at 420 pixels wide. All 122 previews use WebP quality 90.
+- The [photograph previews](#featured-archive-previews) also appear in the gallery. The [audio symbol](audio.svg) is an interface icon. Its shape represents no recording data.
+
+The six locally rendered first pages come from the following attachments.
+
+- [DOW-UAP-D017_General_Correspondence_Of_Sandia.pdf](documents/1TTvyAWFIjSA28ZNuWbWLGe75fsCWbfs1.webp)
+- [342_hs1-416511228_box186_319.1-flying-discs-1949.pdf](documents/1r2CE7AwsaJCodBz_IFWolYff02x5UaoQ.webp)
+- [38_143685_box7_incident_summaries_173-233.pdf](documents/13InA80zqT9cN06PNgGBDsL19o6_jg-KC.webp)
+- [65_hs1-834228961_62-hq-83894_section_6.pdf](documents/1iHT8fM2F4FP5wV2V_NCXAeueYgjflx1Z.webp)
+- [65_hs1-834228961_62-hq-83894_section_8.pdf](documents/1-La2T_iW9gQnLPujWURVbsGSNc_upA3C.webp)
+- [65_hs1-834228961_62-hq-83894_section_10.pdf](documents/1oS31A_2vhRHRWNOPaVK92BgfCC3QvHeV.webp)
+
+The previews were collected on December 17, 2026. Use the source record and full attachment to examine the evidence. Preview checksums identify the display files only.
+
 ## Related project previews
 
 - **PURSUE Archive** · [FBI Photo A6](featured/fbi-photo-a006.webp), released May 8, 2026. The [PURSUE catalogue](https://war-gov-ufo-release-1.vercel.app/data.json?v=3) lists the same [government PNG](https://www.war.gov/medialink/ufo/release_1/fbi-photo-a6.png) as record [FBI-Photo-A006](https://www.war.gov/UFO/#FBI-Photo-A006). The card reuses the [verified gallery preview](#featured-archive-previews), including the original redactions.

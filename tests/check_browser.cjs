@@ -265,6 +265,101 @@ async function check() {
     await june.close();
     console.log("PASS multi-word search, local image previews and Drive fallback");
 
+    // Test the viewer without depending on the media hosts or a Drive account.
+    const media = await browser.newPage({reducedMotion:"reduce"});
+    const mediaErrors = [];
+    media.on("pageerror", e => mediaErrors.push(e.message));
+    let requests = 0;
+    await media.route("https://drive.google.com/**", route => {
+      requests++;
+      return route.fulfill({contentType:"text/html",body:"<p>Preview</p>"});
+    });
+    await media.route("https://*.cloudfront.net/**", route => {
+      requests++;
+      if (route.request().resourceType() !== "media") return route.abort();
+      // One second of silent 8 kHz PCM to exercise actual HTML audio playback.
+      const wav = Buffer.alloc(16044);
+      wav.write("RIFF"); wav.writeUInt32LE(wav.length-8,4); wav.write("WAVEfmt ",8);
+      wav.writeUInt32LE(16,16); wav.writeUInt16LE(1,20); wav.writeUInt16LE(1,22);
+      wav.writeUInt32LE(8000,24); wav.writeUInt32LE(16000,28); wav.writeUInt16LE(2,32);
+      wav.writeUInt16LE(16,34); wav.write("data",36); wav.writeUInt32LE(wav.length-44,40);
+      return route.fulfill({contentType:"audio/wav",body:wav});
+    });
+    await media.goto(juneURL);
+    await media.locator("#gallery-link").click();
+    await media.waitForSelector(".media-card");
+    assert.equal(await media.locator(".media-card").count(),12);
+    assert.equal(await media.locator("#featured").isVisible(),false);
+    for (const width of [1280, 800, 390, 320]) {
+      await media.setViewportSize({width,height:900});
+      assert.ok(await media.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"gallery "+width);
+    }
+    assert.equal(requests,0);
+    const cards=media.locator(".media-card");
+    await cards.first().click();
+    const video=media.locator("#content video");
+    assert.equal(await video.getAttribute("preload"),"none");
+    assert.ok(await video.evaluate(v => v.controls && v.playsInline && v.poster.endsWith("1007706.jpg")));
+    assert.equal(await media.locator("#previous-record").isDisabled(),true);
+    const previous=await video.elementHandle();
+    await media.keyboard.press("ArrowRight");
+    assert.equal(await media.locator("#position").textContent(),"2 / 222");
+    assert.ok(await previous.evaluate(v => v.paused && !v.isConnected && !v.hasAttribute("src")));
+    await media.goBack();
+    await media.locator("#detail").waitFor({state:"hidden"});
+    assert.equal(requests,0);
+    await media.locator('[data-kind=audio]').click();
+    await cards.first().click();
+    const audio = media.locator("#content audio");
+    await audio.evaluate(async p => { p.muted=true; await p.play(); });
+    assert.ok(await audio.evaluate(p=>p.controls && p.readyState>=2));
+    const stream=await audio.elementHandle();
+    await media.getByRole("button",{name:"Use Drive player"}).click();
+    assert.ok(await stream.evaluate(p=>p.paused && !p.hasAttribute("src")));
+    await media.frameLocator("#content iframe").getByText("Preview").waitFor();
+    await media.locator("#next-record").click();
+    assert.equal(await media.locator("iframe").count(),0);
+    await media.locator("#close").click();
+    await media.waitForURL(/type=audio#gallery$/);
+    await media.locator('[data-kind=audio]').click();
+    await media.locator('[data-kind=pdf]').click();
+    await cards.first().click();
+    await media.locator(".player img").evaluate(img=>img.decode());
+    assert.equal(await media.locator("iframe").count(),0);
+    await media.getByRole("button",{name:"Preview PDF"}).click();
+    await media.frameLocator("#content iframe").getByText("Preview").waitFor();
+    const copy=await media.getByRole("link",{name:"Drive copy ↗",exact:true}).getAttribute("href");
+    assert.equal(await media.locator("iframe").getAttribute("src"),copy.split("/view")[0]+"/preview");
+    await media.locator("#close").click();
+    await media.waitForURL(/type=pdf#gallery$/);
+    assert.equal(await media.locator("iframe").count(),0);
+    await media.locator('[data-kind=pdf]').click();
+    await media.locator('[data-kind=image]').click();
+    const photosURL = media.url();
+    await cards.last().click();
+    await media.getByRole("button",{name:"Full screen"}).click();
+    await media.locator("#detail.photo-view").waitFor();
+    await media.locator("#next-record").click();
+    assert.equal(await media.locator("#position").innerText(),"13 / 14");
+    assert.ok(await media.locator(".photo-view .photo img").isVisible());
+    await media.getByRole("button",{name:"Exit full screen"}).click();
+    await media.locator("#close").click();
+    await media.waitForURL(photosURL);
+    await media.locator("#pages button").last().click();
+    await media.reload();
+    assert.equal(await cards.count(),2);
+    await cards.last().click();
+    assert.ok(await media.locator("#next-record").isDisabled());
+    await media.reload();
+    assert.equal(await media.locator("#position").innerText(),"14 / 14");
+    await media.keyboard.press("Escape");
+    await media.locator("#list-link").click();
+    await media.waitForSelector(".record");
+    assert.equal(await media.locator(".record").count(),2);
+    assert.deepEqual(mediaErrors,[]);
+    await media.close();
+    console.log("PASS gallery, playback, PDF preview, fullscreen, cleanup, page boundaries and history");
+
     // Run the 8-second timers using Playwright's controlled clock.
     const auto = await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"no-preference"});
     await auto.clock.install();

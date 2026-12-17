@@ -25,7 +25,7 @@
 
     function schedule() {
       clearTimeout(timer);
-      if (canAutoplay({ paused, hovered, focused, hidden: document.hidden,
+      if (canAutoplay({ paused, hovered, focused, hidden: document.hidden || gallery.hidden,
           dialogOpen: dialog.open, count: slides.length })) {
         timer = setTimeout(() => render(index + 1, false), config.interval_ms);
       }
@@ -115,6 +115,7 @@
       if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); }
     }, true);
     document.addEventListener("visibilitychange", schedule);
+    new MutationObserver(schedule).observe(gallery, { attributes: true, attributeFilter: ["hidden"] });
     new MutationObserver(schedule).observe(dialog, { attributes: true, attributeFilter: ["open"] });
     motion.addEventListener("change", e => {
       if (e.matches) { paused = true; updatePlay(); }
