@@ -1,6 +1,6 @@
 # UFO / UAP Archive
 
-OSINTech · [Search documents](https://bormaxi8080.github.io/dow-ufo-archive/#catalogue) · [Source methodology](docs/sources.md)
+[Русский](README.ru.md) · OSINTech · [Search documents](https://bormaxi8080.github.io/dow-ufo-archive/#catalogue) · [Source methodology](docs/sources.md)
 
 **[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [Media gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Explore](https://bormaxi8080.github.io/dow-ufo-archive/#map) · [Updates](https://bormaxi8080.github.io/dow-ufo-archive/#updates) · [Atom](https://bormaxi8080.github.io/dow-ufo-archive/feed.xml) · [JSON](data/2026-12-17.json) · [CSV](data/2026-12-17.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md) · [TODO](TODO.md)**
 

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Архив НЛО и UAP · OSINTech</title>
+<meta name="description" content="Поиск по снимкам архива НЛО и неопознанных аномальных явлений.">
+<link rel="stylesheet" href="web/archive.css">
+<style>
+.guide{max-width:54rem;margin:auto;padding:5vw 1.2rem}
+.guide h1{font-size:clamp(2rem,6vw,4rem);line-height:1.06}
+.guide p{margin:1rem 0}.guide a{display:inline-block;padding:.7rem 0}
+.guide :is(select,input,button){display:block;width:100%;max-width:100%;border:1px solid var(--line);background:var(--panel);padding:.7rem;border-radius:var(--os-radius);margin:.5rem 0 1rem}
+.guide button{color:var(--bg);background:var(--lime);font-weight:bold}
+</style>
+<main class="guide">
+<a href="./">OSINTech / Archives · English ↗</a>
+<h1>Архив НЛО и UAP</h1>
+<p>Независимый каталог документов, фотографий и записей из открытого архива США. Снимки сохраняют состояние источника на дату сбора.</p>
+<form action="./#catalogue">
+<label>Дата снимка<select name="snapshot" id="capture"></select></label>
+<label>Поиск в оригинальных записях<input type="search" name="q" placeholder="Например, Apollo или Moon"></label>
+<button>Открыть каталог</button>
+</form>
+<p>Укажите название на языке оригинала. Для точного поиска заключите фразу в двойные кавычки. В каталоге можно выбрать формат и ведомство, открыть первоисточник и выгрузить результаты в CSV или JSON.</p>
+<a href="./#gallery">Медиагалерея ↗</a> · <a href="./#map">Карта ↗</a> · <a href="./#updates">Изменения ↗</a>
+<p>Сведения и описания принадлежат источникам. Публикация записи не подтверждает изложенные в ней версии событий.</p>
+<a href="https://github.com/bormaxi8080/dow-ufo-archive/blob/main/docs/sources.md">Методика и источники (EN) ↗</a>
+</main>
+<script src="web/data.js"></script>
+<script>
+for(const {info,rows} of window.ARCHIVE.snapshots){
+ document.querySelector('#capture').add(new Option(info.date+' · '+rows.length,info.date))
+}
+</script>
+</html>

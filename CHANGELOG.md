@@ -4,6 +4,10 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.12.0 — 2026-12-19
+
+- Offer a Russian archive guide and snapshot search with direct original record links.
+
 ## 1.11.0 — 2026-12-19
 
 - Align archive controls and reading surfaces with OSINTech while preserving all evidence.
