@@ -4,6 +4,10 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.11.0 — 2026-12-19
+
+- Align archive controls and reading surfaces with OSINTech while preserving all evidence.
+
 ## 1.10.0 — 2026-12-17
 
 - Add an offline rights register for all 824 dated records and all published media. Display record-specific flags for photograph restrictions, external credits, local authorities and possible copyright references.

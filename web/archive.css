@@ -305,3 +305,27 @@ mark.current{background:#ffc38e;outline:2px solid #ffc38e}
 .rights-note { margin: 1rem 0; padding: .75rem 1rem; border-left: 3px solid #78bcb5; line-height: 1.5; font-size: .92rem; }
 .rights-note.rights-review { border-color: #f7bd6a; background: rgba(247, 189, 106, .08); }
 .rights-note a { text-decoration: underline; }
+
+/* Make long record identifiers selectable on narrow screens. */
+:where(main,article,section) :is(code,dd,h2,h3){overflow-wrap:anywhere}
+:where(button,select,input[type=search]){min-height:var(--os-touch)}
+:where(pre){overflow:auto}
+:where(main) :is(input[type=checkbox],input[type=radio]){accent-color:var(--lime)}
+/* OSINTech begin */
+:root {
+  --os-graphite: #101719;
+  --os-paper: #F0F5F3;
+  --os-lime: #C1F583;
+  --os-forest: #236543;
+  --os-ink: #142C2A;
+  --os-surface: #172124;
+  --os-caption: #B6C8C8;
+  --os-archive: #82CDFF;
+  --os-workspace: #FFBF82;
+  --os-radius: 8px;
+  --os-touch: 44px;
+}
+:root{--bg:var(--os-graphite);--panel:var(--os-surface);--text:var(--os-paper);--mute:var(--os-caption);--lime:var(--os-lime)}
+:where(a,button,input,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* OSINTech end */
