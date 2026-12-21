@@ -28,7 +28,7 @@ class ReleaseTests(unittest.TestCase):
         funding = (ROOT / ".github/FUNDING.yml").read_text(encoding="utf-8")
         self.assertEqual(funding.strip(), f"buy_me_a_coffee: {account}")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f"[![Buy me a coffee](img/buy-me-a-coffee.svg)]({url})", readme)
+        self.assertIn(f"[![Buy Me a Coffee](img/buy-me-a-coffee.svg)]({url})", readme)
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         for tag in ("header", "footer"):
             block = html.split(f"<{tag}>", 1)[1].split(f"</{tag}>", 1)[0]

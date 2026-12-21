@@ -4,6 +4,10 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.12.1 — 2026-12-21
+
+- Use the verified OSINTech support badge on both language entry pages and READMEs. Check its destination and new-tab behavior in CI.
+
 ## 1.12.0 — 2026-12-19
 
 - Offer a Russian archive guide and snapshot search with direct original record links.

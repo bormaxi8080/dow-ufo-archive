@@ -1,5 +1,7 @@
 # Архив НЛО и UAP · OSINTech
 
+[![Buy Me a Coffee](img/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
+
 [Поиск по снимкам](https://bormaxi8080.github.io/dow-ufo-archive/ru.html) · [English](README.md) · [Методика](docs/sources.md)
 
 Выберите снимок архива, найдите запись и проверьте исходный файл ведомства. При цитировании укажите дату снимка, идентификатор записи и источник. Названия и описания оригиналов сохранены на английском.
