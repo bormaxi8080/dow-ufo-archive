@@ -1,7 +1,7 @@
 {
   "snapshot": "2026-12-17",
-  "checked": "2026-12-17T17:26:59Z",
-  "run": "50113556244",
+  "checked": "2026-12-21T15:33:44Z",
+  "run": "50835036525",
   "source": {
     "http": 403,
     "state": "unavailable",
@@ -22,7 +22,8 @@
       "reachable": 155
     },
     "drive": {
-      "reachable": 601
+      "reachable": 598,
+      "unverified": 3
     }
   },
   "indexed": 601,
