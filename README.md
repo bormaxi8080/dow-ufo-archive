@@ -2,27 +2,27 @@
 
 [![Buy Me a Coffee](img/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
 
-[Русский](README.ru.md) · OSINTech · [Search documents](https://bormaxi8080.github.io/dow-ufo-archive/#catalogue) · [Source methodology](docs/sources.md)
+[Русский](README.ru.md) · OSINTech · [Search documents](https://ufo.osintech.dev/#catalogue) · [Source methodology](docs/sources.md)
 
-**[Open the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) · [Media gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Explore](https://bormaxi8080.github.io/dow-ufo-archive/#map) · [Updates](https://bormaxi8080.github.io/dow-ufo-archive/#updates) · [Atom](https://bormaxi8080.github.io/dow-ufo-archive/feed.xml) · [JSON](data/2026-12-17.json) · [CSV](data/2026-12-17.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md) · [TODO](TODO.md)**
+**[Open the catalogue](https://ufo.osintech.dev/) · [Media gallery](https://ufo.osintech.dev/#gallery) · [Explore](https://ufo.osintech.dev/#map) · [Updates](https://ufo.osintech.dev/#updates) · [Atom](https://ufo.osintech.dev/feed.xml) · [JSON](data/2026-12-17.json) · [CSV](data/2026-12-17.csv) · [Analysis notebook](notebooks/archive_analysis.ipynb) · [Source files on Google Drive](https://drive.google.com/drive/folders/10Pgjx1tvBdz1JeNatpWc4wkXcykoQuGK?usp=sharing) · [Research guide](docs/sources.md) · [Changelog](CHANGELOG.md) · [TODO](TODO.md)**
 
-Explore **602 records across nine releases** in the [Department of War UFO archive](https://www.war.gov/UFO/). The **17 December 2026** snapshot covers releases from May 8 through December 11. [Compare it with June 5](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17#updates) or [open the original 222 records](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05#catalogue).
+Explore **602 records across nine releases** in the [Department of War UFO archive](https://www.war.gov/UFO/). The **17 December 2026** snapshot covers releases from May 8 through December 11. [Compare it with June 5](https://ufo.osintech.dev/?snapshot=2026-12-17#updates) or [open the original 222 records](https://ufo.osintech.dev/?snapshot=2026-06-05#catalogue).
 
 <a href="img/nasa-uap-vm5-apollo-12-1969.jpg"><img src="img/nasa-uap-vm5-apollo-12-1969.jpg" width="600" alt="Apollo 12 lunar surface and five annotated areas of interest above the horizon"></a>
 
-*Apollo 12, 1969 · [Open the catalogue record](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&record=NASA-UAP-VM005-Apollo-12-1969) · [Source entry, NASA-UAP-VM005](https://www.war.gov/UFO/#NASA-UAP-VM005-Apollo-12-1969). Highlights are from the published archive and are not conclusions about the nature of the phenomena.*
+*Apollo 12, 1969 · [Open the catalogue record](https://ufo.osintech.dev/?snapshot=2026-06-05&record=NASA-UAP-VM005-Apollo-12-1969) · [Source entry, NASA-UAP-VM005](https://www.war.gov/UFO/#NASA-UAP-VM005-Apollo-12-1969). Highlights are from the published archive and are not conclusions about the nature of the phenomena.*
 
-[Browse the featured archive photographs](https://bormaxi8080.github.io/dow-ufo-archive/#featured). Every slide links to its catalogue record; every record has a permanent snapshot-specific URL.
+[Browse the featured archive photographs](https://ufo.osintech.dev/#featured). Every slide links to its catalogue record; every record has a permanent snapshot-specific URL.
 
 | PDF | Video | Image | Audio | Distinct files |
 |---:|---:|---:|---:|---:|
 | 416 | 137 | 30 | 19 | 601 |
 
-[![Six lunar photographs selected by format, location and date range](img/catalogue.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Moon&from=1969-01-01&to=1972-12-31&type=image#catalogue)
+[![Six lunar photographs selected by format, location and date range](img/catalogue.png)](https://ufo.osintech.dev/?snapshot=2026-06-05&location=Moon&from=1969-01-01&to=1972-12-31&type=image#catalogue)
 
 ## My research
 
-Open [the catalogue](https://bormaxi8080.github.io/dow-ufo-archive/#catalogue) and select **My research** below the search bar. No account is required.
+Open [the catalogue](https://ufo.osintech.dev/#catalogue) and select **My research** below the search bar. No account is required.
 
 - **Bookmarks** keep individual records. The same record from two snapshots can have separate bookmarks and notes.
 - **Collections** group records across publications. Open **Notes & collections** in a record to create a list or select multiple lists. Rename or delete a collection in My research. Removing a collection preserves its records, notes and bookmarks.
@@ -36,7 +36,7 @@ Use **Download backup** to keep a JSON copy of your notes, bookmarks, collection
 
 ## Search inside PDFs
 
-[Find “Project Blue Book” in the December PDFs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&field=text&q=%22Project%20Blue%20Book%22#catalogue) · [Extraction and coverage](docs/pdf-search.md) · [Download all TXT files](https://drive.google.com/file/d/1C4Az83LHgOzxzmDAtJHMMf5jvOZwan51/view?usp=drivesdk)
+[Find “Project Blue Book” in the December PDFs](https://ufo.osintech.dev/?snapshot=2026-12-17&field=text&q=%22Project%20Blue%20Book%22#catalogue) · [Extraction and coverage](docs/pdf-search.md) · [Download all TXT files](https://drive.google.com/file/d/1C4Az83LHgOzxzmDAtJHMMf5jvOZwan51/view?usp=drivesdk)
 
 - Select **Search inside PDFs** to search 416 documents. A result shows the page number and matching passage. Open a result to move between matches, select a page or download the full text.
 - Choose **All fields** to include catalogue metadata and PDF text. **Exact phrase** keeps the words together. **Catalogue** preserves the original metadata search.
@@ -44,21 +44,21 @@ Use **Download backup** to keep a JSON copy of your notes, bookmarks, collection
 
 ## Search the catalogue
 
-[Open the interactive archive](https://bormaxi8080.github.io/dow-ufo-archive/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. All 14 image records have local previews. Opening original attachments and Drive copies requires a connection.
+[Open the interactive archive](https://ufo.osintech.dev/) or [download the repository](https://github.com/bormaxi8080/dow-ufo-archive/archive/refs/heads/main.zip), extract it and open `index.html` offline. The search index, record summaries, charts and research guide are local. All 14 image records have local previews. Opening original attachments and Drive copies requires a connection.
 
-- Press `/` to search. Use `Apollo 17` for both words or [`"Apollo 17"`](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=%22Apollo+17%22#catalogue) for an exact phrase. Choose a field to search titles, summaries, record IDs, [VIRINs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=260508-O-D0360-1071&field=virin#catalogue) or [DVIDS IDs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=1007720&field=dvids#catalogue).
-- Filter by agency, format, location, dates, related records or Drive coverage. Date ranges include both endpoints. Try [linked records from Syria in 2022–2024](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Syria&from=2022-01-01&to=2024-12-31&related=1#catalogue). The incident timeline groups records by their first year. The range filter includes overlapping periods and excludes 65 undated records.
-- Open [mission report D032](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&record=DOW-UAP-D032-Mission-Report-Syria-October-2024) and follow **Related** to its three videos. Each link states how the records are connected. Close the dialog to resume your search.
+- Press `/` to search. Use `Apollo 17` for both words or [`"Apollo 17"`](https://ufo.osintech.dev/?snapshot=2026-06-05&q=%22Apollo+17%22#catalogue) for an exact phrase. Choose a field to search titles, summaries, record IDs, [VIRINs](https://ufo.osintech.dev/?snapshot=2026-06-05&q=260508-O-D0360-1071&field=virin#catalogue) or [DVIDS IDs](https://ufo.osintech.dev/?snapshot=2026-06-05&q=1007720&field=dvids#catalogue).
+- Filter by agency, format, location, dates, related records or Drive coverage. Date ranges include both endpoints. Try [linked records from Syria in 2022–2024](https://ufo.osintech.dev/?snapshot=2026-06-05&location=Syria&from=2022-01-01&to=2024-12-31&related=1#catalogue). The incident timeline groups records by their first year. The range filter includes overlapping periods and excludes 65 undated records.
+- Open [mission report D032](https://ufo.osintech.dev/?snapshot=2026-06-05&record=DOW-UAP-D032-Mission-Report-Syria-October-2024) and follow **Related** to its three videos. Each link states how the records are connected. Close the dialog to resume your search.
 - **Copy link** saves the selected snapshot, query, filters, sort order and page in a URL. Opening a copied link from the offline edition points to the public catalogue. Search text is visible in shared URLs.
 - Export all filtered rows across pages as CSV or flat JSON. The full snapshot includes original columns and collection metadata.
 
 ## Follow updates
 
-[Open Updates](https://bormaxi8080.github.io/dow-ufo-archive/#updates) · [Subscribe in an Atom reader](https://bormaxi8080.github.io/dow-ufo-archive/feed.xml) · [Monitoring history](https://github.com/bormaxi8080/dow-ufo-archive/actions/workflows/monitor.yml)
+[Open Updates](https://ufo.osintech.dev/#updates) · [Subscribe in an Atom reader](https://ufo.osintech.dev/feed.xml) · [Monitoring history](https://github.com/bormaxi8080/dow-ufo-archive/actions/workflows/monitor.yml)
 
-The December edition adds 380 records and updates 51, including changes to source formatting. All June records remain in the catalogue. Select a release to filter the results or choose **Export new** to download all 380 additions as CSV or JSON. [See the 81 records released December 11](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&release=12%2F11%2F26#updates).
+The December edition adds 380 records and updates 51, including changes to source formatting. All June records remain in the catalogue. Select a release to filter the results or choose **Export new** to download all 380 additions as CSV or JSON. [See the 81 records released December 11](https://ufo.osintech.dev/?snapshot=2026-12-17&release=12%2F11%2F26#updates).
 
-[![Archive updates with both May releases and the dated link check](img/updates.png)](https://bormaxi8080.github.io/dow-ufo-archive/#updates)
+[![Archive updates with both May releases and the dated link check](img/updates.png)](https://ufo.osintech.dev/#updates)
 
 **NEW** identifies the latest release in the initial snapshot. From the second reviewed snapshot onward, **NEW** and **UPDATED** refer to additions and changes since the preceding snapshot. Select a snapshot and an earlier edition to compare additions, modifications and removals or export the differences. [Comparison instructions](docs/comparison.md) include the command-line equivalents.
 
@@ -66,27 +66,27 @@ The [monitor](docs/monitoring.md) checks the publisher, original files and Drive
 
 ## Explore the archive
 
-[Map](https://bormaxi8080.github.io/dow-ufo-archive/#map) · [Timeline](https://bormaxi8080.github.io/dow-ufo-archive/#timeline) · [Statistics](https://bormaxi8080.github.io/dow-ufo-archive/#statistics)
+[Map](https://ufo.osintech.dev/#map) · [Timeline](https://ufo.osintech.dev/#timeline) · [Statistics](https://ufo.osintech.dev/#statistics)
 
-[![Regional map of the June 5 snapshot showing records from both May releases](img/explore.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&date=release&from=2026-05-08&to=2026-05-22#map)
+[![Regional map of the June 5 snapshot showing records from both May releases](img/explore.png)](https://ufo.osintech.dev/?snapshot=2026-06-05&date=release&from=2026-05-08&to=2026-05-22#map)
 
 The examples below use the June 5 snapshot shown above. The three views work offline. Search or filter the catalogue to update the charts and the list below them. **Copy link** saves the view and selection. The map opens at world scale.
 
-- **Map** groups 112 records under 36 geographic labels. Green circles open a list of nearby labels. Blue circles select one location. Click the map to zoom, or focus it and use +, − and the arrow keys. **World** resets the zoom. Try [Kazakhstan](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&location=Kazakhstan#map).
-- **Timeline** orders dated records by the start of the reported period by default. Choose a decade or jump to a year. The 157 dated records span 1945–2026. [65 undated records](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&decade=Undated#timeline) remain accessible. A range counts once in its starting decade, while the date filter checks for overlap.
-- **Statistics** shows how the matching records break down by agency, format and release date. Select a bar to filter the results. The totals distinguish records from unique files and count each file’s size once. For example, [DVIDS 1007720](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&q=1007720&field=dvids#statistics) has two records for one video.
+- **Map** groups 112 records under 36 geographic labels. Green circles open a list of nearby labels. Blue circles select one location. Click the map to zoom, or focus it and use +, − and the arrow keys. **World** resets the zoom. Try [Kazakhstan](https://ufo.osintech.dev/?snapshot=2026-06-05&location=Kazakhstan#map).
+- **Timeline** orders dated records by the start of the reported period by default. Choose a decade or jump to a year. The 157 dated records span 1945–2026. [65 undated records](https://ufo.osintech.dev/?snapshot=2026-06-05&decade=Undated#timeline) remain accessible. A range counts once in its starting decade, while the date filter checks for overlap.
+- **Statistics** shows how the matching records break down by agency, format and release date. Select a bar to filter the results. The totals distinguish records from unique files and count each file’s size once. For example, [DVIDS 1007720](https://ufo.osintech.dev/?snapshot=2026-06-05&q=1007720&field=dvids#statistics) has two records for one video.
 
 The [map positions](img/CREDITS.md#regional-map) are approximate anchors for location names. The original catalogue supplies no incident coordinates for this view. The June location menu also lists 15 space records, 43 records with broad or ambiguous labels and 52 with no known location. Counts describe the catalogue. Several records can refer to the same event.
 
 ## Media gallery
 
-[Open Gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) to browse the same results as cards. Switch back to **Catalogue** at any time. Your search, filters, sort order and page carry over. **Copy link** also saves the view.
+[Open Gallery](https://ufo.osintech.dev/#gallery) to browse the same results as cards. Switch back to **Catalogue** at any time. Your search, filters, sort order and page carry over. **Copy link** also saves the view.
 
-[![Gallery showing video records from both May releases](img/gallery.png)](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-06-05&date=release&from=2026-05-08&to=2026-05-22&type=video#gallery)
+[![Gallery showing video records from both May releases](img/gallery.png)](https://ufo.osintech.dev/?snapshot=2026-06-05&date=release&from=2026-05-08&to=2026-05-22&type=video#gallery)
 
-- [137 videos](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&type=video#gallery) and [19 audio recordings](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&type=audio#gallery) play from the original host. If playback fails, choose **Use Drive player**.
-- [416 PDFs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&type=pdf#gallery) have local first-page thumbnails. Choose **Preview PDF** to read a document in Google Drive. For files too large to preview, use **Original file** or **Drive copy**.
-- [30 images, including digital renderings](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&type=image#gallery) open locally. Select **Full screen** to enlarge the image, or load the original from its publisher.
+- [137 videos](https://ufo.osintech.dev/?snapshot=2026-12-17&type=video#gallery) and [19 audio recordings](https://ufo.osintech.dev/?snapshot=2026-12-17&type=audio#gallery) play from the original host. If playback fails, choose **Use Drive player**.
+- [416 PDFs](https://ufo.osintech.dev/?snapshot=2026-12-17&type=pdf#gallery) have local first-page thumbnails. Choose **Preview PDF** to read a document in Google Drive. For files too large to preview, use **Original file** or **Drive copy**.
+- [30 images, including digital renderings](https://ufo.osintech.dev/?snapshot=2026-12-17&type=image#gallery) open locally. Select **Full screen** to enlarge the image, or load the original from its publisher.
 
 The arrows in the record viewer follow the filtered order across page boundaries. The left and right arrow keys also work outside the player controls. Close the viewer to return to your starting page. Playback stops when you leave a record.
 
@@ -187,7 +187,7 @@ You can search and download the archive for free. If it helps your research, a c
 
 | [![ʻOumuamua among star trails](img/eso1737b.jpg)](https://github.com/bormaxi8080/ouamuamua) | [![Original map showing approximate regions in this archive, independent of UFO Sightings](img/related/archive-regions.svg)](https://github.com/wlouie1/UFO-Sightings) |
 |---|---|
-| **[1I/ʻOumuamua Investigations](https://github.com/bormaxi8080/ouamuamua)** · Follow the astrometry and competing explanations for an interstellar object. [Interactive guide](https://bormaxi8080.github.io/ouamuamua/) | **[UFO Sightings](https://github.com/wlouie1/UFO-Sightings)** · Our preview maps regional labels from this archive. The linked project covers over 80,000 civilian reports from 1906–2014. [Interactive map](https://wlouie1.github.io/UFO-Sightings/) · [Author’s demo](https://github.com/wlouie1/UFO-Sightings/blob/master/resources/images/a4ufo_small.gif) |
+| **[1I/ʻOumuamua Investigations](https://github.com/bormaxi8080/ouamuamua)** · Follow the astrometry and competing explanations for an interstellar object. [Interactive guide](https://oumuamua.osintech.dev/) | **[UFO Sightings](https://github.com/wlouie1/UFO-Sightings)** · Our preview maps regional labels from this archive. The linked project covers over 80,000 civilian reports from 1906–2014. [Interactive map](https://wlouie1.github.io/UFO-Sightings/) · [Author’s demo](https://github.com/wlouie1/UFO-Sightings/blob/master/resources/images/a4ufo_small.gif) |
 
 ʻOumuamua © [ESO/K. Meech et al.](https://www.eso.org/public/images/eso1737b/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Regional preview © OSINTech, using [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) land outlines.
 

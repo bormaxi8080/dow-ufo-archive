@@ -2,7 +2,7 @@
 (function(root) {
   "use strict";
   const storageKey = "dow-ufo-archive.research.v1";
-  const site = "https://bormaxi8080.github.io/dow-ufo-archive/";
+  const site = "https://ufo.osintech.dev/";
   const blank = () => ({version:1, bookmarks:[], notes:{}, collections:[], history:[], tracking:true});
   const keyOf = (date,id) => date + "/" + id;
   const clean = text => text.replace(/\s+/g," ").trim();

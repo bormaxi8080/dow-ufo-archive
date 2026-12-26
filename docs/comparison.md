@@ -21,6 +21,6 @@ python3 scripts/compare_snapshots.py data/2026-06-05.json data/2026-12-17.json \
 
 The default JSON report retains the full ID, path, rename and file comparison. CSV gives one row per affected record with `from`, `to`, `status`, `id`, `title` and `fields`. When both inventories are supplied, a SHA-256 change on the same path adds `mirror.sha256` to the affected records. Text cells beginning with a spreadsheet formula character are escaped.
 
-The [Updates page](https://bormaxi8080.github.io/dow-ufo-archive/#updates) uses the same comparison for every pair of published snapshots. Pick the newer edition in Snapshot and choose an earlier one under Snapshot comparison. The CSV and JSON downloads cover the entire comparison, independent of catalogue filters. Removed records link to their earlier snapshot. A release date within a snapshot cannot establish that a record was removed.
+The [Updates page](https://ufo.osintech.dev/#updates) uses the same comparison for every pair of published snapshots. Pick the newer edition in Snapshot and choose an earlier one under Snapshot comparison. The CSV and JSON downloads cover the entire comparison, independent of catalogue filters. Removed records link to their earlier snapshot. A release date within a snapshot cannot establish that a record was removed.
 
 For an offline control, compare the June 5 file to itself. There should be no record or path changes. Tests simulate a changed summary, URL, record ID, file hash and missing mirror entry without modifying the published archive.

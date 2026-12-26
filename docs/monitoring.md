@@ -1,6 +1,6 @@
 # Monitoring and review
 
-[Updates](https://bormaxi8080.github.io/dow-ufo-archive/#updates) · [Workflow runs](https://github.com/bormaxi8080/dow-ufo-archive/actions/workflows/monitor.yml) · [Compare reviewed snapshots](comparison.md)
+[Updates](https://ufo.osintech.dev/#updates) · [Workflow runs](https://github.com/bormaxi8080/dow-ufo-archive/actions/workflows/monitor.yml) · [Compare reviewed snapshots](comparison.md)
 
 ## Run a check
 
@@ -42,6 +42,6 @@ The monitor probes each distinct original with a bounded byte range and checks t
 
 ## Publish reviewed material
 
-Review the differences against the publisher, resolve renamed IDs and check the attachments. Follow the [contribution instructions](../CONTRIBUTING.md) to add a dated snapshot and rebuild the site. No candidate automatically enters the catalogue, change badges or [Atom feed](https://bormaxi8080.github.io/dow-ufo-archive/feed.xml).
+Review the differences against the publisher, resolve renamed IDs and check the attachments. Follow the [contribution instructions](../CONTRIBUTING.md) to add a dated snapshot and rebuild the site. No candidate automatically enters the catalogue, change badges or [Atom feed](https://ufo.osintech.dev/feed.xml).
 
 Atom uses the first reviewed capture time as the publication time and the latest reviewed change time as the update time. The source release date appears in each summary. Historical entries retain their last reviewed links even if a later snapshot drops the ID.

@@ -18,7 +18,7 @@
 
 ## Media gallery
 
-[Gallery](https://bormaxi8080.github.io/dow-ufo-archive/#gallery) · [Interface screenshot](gallery.png) · [June 5 records](../data/2026-06-05.json) · [Drive inventory](../data/mirror/2026-06-05.json)
+[Gallery](https://ufo.osintech.dev/#gallery) · [Interface screenshot](gallery.png) · [June 5 records](../data/2026-06-05.json) · [Drive inventory](../data/mirror/2026-06-05.json)
 
 - The 136 JPEGs in the [video poster index](video/posters.json) are unchanged poster images from the Defense Visual Information Distribution Service (DVIDS) players linked in the snapshot. Each filename uses the DVIDS video ID. The index gives the exact source URL and SHA-256 of the JPEG. PR057a and PR057b share a video and poster.
 - The [PDF preview index](documents/pages.json) maps each public Drive file ID to the SHA-256 of its local WebP thumbnail. The Google Drive thumbnail service supplied 116 first pages at a requested width of 420 pixels. Six large files had no thumbnail. Their downloaded PDFs matched the size and SHA-256 in the mirror inventory before Poppler rendered page one at 420 pixels wide. All 122 June previews use WebP quality 90.
@@ -51,4 +51,4 @@ These previews identify related projects. Only FBI Photo A6 is part of this arch
 
 The 14 WebP files in the [preview configuration](../data/featured.json) are display copies of the indexed Drive attachments. Seven also appear in the slideshow. Each source file was checked against its indexed size and SHA-256. Preview hashes and dimensions are recorded separately. FBI images use lossless WebP at their original dimensions. NASA images were scaled proportionally to 1,200 pixels on the longer side and encoded at quality 90. All original annotations and redactions remain visible.
 
-The configuration stores the record IDs and snapshot date; the [catalogue](https://bormaxi8080.github.io/dow-ufo-archive/) links each preview to its source record, original file and Drive copy.
+The configuration stores the record IDs and snapshot date; the [catalogue](https://ufo.osintech.dev/) links each preview to its source record, original file and Drive copy.

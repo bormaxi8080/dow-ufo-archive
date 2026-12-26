@@ -140,7 +140,7 @@ def queue(records):
         signals = row.get("page_signals", {})
         if not signals and row["review"] != "local-authority-review":
             continue
-        url = ("https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=" + row["snapshot"]
+        url = ("https://ufo.osintech.dev/?snapshot=" + row["snapshot"]
                + "&record=" + quote(row["id"], safe=""))
         pages = ", ".join(key + " " + ", ".join(map(str, hits)) for key, hits in signals.items())
         lines.append("| {} | [{}]({}) | {} | {} |".format(

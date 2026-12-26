@@ -7,7 +7,7 @@ const { wrapIndex, canAutoplay } = require("../web/carousel.js");
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(require("node:path").join(__dirname,"../web/data.js"), "utf8"), context);
 const { snapshots, featured } = context.window.ARCHIVE;
-const base = "https://bormaxi8080.github.io/dow-ufo-archive/";
+const base = "https://ufo.osintech.dev/";
 
 test("a shared result URL round-trips repeated filters, punctuation and sort order", () => {
   const state = {q:'"A+B" & C #2', field:"summary", location:"East China Sea", date:"release",

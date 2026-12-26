@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 from compare_snapshots import change_rows, compare
 from validate_snapshot import DATA, read, snapshots
 
-SITE = "https://bormaxi8080.github.io/dow-ufo-archive/"
+SITE = "https://ufo.osintech.dev/"
 
 
 def history(captures):

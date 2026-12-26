@@ -1,6 +1,6 @@
 # Searching the PDF archive
 
-[Search the PDFs](https://bormaxi8080.github.io/dow-ufo-archive/?snapshot=2026-12-17&field=text&q=%22Project%20Blue%20Book%22#catalogue) · [Download the TXT archive](https://drive.google.com/file/d/1C4Az83LHgOzxzmDAtJHMMf5jvOZwan51/view?usp=drivesdk) · [Coverage by source SHA-256](../data/pdf-text.json)
+[Search the PDFs](https://ufo.osintech.dev/?snapshot=2026-12-17&field=text&q=%22Project%20Blue%20Book%22#catalogue) · [Download the TXT archive](https://drive.google.com/file/d/1C4Az83LHgOzxzmDAtJHMMf5jvOZwan51/view?usp=drivesdk) · [Coverage by source SHA-256](../data/pdf-text.json)
 
 Select **Search inside PDFs** or choose **Document text** in the search menu. Enter several words to find documents containing all of them, even on different pages. Double quotes keep a phrase together on one page. Matching ignores case and collapses whitespace. Punctuation and hyphenation can affect results.
 

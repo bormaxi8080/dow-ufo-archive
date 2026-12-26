@@ -617,7 +617,7 @@ for (const id of ["sort","mirrored","linked","field","location","date-field","fr
   $(id).onchange = () => render();
 }
 $("share").onclick = async () => {
-  const url = resultURL(location.protocol === "file:" ? "https://bormaxi8080.github.io/dow-ufo-archive/" : location.href);
+  const url = resultURL(location.protocol === "file:" ? "https://ufo.osintech.dev/" : location.href);
   try {
     await navigator.clipboard.writeText(url);
     $("share-status").textContent = "Link copied.";

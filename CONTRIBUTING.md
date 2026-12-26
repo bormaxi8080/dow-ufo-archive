@@ -81,4 +81,4 @@ Follow the [review procedure](docs/rights.md) for new sources, assets, source wa
 1. Update `VERSION`, `CHANGELOG.md` and `CITATION.cff` together. Use UTC for the release date.
 2. A change to the supported JSON subset, CSV column names or command interface that breaks consumers requires a major version. Add compatible capabilities in a minor release and corrections in a patch.
 3. Run the checks, review only the intended files and push the release commit. Tag that exact commit with an annotated `vMAJOR.MINOR.PATCH` tag after validation. Publish the corresponding GitHub Release with the matching changelog entry.
-4. Check the deployed [catalogue](https://bormaxi8080.github.io/dow-ufo-archive/), its full data downloads and the public Drive link. Preserve previous release tags. A later mirror audit can update coverage without changing the original capture date.
+4. Check the deployed [catalogue](https://ufo.osintech.dev/), its full data downloads and the public Drive link. Preserve previous release tags. A later mirror audit can update coverage without changing the original capture date.
