@@ -489,7 +489,7 @@ async function check() {
     await updates.goto(juneURL);
     await updates.locator("#updates-link").click();
     await updates.locator("#updates-panel").waitFor();
-    assert.equal(await updates.locator("link[rel=alternate]").getAttribute("href"),"feed.xml");
+    assert.equal(await updates.locator("link[rel=alternate][type=\"application/atom+xml\"]").getAttribute("href"),"feed.xml");
     assert.equal(await updates.locator(".release-choice").count(),2);
     for (const width of [320,390,800,1280]) {
       await updates.setViewportSize({width,height:900});
