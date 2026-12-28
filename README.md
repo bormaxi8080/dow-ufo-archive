@@ -163,7 +163,7 @@ jq -r '.documents[] | select(.agency == "NASA" and .document_kind == "image") | 
 
 ## Cite and verify
 
-> OSINTech (2026). *UFO / UAP Archive*, v1.10.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.10.0/data/2026-12-17.json).
+> OSINTech (2026). *UFO / UAP Archive*, v1.13.0. [Snapshot captured on 17 December 2026](https://github.com/bormaxi8080/dow-ufo-archive/blob/v1.13.0/data/2026-12-17.json).
 
 For individual records, include the issuing agency, original title, record ID, source URL and access date. Cite the versioned JSON for analysis. Google Drive coverage is an independent, dated inventory.
 

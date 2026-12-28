@@ -24,7 +24,9 @@ if (location.origin === 'https://ufo.osintech.dev') {
 }
 </script>
 <meta name="description" content="Поиск по снимкам архива НЛО и неопознанных аномальных явлений.">
-<link rel="stylesheet" href="web/archive.css">
+<meta name="theme-color" content="#101719">
+<script src="web/theme.js"></script>
+  <link rel="stylesheet" href="web/archive.css">
 <style>
 .guide{max-width:54rem;margin:auto;padding:5vw 1.2rem}
 .guide h1{font-size:clamp(2rem,6vw,4rem);line-height:1.06}
@@ -46,7 +48,13 @@ a.os-coffee:focus-visible { outline:3px solid currentColor; outline-offset:3px }
   <a href="https://fbclid.osintech.dev/">FBCLID</a>
 </div>
 <main class="guide">
-<header class="guide-head"><a href="./">OSINTech / Archives · English ↗</a><a class="os-coffee" href="https://buymeacoffee.com/osintech" target="_blank" rel="noopener noreferrer"><img src="img/buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee"></a></header>
+<header class="guide-head"><a href="./">OSINTech / Archives · English ↗</a><button id="theme-toggle" type="button" hidden data-light="Включить светлую тему" data-dark="Включить тёмную тему">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+        <path class="moon" d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/>
+      </svg>
+    </button>
+    <a class="os-coffee" href="https://buymeacoffee.com/osintech" target="_blank" rel="noopener noreferrer"><img src="img/buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee"></a></header>
 <h1>Архив НЛО и UAP</h1>
 <p>Независимый каталог документов, фотографий и записей из открытого архива США. Снимки сохраняют состояние источника на дату сбора.</p>
 <form action="./#catalogue">

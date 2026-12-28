@@ -244,7 +244,7 @@
           const b = button("",() => selectFacet(key,value),"stat-bar");
           const percent = count/rows.length*100;
           b.style.setProperty("--width",percent+"%");
-          b.style.setProperty("--color",kinds[value]?.[1] || "#80c6fe");
+          b.style.setProperty("--color",kinds[value]?.[1] || "var(--video)");
           b.append(node("span",label),node("strong",count),node("small",percent.toFixed(1)+"%"),node("i"));
           block.append(b);
         }

@@ -24,12 +24,45 @@ async function check() {
   const base = "http://127.0.0.1:" + server.address().port + "/";
   const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {});
   try {
+    const theme = await browser.newPage({ colorScheme:"dark" });
+    await theme.goto(base);
+    const toggle = theme.locator("#theme-toggle");
+    const scheme = () => theme.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+    assert.equal(await scheme(), "dark");
+    await theme.emulateMedia({colorScheme:"light"});
+    await theme.waitForFunction(() => document.documentElement.dataset.theme === "light");
+    assert.equal(await toggle.getAttribute("aria-label"), "Switch to dark theme");
+    await toggle.press("Enter");
+    assert.equal(await scheme(), "dark");
+    await theme.reload();
+    assert.equal(await scheme(), "dark");
+    await theme.goto(base+"ru.html");
+    assert.equal(await scheme(), "dark");
+    await toggle.click();
+    await theme.emulateMedia({colorScheme:"dark"});
+    await theme.goto(base);
+    assert.equal(await scheme(), "light");
+    await theme.addInitScript(() => Object.defineProperty(window,"localStorage",{
+      get(){ throw new DOMException("Storage disabled","SecurityError"); }
+    }));
+    await theme.reload();
+    assert.equal(await scheme(), "dark");
+    await toggle.click();
+    assert.equal(await scheme(), "light");
+    await theme.close();
+
     for (const width of [1440, 390, 320]) {
       const page = await browser.newPage({ viewport:{width,height:900}, reducedMotion:"reduce",
-        hasTouch:width<500 });
+        colorScheme:"light", hasTouch:width<500 });
       const errors=[];
       page.on("pageerror", e=>errors.push(e.message));
       await page.goto(base);
+      const switcher = page.locator("#theme-toggle");
+      const box = await switcher.boundingBox();
+      assert.ok(box && box.width >= 44 && box.x >= 0 && box.x + box.width <= width);
+      await switcher.click();
+      assert.equal(await switcher.getAttribute("aria-label"), "Switch to light theme");
+      await switcher.click();
       const slides=await page.evaluate(()=>window.ARCHIVE.featured.slides);
       const gallery=page.locator("#featured");
       const active=()=>page.locator("#featured-dots [aria-current=true]").getAttribute("aria-label");

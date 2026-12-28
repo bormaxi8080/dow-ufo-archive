@@ -35,6 +35,7 @@ jobs:
           node --check web/pdf-search.js
           node --check web/pdf-index.js
           node --check web/research.js
+          node --check web/theme.js
           node --check web/archive.js
           node --check web/media.js
           node --check web/explore.js

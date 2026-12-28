@@ -3,8 +3,8 @@ const { snapshots, sources, fields, featured } = window.ARCHIVE;
 const { recordURL, clearRecordURL, resolveRoute, readSelection, selectionURL } = window.ArchiveNavigation;
 const $ = id => document.getElementById(id);
 const kinds = {
-  pdf: ["PDF", "#c1f583"], video: ["Video", "#80c6fe"],
-  image: ["Image", "#ffc38e"], audio: ["Audio", "#cfafff"]
+  pdf: ["PDF", "var(--lime)"], video: ["Video", "var(--video)"],
+  image: ["Image", "var(--image)"], audio: ["Audio", "var(--audio)"]
 };
 const pageSize = 12;
 const media = window.ArchiveMedia({node, button, link, featured, dialog:$("detail"),
@@ -108,7 +108,7 @@ function drawChart() {
   shape("title", {}, "All " + records + " catalogue entries by format");
   for (let i=0; i<72; i++) {
     shape("line", { x1:100, x2:100, y1:4, y2:i%6 ? 7 : 11,
-      transform:"rotate(" + i*5 + " 100 100)", stroke:i%6 ? "#394849" : "#728382" });
+      transform:"rotate(" + i*5 + " 100 100)", stroke:i%6 ? "var(--line)" : "#728382" });
   }
   let turn = -90;
   for (const [kind, [label,color]] of Object.entries(kinds)) {
@@ -120,9 +120,9 @@ function drawChart() {
       transform:"rotate(" + turn + " 100 100)"});
     turn += pct * 3.6;
   }
-  shape("circle",{cx:100,cy:100,r:60,fill:"none",stroke:"#324144"});
-  shape("text",{x:100,y:105,"text-anchor":"middle",fill:"#eff4ed","font-size":37},String(records));
-  shape("text",{x:100,y:124,"text-anchor":"middle",fill:"#b5c1bf","font-size":10,"letter-spacing":2},"RECORDS");
+  shape("circle",{cx:100,cy:100,r:60,fill:"none",stroke:"var(--line)"});
+  shape("text",{x:100,y:105,"text-anchor":"middle",fill:"var(--text)","font-size":37},String(records));
+  shape("text",{x:100,y:124,"text-anchor":"middle",fill:"var(--mute)","font-size":10,"letter-spacing":2},"RECORDS");
 }
 
 // Place each range in its starting decade. Keep the verbatim date on the record.
