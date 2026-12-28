@@ -80,7 +80,7 @@ class ReleaseTests(unittest.TestCase):
     def check_path(self, folder, link):
         if link.startswith(("https://", "http://ufoevidence.org/", "#")):
             return
-        path = (folder / link.split("#")[0]).resolve()
+        path = (folder / link.split("#")[0].split("?")[0]).resolve()
         self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), link)
 
     def test_local_links(self):

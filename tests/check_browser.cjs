@@ -25,20 +25,30 @@ async function check() {
   const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {});
   try {
     const theme = await browser.newPage({ colorScheme:"dark" });
+    // Simulate a browser reusing the pre-theme stylesheet at its original URL.
+    await theme.route(base+"web/archive.css", route => route.fulfill({
+      contentType:"text/css", body:"body{background:#101719}"
+    }));
+    const background = () => theme.evaluate(() => getComputedStyle(document.body).backgroundColor);
     await theme.goto(base);
     const toggle = theme.locator("#theme-toggle");
     const scheme = () => theme.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
     assert.equal(await scheme(), "dark");
+    const darkBackground = await background();
     await theme.emulateMedia({colorScheme:"light"});
     await theme.waitForFunction(() => document.documentElement.dataset.theme === "light");
     assert.equal(await toggle.getAttribute("aria-label"), "Switch to dark theme");
+    const lightBackground = await background();
+    assert.notEqual(lightBackground, darkBackground);
     await toggle.press("Enter");
+    assert.equal(await background(), darkBackground);
     assert.equal(await scheme(), "dark");
     await theme.reload();
     assert.equal(await scheme(), "dark");
     await theme.goto(base+"ru.html");
     assert.equal(await scheme(), "dark");
     await toggle.click();
+    assert.equal(await background(), lightBackground);
     await theme.emulateMedia({colorScheme:"dark"});
     await theme.goto(base);
     assert.equal(await scheme(), "light");

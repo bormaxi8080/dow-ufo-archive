@@ -4,6 +4,11 @@
 
 Dates use UTC. Each release has a matching Git tag. Major versions change the public formats or commands incompatibly, minor versions add capabilities and patches correct errors. The source schema and capture dates have separate identifiers.
 
+## 1.13.1 — 2026-12-28
+
+- Give theme styles and scripts versioned URLs on both entry pages so browsers with cached dark-only styles fetch the matching palette.
+- Check the rendered background in both themes and verify that an older cached stylesheet cannot override the switch.
+
 ## 1.13.0 — 2026-12-28
 
 - Add a light and dark theme switch to the archive and the Russian guide. Follow the system setting until a visitor chooses a theme, then remember that choice across pages and visits when browser storage is available.
